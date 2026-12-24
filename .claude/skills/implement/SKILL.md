@@ -12,14 +12,25 @@ The spec for this phase was agreed before any code was written. Your job is to t
 - The current branch is `feature/<phase>-<feature-name>`. The spec folder is `specs/*-<feature-name>/` (its requirements.md has the same `Branch:` line). If you're on `main` or the spec can't be found, stop and ask which phase to work on.
 - Read `requirements.md`, `plan.md` and `validation.md` in full, and skim `specs/tech-stack.md`. Decisions in requirements.md are binding. validation.md tells you what "done" will be checked against, so build toward it.
 
-## 2. Pick the task groups
+## 2. Sync with main
+
+A phase can take days, and the other developer keeps merging into `main` meanwhile. Bring their work into this branch before building, so conflicts show up now, while they're small, rather than at the PR.
+
+1. `git status`: if there are uncommitted changes, stop and ask the developer what to do with them before going on.
+2. `git fetch origin --prune`, then see what's new: `git log --oneline HEAD..origin/main`. If nothing is new, say so and go to step 3.
+3. Merge it in: `git merge origin/main`. Use a merge, not a rebase: the branch may already be pushed, and `/validate` squash-merges the PR, so the extra merge commit doesn't end up on `main`.
+4. **If it conflicts,** don't resolve it on your own. Run `git merge --abort` to go back to where you were, show the developer which files conflict and what changed on `main` in them, and agree on how to resolve it together.
+5. If the merge brought in changes to `compose.yaml`, `docker/`, `.fvmrc` or a lockfile, follow the README's *After pulling changes* steps. Then run the test suites of the projects this phase touches, so you know they pass before you change anything.
+6. Tell the developer in one line what came in from `main`.
+
+## 3. Pick the task groups
 
 - Tasks already done are marked `[x]` in plan.md (`1.2 [x] ...`). The remaining groups are the ones with unmarked tasks.
 - If the user gave group numbers (`$ARGUMENTS`), do only those. If plan.md assigns groups to a developer and you don't know who you're working with, ask before you start, so you don't build the other developer's part.
 - Respect dependencies between groups: if a group needs one that isn't done, say so and do that one first, or stop and ask.
 - Say which groups you're about to do, in one line, then start.
 
-## 3. Work one group at a time
+## 4. Work one group at a time
 
 For each group, in order:
 
@@ -29,7 +40,7 @@ For each group, in order:
 4. Mark each finished task `[x]` in plan.md.
 5. Commit the group on the feature branch, with the tests and the plan.md ticks in the same commit. Message: `Phase <N>: <group title>`. Don't push. The validate skill pushes and opens the PR.
 
-## 4. Ask before major changes
+## 5. Ask before major changes
 
 Stop and ask the developer (with AskUserQuestion when there's a clear choice) before you:
 
@@ -40,6 +51,6 @@ Stop and ask the developer (with AskUserQuestion when there's a clear choice) be
 
 If the plan turns out to be wrong or incomplete, don't silently drift away from it. Propose the change, and once the developer agrees, update plan.md (and requirements.md if a decision changes) in the same commit as the code.
 
-## 5. Hand over
+## 6. Hand over
 
 Report which groups are done and what's still open, the test results (with output if anything fails), and anything you changed from the plan and why. When every group is done, suggest running `/validate`.

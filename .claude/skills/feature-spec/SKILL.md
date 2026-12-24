@@ -7,20 +7,30 @@ description: Start the next roadmap phase the spec-driven way. Finds the next ph
 
 This repo is built spec-first: every roadmap phase gets a short spec before any code is written. Two developers (one on macOS, one on Windows) work in parallel, so a spec has to be clear enough that either of them can implement it alone, and specific enough that "done" isn't a matter of opinion.
 
-## 1. Find the phase
+## 1. Sync with main
+
+The other developer may have merged phases, completed roadmap items or pushed new branches since this machine last pulled. Every later step (which phase is next, what the specs and code already say) depends on seeing their work, so sync before anything else.
+
+1. `git status`: if there are uncommitted changes, stop and ask the developer what to do with them (commit them on their branch, stash them, or discard them). Don't carry them onto `main` or onto the new branch.
+2. `git fetch origin --prune`: updates the list of remote branches, so you can see phases the other developer has started.
+3. `git switch main && git pull --ff-only`.
+   - If the pull refuses because local `main` has commits that aren't on `origin/main`, don't force anything. Show the developer those commits (`git log origin/main..main --oneline`) and ask how to handle them. Work normally reaches `main` through a PR.
+4. Tell the developer in one line what came in (`git log --oneline ORIG_HEAD..HEAD`), or that `main` was already up to date. After a sync, also say if `compose.yaml`, `docker/`, `.fvmrc` or a lockfile changed, since the README's *After pulling changes* steps then apply.
+
+## 2. Find the phase
 
 - If the user gave a phase number (`$ARGUMENTS`), use that phase.
-- Otherwise, the next phase is the first row of `specs/roadmap.md` (in order: Stage 0 first, top to bottom) that is neither complete (a ✅ after its name, added by the validate skill) nor already specced. To see which phases have specs, read the `Branch:` line in each `specs/*/requirements.md`. The branch name holds the phase number (`feature/0.1-project-skeletons` is phase 0.1). Also check `git branch -a` for a `feature/<phase>-*` branch, in case someone has started a phase without a spec.
+- Otherwise, the next phase is the first row of `specs/roadmap.md` (in order: Stage 0 first, top to bottom) that is neither complete (a ✅ after its name, added by the validate skill) nor already specced. To see which phases have specs, read the `Branch:` line in each `specs/*/requirements.md`. The branch name holds the phase number (`feature/0.1-project-skeletons` is phase 0.1). Also check `git branch -a` (fresh after the fetch) for a `feature/<phase>-*` branch, in case the other developer has started a phase whose spec isn't on `main` yet. Skip that phase, and mention it.
 - Tell the user which phase you picked and its outcome from the roadmap, in one line.
 
-## 2. Make the branch
+## 3. Make the branch
 
-- Start from an up-to-date `main`: `git switch main && git pull --ff-only`. If the working tree isn't clean, stop and ask: don't carry someone's uncommitted work onto the new branch.
+- Create the branch from the `main` you just synced (`git switch -c <branch>`).
 - Branch name: `feature/<phase>-<feature-name>`, for example `feature/0.3-health-check`. `<feature-name>` is a short kebab-case form of the phase title, and the same name is used for the spec folder.
 - Don't push or commit yet: the user decides that after reviewing the spec.
 - A spec describes changes; it doesn't make them. If writing it reveals that something outside the new folder must change (mission.md, tech-stack.md, an earlier spec), don't edit it here: ask the developer, and suggest `/replan`.
 
-## 3. Read before asking
+## 4. Read before asking
 
 Read these so your questions are informed rather than generic:
 
@@ -30,7 +40,7 @@ Read these so your questions are informed rather than generic:
 - The most recent spec folder in `specs/`, as the style reference to match.
 - The code the phase touches, if it exists, so you don't ask questions the code already answers.
 
-## 4. Interview the user (before writing anything to disk)
+## 5. Interview the user (before writing anything to disk)
 
 Use the AskUserQuestion tool, with questions grouped by the three files. Ask about real open decisions: things the roadmap, mission and tech stack don't settle. Don't ask about things that already have a sensible default. Use those as the recommended option, and mention them so the user can object.
 
@@ -42,7 +52,7 @@ Typical groups:
 
 One AskUserQuestion call can hold up to 4 questions, so usually one question per group fits in one call. Make a second call only if the answers open new questions. Put the recommended option first, and make each question understandable on its own, since the user may see only the dialog.
 
-## 5. Write the spec
+## 6. Write the spec
 
 Create `specs/YYYY-MM-DD-<feature-name>/`, using today's date (`date +%F`). Write three files, in the same voice as the earlier specs: plain, short sentences; tables where they make comparison easy; no filler.
 
@@ -97,6 +107,6 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 
 Every item should be checkable: a command and its expected result, or a specific thing to see on screen. "Works well" is not checkable; "`GET /api/v1/health` returns 200 with `{"status":"ok"}`" is. Include tests passing, the behaviour the roadmap outcome promises, the mission's safety, privacy and disclaimer rules where they apply, and that no secrets are committed.
 
-## 6. Hand over
+## 7. Hand over
 
 Tell the user the branch name, list the three files with links, and give the decisions in a few lines. If any decision is a judgment call they may want to revisit, say which one. Ask whether to commit and push the spec.
