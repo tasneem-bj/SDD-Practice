@@ -56,4 +56,4 @@ Help parents follow their child's health from **birth to 36 months** with one si
 ## Team
 
 - Tasneem Ali Awlad Al-Haj
-- Muntaha Ibrahim Harakat
+- Montaha Ibrahim Harakat
