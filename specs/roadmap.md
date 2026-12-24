@@ -1,0 +1,98 @@
+# Roadmap
+
+High-level build order in **very small phases**. Each phase should be shippable and testable on its own. Admin dashboard work is delivered alongside the parent feature that needs it.
+
+Order: **Foundation → Accounts & admin → Child profile → Vaccines → Growth → Nutrition → Developmental stages → Polish**
+
+---
+
+## Stage 0: Foundation
+
+| # | Phase | Outcome |
+|---|---|---|
+| 0.1 | Repo & project skeletons | Laravel app, Flutter app and Python service scaffolded; each runs locally |
+| 0.2 | Database connection | Laravel connected to Supabase PostgreSQL; first migration runs |
+| 0.3 | Health check | `GET /api/v1/health` returns OK; Flutter app calls it and shows the result |
+| 0.4 | CI basics | Tests and lint run automatically for all three projects |
+| 0.5 | Arabic & RTL setup | Flutter app and Laravel admin dashboard set to Arabic with RTL from the start |
+
+## Stage 1: Accounts & Admin Access
+
+| # | Phase | Outcome |
+|---|---|---|
+| 1.1 | Parent registration & login (API) | Sanctum token auth endpoints with tests |
+| 1.2 | Parent auth screens (mobile) | Sign up, log in, log out in Flutter |
+| 1.3 | Email verification | A code is sent to the parent's email; the account is verified when the code is entered |
+| 1.4 | Password reset | Parent resets a forgotten password |
+| 1.5 | Account deletion | Parent deletes their account and its data |
+| 1.6 | Admin login & dashboard shell | Admin-only web dashboard with an empty home page |
+| 1.7 | Roles | Parent vs admin roles enforced on API and dashboard |
+| 1.8 | User management (admin) | Admin lists, views, deactivates and reactivates users |
+
+## Stage 2: Child Profile
+
+| # | Phase | Outcome |
+|---|---|---|
+| 2.1 | Child model & API | Create, read, update and delete a child (name, birth date, sex). Deleting a child hides the profile and stops its notifications; the parent can restore it within 30 days, then it is deleted permanently |
+| 2.2 | National vaccination schedule seed | A Laravel seeder loads the national vaccination schedule (visits and their vaccines), so recording past visits can use it. Admin screens for managing vaccination rules stay in 3.1 |
+| 2.3 | Add child screen | Parent adds a child in the app and can record past vaccination visits |
+| 2.4 | Multiple children | Parent switches between children |
+| 2.5 | Allergy catalogue (admin) | Admin manages the list of food allergies, including cross allergies |
+| 2.6 | Allergies on profile | Parent tags the child's allergies |
+| 2.7 | Age guard | Adding a child older than 36 months is rejected with a message that explains the reason |
+| 2.8 | Deleted children screen | Parent sees deleted children and restores one within 30 days |
+
+## Stage 3: Vaccinations
+
+| # | Phase | Outcome |
+|---|---|---|
+| 3.1 | Vaccination rules (admin) | Admin creates vaccines and doses with age offsets and minimum intervals between doses |
+| 3.2 | Schedule generation (API) | Child's birth date produces a dated schedule; tested against the reference schedule |
+| 3.3 | Schedule screen | Vaccinations organized by visits (each visit has its vaccines), with four statuses: تمت (done), ناقصة (incomplete), متأخرة (late), قادمة (upcoming) |
+| 3.4 | Mark as given | Parent records a dose as given (date) |
+| 3.5 | Reschedule on delay | When a dose is given late or missed, the following doses are recalculated from the rules; tested |
+| 3.6 | Notification permission screen | Shown after adding the first child and on the first login on a new device. Refusing does not block the parent; notifications then stay inside the app only |
+| 3.7 | Device token registration | App registers its FCM token with the API |
+| 3.8 | Vaccine reminders | Scheduler sends reminders before the due date and when overdue, using the updated schedule |
+| 3.9 | Reminder preferences | Parent turns reminders on or off |
+
+## Stage 4: Growth Tracking
+
+| # | Phase | Outcome |
+|---|---|---|
+| 4.1 | WHO reference data | WHO height-for-age and weight-for-age tables seeded and versioned |
+| 4.2 | Log measurement (API) | Store height (length) and weight by date |
+| 4.3 | Log measurement screen | Parent enters a measurement |
+| 4.4 | Z-score & percentile calc | API computes WHO z-scores and percentiles; tested against WHO values |
+| 4.5 | Growth chart | Child's points plotted on WHO percentile curves |
+| 4.6 | Out-of-range alerts | When growth goes out of the normal range, the parent gets a push notification and sees a "consult your doctor" note |
+| 4.7 | Monthly measurement reminders | Monthly push to record height and weight |
+
+## Stage 5: Nutrition
+
+| # | Phase | Outcome |
+|---|---|---|
+| 5.1 | Food catalogue (admin) | Admin creates foods and meals with minimum age, ingredients and linked allergies |
+| 5.2 | Laravel: safe filter | Laravel filters meals by the child's age and allergies; tested so no unsafe meal ever appears |
+| 5.3 | Food rating (API) | API to rate a food as accepted or rejected; a "rated foods" list; rejected foods are hidden temporarily from suggestions. Enough for the Python ranking (5.4) to work and be tested |
+| 5.4 | Python ranking & integration | Laravel sends only the safe meals to the FastAPI service, which ranks them with content-based filtering (cosine similarity) built from the child's previous food ratings |
+| 5.5 | Meal suggestions screen | Parent sees suggested meals for the child |
+| 5.6 | Meal details | Ingredients, preparation and allergy info, with a rating button (accepted or rejected) |
+
+## Stage 6: Developmental Stages
+
+| # | Phase | Outcome |
+|---|---|---|
+| 6.1 | Stage content (admin) | Admin defines age stages (month ranges) and their guidance cards |
+| 6.2 | Current stage (API) | API returns the child's current stage and its cards based on age |
+| 6.3 | Stage cards screen | Parent browses guidance cards for the current stage and earlier ones |
+| 6.4 | New-stage reminders | Push when the child enters a new stage |
+
+## Stage 7: Polish & Launch Readiness
+
+| # | Phase | Outcome |
+|---|---|---|
+| 7.1 | Home dashboard | Single screen: next vaccine, latest growth point, current stage card |
+| 7.2 | Disclaimer | "Supporting information tool, not a substitute for a doctor" shown at onboarding and on health screens |
+| 7.3 | Arabic & RTL review | Review the Arabic texts and the RTL direction (arrows, alignment, dates and numbers) |
+| 7.4 | Stage card publishing | Admin publishes or hides developmental stage cards |
