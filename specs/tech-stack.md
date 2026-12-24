@@ -59,7 +59,7 @@
 |---|---|
 | Security | HTTPS everywhere; secrets in environment variables, never in git; encryption at rest via Supabase |
 | Privacy | Minimal data collection; parent-initiated account deletion |
-| Testing | Laravel: PHPUnit/Pest feature tests; Flutter: unit + widget tests; Python: pytest |
+| Testing | Laravel: Pest feature tests; Flutter: unit + widget tests; Python: pytest |
 | Medical data correctness | WHO calculations, schedule generation and delay rescheduling covered by tests against published reference values |
 | Disclaimer | Health screens state that the app is a supporting information tool and does not replace consulting a doctor |
 | API contract | Documented (OpenAPI) and versioned |
