@@ -1,0 +1,19 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors (shared VS Code settings may be committed explicitly)
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+
+# Secrets: every project commits .env.example, never .env
+.env
+.env.*
+!.env.example
+
+# FVM: the pinned SDK is downloaded per machine; .fvmrc is committed
+.fvm/

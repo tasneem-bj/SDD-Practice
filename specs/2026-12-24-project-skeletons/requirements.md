@@ -29,13 +29,18 @@ Branch: `feature/0.1-project-skeletons`
   | `recommender/` | Python FastAPI service |
 
   `specs/` stays where it is.
+- **Shared, pinned dev environment** for 2 developers (one on macOS, one on Windows), so both run the same tool versions without installing them by hand:
+  - `backend/` and `recommender/` run in **Docker Compose** (`compose.yaml` at the root, Dockerfiles in `docker/`). PHP, Composer, Node and Python come from the Docker images, not from the developer's machine.
+  - `mobile/` runs natively, and its Flutter version is pinned with **FVM** (`.fvmrc` at the root).
+  - Package versions are locked by committed lockfiles: `composer.lock`, `package-lock.json`, `pubspec.lock` and a pinned `recommender/requirements.txt`.
+  - `.gitattributes` forces LF line endings, so files edited on Windows don't break shell scripts in the containers or show as fully changed in diffs. `.editorconfig` sets shared editor settings.
 - Each project gets a **`.env.example`** file. Real `.env` files are gitignored, so no secrets go into git.
 - Each project has its **test runner wired up**, with at least one passing sample test:
   - Laravel: **Pest**, replacing the default PHPUnit example tests
   - Flutter: `flutter_test`
   - Python: `pytest`
-- Upgrade PHP to **8.4**, because Laravel 13.x requires 8.3 or later (see Decisions).
-- Root `README.md` documents how to install and run each project.
+- Use PHP **8.4** (in the backend Docker image), because Laravel 13.x requires 8.3 or later (see Decisions).
+- Root `README.md` documents how to install and run each project on macOS and Windows.
 
 ### Out of scope (later phases)
 
@@ -46,17 +51,18 @@ Branch: `feature/0.1-project-skeletons`
 | CI (tests and lint run automatically) | 0.4 |
 | Arabic & RTL setup | 0.5 |
 | Tailwind / admin dashboard | 1.6 and later |
-| Fixing the Android toolchain and running on Android | Follow-up outside this phase; must be done before Stage 3 (notifications) |
+| Local PostgreSQL container (the database is Supabase) | 0.2, only if needed |
 
 ## Decisions
 
 1. **Layout:** monorepo with top-level folders `backend/`, `mobile/`, `recommender/`.
-2. **Extras beyond the framework scaffold:** `.env.example` files and test runners only.
-3. **Versions:** use what is installed if the latest Laravel and FastAPI support it, and upgrade only where needed.
-4. **PHP upgrade:** installed PHP 8.2.4 (XAMPP) is below Laravel 13.x's `php ^8.3`. Decision: **upgrade PHP to 8.4 (Homebrew `php@8.4`) and use Laravel 13.x**. Laravel's official support table lists PHP 8.3–8.5 for Laravel 13, so Homebrew's default PHP (8.6.1) is outside it. PHP 8.4 is also supported by Laravel 11 and 12, which the user's other projects use. The install command must be shown to the user and approved before it runs.
-5. **Python:** system `python3` is 3.9.6, below FastAPI 0.168.4's `>=3.11`. Decision: **use the Homebrew Python 3.11.15 already installed** (`/opt/homebrew/bin/python3.11`) for the service's virtualenv. No upgrade.
-6. **Android:** `flutter doctor` reports missing Android cmdline-tools and unaccepted licenses. Decision: **validate on iOS only** in this phase. The Android toolchain fix is a follow-up that must be done before Stage 3 (notifications).
+2. **Extras beyond the framework scaffold:** the shared dev environment (Docker Compose, FVM, lockfiles, `.gitattributes`, `.editorconfig`), `.env.example` files and test runners only.
+3. **Dev environment: Docker + FVM.** The team uses macOS and Windows, and installing the same PHP and Python versions natively on both is hard. Decision: **run `backend/` and `recommender/` in Docker Compose, and pin Flutter with FVM.** Flutter stays native because the iOS simulator and the Android emulator cannot run inside Docker. Each developer installs only Docker Desktop, FVM and an IDE. Windows uses Docker Desktop with the WSL 2 backend. This replaces the earlier plan to install PHP 8.4 with Homebrew.
+4. **PHP:** Laravel 13.x requires `php ^8.3`, and Laravel's support table lists PHP 8.3–8.5. Decision: **PHP 8.4, from the official `php:8.4` Docker image.** PHP 8.4 is also supported by Laravel 11 and 12. No PHP needs to be installed on the developer's machine.
+5. **Python:** FastAPI 0.168.4 requires `>=3.11`. Decision: **Python 3.11, from the official `python:3.11-slim` Docker image.** Dependencies are pinned with exact versions in `requirements.txt`.
+6. **Android:** the Windows developer cannot run the iOS simulator, so Android is their only target. Decision: **validate Flutter on iOS (macOS) and on the Android emulator (Windows) in this phase.** Each developer fixes their own `flutter doctor` issues for their target.
 7. **Laravel tests:** **Pest** (as set in the tech stack).
+8. **Pinning precision:** Docker images are pinned to a minor version (`php:8.4`, `python:3.11`, `node:24`), so patch updates still arrive. Flutter is pinned to an exact version in `.fvmrc`. Library versions are exact, through the lockfiles. Upgrading any pin is done in its own small PR, so both developers switch at the same time.
 
 ## Versions
 
@@ -74,4 +80,16 @@ Installed versions found on the development machine on 2026-12-24:
 | Node / npm | 24.22.0 / 11.19.1 | — | Use as is (Laravel's default Vite setup) |
 | Xcode | 27.3 | — | Use as is |
 
-After implementation, update this table with the exact installed versions: the new PHP, Laravel framework, Pest, FastAPI, uvicorn and pytest.
+With Docker + FVM (Decision 3), the table above is history: the pinned versions below are what the team uses, whatever is installed on each machine.
+
+| Tool | Pinned in | Version |
+|---|---|---|
+| PHP | `docker/backend/Dockerfile` (`php:8.4-cli` image) | 8.4.x |
+| Composer | `docker/backend/Dockerfile` (`composer:2` image) | 2.x |
+| Node / npm | `docker/backend/Dockerfile` (`node:24` image) | 24.x |
+| Python | `compose.yaml` (`python:3.11-slim` image) | 3.11.x |
+| Flutter | `.fvmrc` | 3.47.9 (stable) |
+| Laravel, Pest | `backend/composer.lock` | to fill in |
+| FastAPI, uvicorn, pytest | `recommender/requirements.txt` | to fill in |
+
+After implementation, fill in the exact versions in this table.
