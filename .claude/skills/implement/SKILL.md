@@ -1,0 +1,45 @@
+---
+name: implement
+description: Implement the remaining task groups of the current phase's spec (specs/YYYY-MM-DD-name/plan.md), group by group, with tests, ticking each task as it's done. Use this whenever the user wants to build, code or continue a phase that already has a spec ("implement the remaining task groups", "implement the plan", "continue phase 0.2", "do group 3"). Optional argument: the task group numbers to do, such as "2" or "2-3"; without it, every group not yet done.
+---
+
+# Implement
+
+The spec for this phase was agreed before any code was written. Your job is to turn the plan into working code without quietly changing what was agreed. Two developers work on this repo in parallel, so small, clear commits and sticking to the plan matter more than cleverness.
+
+## 1. Find the spec
+
+- The current branch is `feature/<phase>-<feature-name>`. The spec folder is `specs/*-<feature-name>/` (its requirements.md has the same `Branch:` line). If you're on `main` or the spec can't be found, stop and ask which phase to work on.
+- Read `requirements.md`, `plan.md` and `validation.md` in full, and skim `specs/tech-stack.md`. Decisions in requirements.md are binding. validation.md tells you what "done" will be checked against, so build toward it.
+
+## 2. Pick the task groups
+
+- Tasks already done are marked `[x]` in plan.md (`1.2 [x] ...`). The remaining groups are the ones with unmarked tasks.
+- If the user gave group numbers (`$ARGUMENTS`), do only those. If plan.md assigns groups to a developer and you don't know who you're working with, ask before you start, so you don't build the other developer's part.
+- Respect dependencies between groups: if a group needs one that isn't done, say so and do that one first, or stop and ask.
+- Say which groups you're about to do, in one line, then start.
+
+## 3. Work one group at a time
+
+For each group, in order:
+
+1. Do its tasks in order. Write the tests that go with the code as you go, not at the end.
+2. Use the project's tools, never ones installed on the machine: `docker compose run --rm backend ...` for Laravel, PHP, Composer and npm, `docker compose run --rm recommender ...` for Python, and `fvm flutter ...` for Flutter. Add dependencies only with the tools (`composer require`, `npm install <pkg>`, `fvm flutter pub add`, a pinned line in `requirements.txt`), so the lockfiles stay correct.
+3. Run that project's tests. Fix failures before you move on.
+4. Mark each finished task `[x]` in plan.md.
+5. Commit the group on the feature branch, with the tests and the plan.md ticks in the same commit. Message: `Phase <N>: <group title>`. Don't push. The validate skill pushes and opens the PR.
+
+## 4. Ask before major changes
+
+Stop and ask the developer (with AskUserQuestion when there's a clear choice) before you:
+
+- go against or around a decision in requirements.md, or do work the spec lists as out of scope
+- add a dependency, a service or a tool the spec doesn't mention, or change a pinned version (`.fvmrc`, `docker/`, an image tag)
+- delete or rewrite files outside what the plan names, or change shared config (`compose.yaml`, `.gitattributes`, CI)
+- change a database migration that has already been merged to `main`
+
+If the plan turns out to be wrong or incomplete, don't silently drift away from it. Propose the change, and once the developer agrees, update plan.md (and requirements.md if a decision changes) in the same commit as the code.
+
+## 5. Hand over
+
+Report which groups are done and what's still open, the test results (with output if anything fails), and anything you changed from the plan and why. When every group is done, suggest running `/validate`.
