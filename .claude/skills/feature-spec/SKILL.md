@@ -47,7 +47,7 @@ Use the AskUserQuestion tool, with questions grouped by the three files. Ask abo
 Typical groups:
 
 - **Requirements:** scope edges (what's in, what waits for which later phase), and the main design choices (endpoint shape, data fields, libraries, where logic lives).
-- **Plan:** how to split the work so the two developers can work in parallel without touching the same files (for example backend vs mobile task groups), and the order of task groups.
+- **Plan:** who owns which task group (see the roadmap's Owner column), how to split the work so the two developers can work in parallel without touching the same files (for example backend vs mobile task groups), and the order of task groups.
 - **Validation:** what proves it works: which tests, what to check by hand, and whether it must be checked on both macOS and Windows or on iOS and Android.
 
 One AskUserQuestion call can hold up to 4 questions, so usually one question per group fits in one call. Make a second call only if the answers open new questions. Put the recommended option first, and make each question understandable on its own, since the user may see only the dialog.
@@ -85,11 +85,14 @@ Record every answer from the interview as a numbered decision, with its reason. 
 See [requirements.md](requirements.md) for scope and decisions, and [validation.md](validation.md) for merge criteria.
 
 ## 1. <Task group>
+
+Owner: <Tasneem | Montaha | Both>
+
 1.1 <Small, concrete task: one commit's worth>
 1.2 ...
 ```
 
-- Each group should be something one developer can own. Where the two developers can work in parallel, make the groups follow that split, and say which groups depend on which.
+- Each group should be something one developer can own, and has an `Owner:` line. Take the owner from the phase's Owner column in `specs/roadmap.md`. If it says Both, split the groups between Tasneem and Montaha so they touch different files, and ask the developer to confirm the split in the interview. If it says TBD, ask who owns the phase. Where the two developers can work in parallel, make the groups follow that split, and say which groups depend on which.
 - Write the actual commands: `docker compose run --rm backend php artisan test`, `fvm flutter test`. Never plain `php`, `composer`, `python` or `flutter`, since nobody installs those on their machine.
 - Include the tests next to the code they cover, not as a final group.
 - End with a wrap-up group: docs and README updates, and going through validation.md.

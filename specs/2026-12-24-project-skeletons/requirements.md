@@ -46,12 +46,12 @@ Branch: `feature/0.1-project-skeletons`
 
 | Item | Phase |
 |---|---|
-| Supabase PostgreSQL connection and first migration | 0.2 |
+| Connection to the shared Supabase dev database, and first migration (tests use in-memory SQLite) | 0.2 |
 | `GET /api/v1/health` endpoint and Flutter call | 0.3 |
 | CI (tests and lint run automatically) | 0.4 |
 | Arabic & RTL setup | 0.5 |
 | Tailwind / admin dashboard | 1.6 and later |
-| Local PostgreSQL container (the database is Supabase) | 0.2, only if needed |
+| Supabase Auth (replaces Sanctum) | 1.1 |
 
 ## Decisions
 

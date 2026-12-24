@@ -26,7 +26,8 @@ A phase can take days, and the other developer keeps merging into `main` meanwhi
 ## 3. Pick the task groups
 
 - Tasks already done are marked `[x]` in plan.md (`1.2 [x] ...`). The remaining groups are the ones with unmarked tasks.
-- If the user gave group numbers (`$ARGUMENTS`), do only those. If plan.md assigns groups to a developer and you don't know who you're working with, ask before you start, so you don't build the other developer's part.
+- If the user gave group numbers (`$ARGUMENTS`), do only those.
+- Otherwise, do only the remaining groups whose `Owner:` line names the developer you're working with (Tasneem or Montaha), or says Both. If you don't know who you're working with, ask before you start, so you don't build the other developer's part. Groups owned by the other developer are left alone, even when they're unfinished.
 - Respect dependencies between groups: if a group needs one that isn't done, say so and do that one first, or stop and ask.
 - Say which groups you're about to do, in one line, then start.
 
@@ -39,6 +40,15 @@ For each group, in order:
 3. Run that project's tests. Fix failures before you move on.
 4. Mark each finished task `[x]` in plan.md.
 5. Commit the group on the feature branch, with the tests and the plan.md ticks in the same commit. Message: `Phase <N>: <group title>`. Don't push. The validate skill pushes and opens the PR.
+
+## Migrations on the shared dev database
+
+Both developers use one shared Supabase dev database (see *Rules for the shared dev database* in `specs/tech-stack.md`). Tests never touch it: they run on in-memory SQLite. When you need to run migrations against it:
+
+1. Run `docker compose run --rm backend php artisan migrate:status` first. If it lists migrations that this branch doesn't have, the other developer has migrated from their branch. Stop, show the developer what you found, and agree on the order before migrating. Also raise it if a pending migration on this branch drops, renames or changes a column that the other developer's code might use.
+2. Only then run `php artisan migrate`.
+3. Never run `migrate:fresh`, `migrate:reset`, `migrate:rollback` or `db:wipe` against it on your own. If the developer asks for one, first warn them that it changes the database for both developers, and run it only after they confirm.
+4. New migrations only add (tables, nullable columns). Write seeders that are safe to run twice.
 
 ## 5. Ask before major changes
 
