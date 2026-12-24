@@ -47,4 +47,4 @@ Commit in logical steps (specs, then code), with messages that say what changed:
 
 ## 5. Hand over
 
-List every file changed, grouped by layer, the test results, and anything you left out or that needs a person to check (for example, the other developer's machine). If this was done on a feature branch, `/validate` will add it to the changelog when the phase merges. On a `replan/` branch, suggest running `/changelog` and opening a PR. The other developer should see a replan in review, not discover it after the merge.
+List every file changed, grouped by layer, the test results, and anything you left out or that needs a person to check (for example, the other developer's machine). If this was done on a feature branch, `/validate` will add it to the changelog when the phase merges. On a `replan/` branch, add a `CHANGELOG.md` entry yourself, following the *Changelog* section of `.claude/skills/validate/SKILL.md`, and suggest opening a PR. The other developer should see a replan in review, not discover it after the merge.

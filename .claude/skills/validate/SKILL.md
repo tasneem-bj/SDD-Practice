@@ -32,8 +32,31 @@ Record the change in plan.md before making it, so the plan stays the true histor
 ## 4. Close the phase
 
 1. **Roadmap:** mark the phase complete in `specs/roadmap.md` by adding ` ✅` to the end of its Phase cell, for example `| 0.2 | Database connection ✅ | ... |`. The feature-spec skill relies on this marker.
-2. **Changelog:** update `CHANGELOG.md` with this branch's work, following `.claude/skills/changelog/SKILL.md` (read it for the format and rules). Every merge to `main` needs a changelog entry, so don't skip this step or ask whether to do it. Show the developer the new entry.
+2. **Changelog:** update `CHANGELOG.md` with this branch's work, as described in *Changelog* below. Every merge to `main` needs a changelog entry, so don't skip this step or ask whether to do it. Show the developer the new entry.
 3. **Commit:** commit validation.md, plan.md, the roadmap and the changelog together: `Complete phase <N>: <phase title>`.
+
+## Changelog
+
+`CHANGELOG.md` in the project root tells the team, and anyone reading later, what changed and when, in human terms. Each entry describes the work being merged; it doesn't repeat raw commit messages.
+
+```markdown
+# Changelog
+
+All notable changes to this project, newest first.
+
+## YYYY-MM-DD
+
+- Short sentence about one change, in plain language, saying what is now possible or different (phase 0.2)
+```
+
+- One `## YYYY-MM-DD` heading per date, newest first. Never two headings for the same date: add to the existing one.
+- Each bullet is one change someone on the team would care about. Merge commits that belong together ("add X", "fix typo in X", "tests for X") into one bullet. Leave out noise (merge commits, formatting-only changes).
+- Mention the roadmap phase in brackets, and the PR number when there is one (`(#4)`).
+- Be specific: "Laravel connects to Supabase PostgreSQL; first migration runs (phase 0.2)" rather than "Database work".
+
+**This branch's entry:** find the work with `git log --date=short --pretty=format:'%ad %h %s' origin/main..HEAD` and `git diff --stat origin/main...HEAD`. The phase's requirements.md, which says what the phase delivers, usually makes the best bullets. Put them under today's date (`date +%F`), the day the work lands on `main`. Don't reword earlier entries unless the developer asks: they're the record of what was said then.
+
+**If `CHANGELOG.md` doesn't exist yet:** first build the history from `git log --reverse --date=short --pretty=format:'%ad %h %s' origin/main`. Group the commits by date and write bullets for each date, reading a commit's diff (`git show --stat <hash>`) when its message doesn't say enough. Then add this branch's entry.
 
 ## 5. Pull request
 
