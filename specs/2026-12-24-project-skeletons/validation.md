@@ -4,7 +4,7 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 
 ## Each app runs locally
 
-- [ ] **Laravel:** `php artisan serve` (on PHP 8.3+) serves the Laravel welcome page.
+- [ ] **Laravel:** `php artisan serve` (on PHP 8.4) serves the Laravel welcome page.
 - [ ] **Flutter:** `flutter run` launches the app on an **iOS simulator**. Android is not required in this phase.
 - [ ] **Python:** `uvicorn` starts the FastAPI service (Python 3.11 venv), and `/docs` loads in the browser.
 

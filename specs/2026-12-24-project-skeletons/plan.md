@@ -4,8 +4,8 @@ See [requirements.md](requirements.md) for scope and decisions, and [validation.
 
 ## 1. PHP upgrade
 
-1.1 Show the user the exact command to install PHP 8.3+ (e.g. Homebrew `php`) and get approval before running it.
-1.2 Install PHP 8.3+.
+1.1 Show the user the exact command to install PHP 8.4 (`brew install php@8.4`) and get approval before running it.
+1.2 Install PHP 8.4.
 1.3 Make sure the new PHP comes before XAMPP's PHP 8.2.4 on `PATH`, and that `composer -V` reports the new PHP.
 1.4 Record the installed PHP version in requirements.md.
 
@@ -35,7 +35,7 @@ See [requirements.md](requirements.md) for scope and decisions, and [validation.
 
 ## 5. Docs & wrap-up
 
-5.1 Update the root `README.md` with prerequisites (PHP 8.3+, Composer, Flutter, Python 3.11, Node) and install, run and test steps for each project.
+5.1 Update the root `README.md` with prerequisites (PHP 8.4, Composer, Flutter, Python 3.11, Node) and install, run and test steps for each project.
 5.2 Check that no `.env` file or other secret is tracked by git.
 5.3 Update the Versions table in requirements.md with the exact installed versions.
 5.4 Go through [validation.md](validation.md) and tick every item.

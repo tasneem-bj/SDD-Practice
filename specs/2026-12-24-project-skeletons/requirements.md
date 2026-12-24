@@ -34,7 +34,7 @@ Branch: `feature/0.1-project-skeletons`
   - Laravel: **Pest**, replacing the default PHPUnit example tests
   - Flutter: `flutter_test`
   - Python: `pytest`
-- Upgrade PHP to **8.3 or later**, because Laravel 13.x requires it (see Decisions).
+- Upgrade PHP to **8.4**, because Laravel 13.x requires 8.3 or later (see Decisions).
 - Root `README.md` documents how to install and run each project.
 
 ### Out of scope (later phases)
@@ -53,7 +53,7 @@ Branch: `feature/0.1-project-skeletons`
 1. **Layout:** monorepo with top-level folders `backend/`, `mobile/`, `recommender/`.
 2. **Extras beyond the framework scaffold:** `.env.example` files and test runners only.
 3. **Versions:** use what is installed if the latest Laravel and FastAPI support it, and upgrade only where needed.
-4. **PHP upgrade:** installed PHP 8.2.4 (XAMPP) is below Laravel 13.x's `php ^8.3`. Decision: **upgrade PHP to 8.3+ and use Laravel 13.x**. The install command must be shown to the user and approved before it runs.
+4. **PHP upgrade:** installed PHP 8.2.4 (XAMPP) is below Laravel 13.x's `php ^8.3`. Decision: **upgrade PHP to 8.4 (Homebrew `php@8.4`) and use Laravel 13.x**. Laravel's official support table lists PHP 8.3–8.5 for Laravel 13, so Homebrew's default PHP (8.6.1) is outside it. PHP 8.4 is also supported by Laravel 11 and 12, which the user's other projects use. The install command must be shown to the user and approved before it runs.
 5. **Python:** system `python3` is 3.9.6, below FastAPI 0.168.4's `>=3.11`. Decision: **use the Homebrew Python 3.11.15 already installed** (`/opt/homebrew/bin/python3.11`) for the service's virtualenv. No upgrade.
 6. **Android:** `flutter doctor` reports missing Android cmdline-tools and unaccepted licenses. Decision: **validate on iOS only** in this phase. The Android toolchain fix is a follow-up that must be done before Stage 3 (notifications).
 7. **Laravel tests:** **Pest** (as set in the tech stack).
@@ -64,7 +64,7 @@ Installed versions found on the development machine on 2026-12-24:
 
 | Tool | Installed | Required by latest | Action |
 |---|---|---|---|
-| PHP | 8.2.4 (XAMPP) | Laravel 13.x: `^8.3` | **Upgrade to 8.3+** |
+| PHP | 8.2.4 (XAMPP); now 8.4.29 (Homebrew `php@8.4`) | Laravel 13.x: `^8.3` | **Upgraded to 8.4.29** |
 | Composer | 2.10.3 | — | Use as is |
 | Laravel | — | latest `laravel/laravel` v13.11.0 | Install 13.x |
 | Flutter | 3.47.1 (stable) | — | Use as is |
