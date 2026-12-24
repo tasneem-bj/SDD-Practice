@@ -65,3 +65,4 @@
 | API contract | Documented (OpenAPI) and versioned |
 | Time zones | Store UTC; schedule reminders in the parent's local time zone |
 | Source control | Git, small PRs aligned with roadmap phases |
+| Dev environment | Laravel and the Python service run in Docker Compose; Flutter is pinned with FVM (`.fvmrc`); library versions are locked by committed lockfiles; LF line endings enforced by `.gitattributes` (team uses macOS and Windows) |

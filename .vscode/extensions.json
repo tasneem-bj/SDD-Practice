@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "editorconfig.editorconfig",
+    "ms-azuretools.vscode-containers",
+    "dart-code.flutter",
+    "bmewburn.vscode-intelephense-client",
+    "laravel.vscode-laravel",
+    "ms-python.python",
+    "bradlc.vscode-tailwindcss"
+  ]
+}

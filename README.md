@@ -19,6 +19,84 @@ A smart application for parents to track their children's vaccinations, nutritio
 - **Notifications:** Firebase Cloud Messaging
 - **Meal recommendations:** Python microservice (FastAPI)
 
+## Development Setup
+
+Everyone works with the same tool versions, on macOS and Windows:
+
+| Part | How it runs | Version pinned in |
+|---|---|---|
+| `backend/` (Laravel) | Docker (PHP 8.4, Composer 2, Node 24) | `docker/backend/Dockerfile` |
+| `recommender/` (FastAPI) | Docker (Python 3.11) | `compose.yaml` |
+| `mobile/` (Flutter) | Natively, through FVM | `.fvmrc` |
+
+Library versions are locked by `composer.lock`, `package-lock.json`, `pubspec.lock` and `recommender/requirements.txt`. **Don't install PHP, Composer or Python yourself**, and always use `fvm flutter`, not plain `flutter`.
+
+> `backend/`, `recommender/` and `mobile/` are created in roadmap phase 0.1 ([plan](specs/2026-12-24-project-skeletons/plan.md)). Until then, only the tool setup below applies.
+
+### 1. Install the tools (once per machine)
+
+| Tool | macOS | Windows |
+|---|---|---|
+| Git | Included with Xcode Command Line Tools | [git-scm.com](https://git-scm.com) |
+| Docker Desktop | [docker.com](https://www.docker.com/products/docker-desktop/) | Same, with the **WSL 2** backend turned on |
+| FVM | `curl -fsSL https://fvm.app/install.sh \| bash` | `choco install fvm` |
+| Platform SDK | Xcode (iOS simulator) | Android Studio (Android emulator) |
+| Editor | VS Code: accept the recommended extensions when asked | Same |
+
+**Windows only:**
+
+- Turn on **Developer Mode** (Settings → System → For developers). FVM needs it to create its SDK link.
+- Before cloning, run `git config --global core.autocrlf false`. The repo's `.gitattributes` handles line endings.
+
+### 2. First-time setup in the repo
+
+```sh
+git clone https://github.com/tasneem-bj/SDD-Practice.git
+cd SDD-Practice
+docker compose build          # builds the backend image
+fvm install                   # downloads the Flutter version in .fvmrc
+```
+
+After phase 0.1, also run:
+
+```sh
+cp backend/.env.example backend/.env          # then fill in your own values
+cp recommender/.env.example recommender/.env
+cp mobile/.env.example mobile/.env
+docker compose run --rm backend composer install
+docker compose run --rm backend npm install
+docker compose run --rm backend php artisan key:generate
+cd mobile && fvm flutter pub get
+```
+
+### 3. Daily commands
+
+| Task | Command |
+|---|---|
+| Start backend + recommender | `docker compose up` |
+| Laravel app | http://localhost:8000 |
+| Recommender API docs | http://localhost:8001/docs |
+| Run an artisan / composer / npm command | `docker compose run --rm backend php artisan migrate` |
+| Laravel tests | `docker compose run --rm backend php artisan test` |
+| Python tests | `docker compose run --rm recommender pytest` |
+| Flutter app | `cd mobile && fvm flutter run` |
+| Flutter tests | `cd mobile && fvm flutter test` |
+| Stop everything | `docker compose down` |
+
+### After pulling changes
+
+- `composer.lock` or `package-lock.json` changed: run `composer install` or `npm install` (through `docker compose run --rm backend ...`).
+- `pubspec.lock` changed: run `fvm flutter pub get`.
+- `recommender/requirements.txt` changed: nothing to do. The service installs it on start.
+- `.fvmrc` or `docker/` changed: run `fvm install` or `docker compose build`.
+
+### Rules that prevent conflicts
+
+- Add or upgrade dependencies only with the tools (`composer require`, `npm install <pkg>`, `fvm flutter pub add`), and commit the lockfile in the same commit.
+- If a lockfile conflicts in a merge, don't edit it by hand. Take the main branch's version, then run the same `require` / `add` command again.
+- Changing a tool version (`.fvmrc`, `docker/`, an image tag) is its own small PR, so both developers switch together.
+- Never commit a `.env` file. Add new settings to the matching `.env.example`.
+
 ## Team
 
 - Tasneem Ali Awlad Al-Haj

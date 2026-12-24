@@ -2,40 +2,52 @@
 
 See [requirements.md](requirements.md) for scope and decisions, and [validation.md](validation.md) for merge criteria.
 
-## 1. PHP upgrade
+## 1. Shared environment (prepared before the developers start)
 
-1.1 Show the user the exact command to install PHP 8.4 (`brew install php@8.4`) and get approval before running it.
-1.2 Install PHP 8.4.
-1.3 Make sure the new PHP comes before XAMPP's PHP 8.2.4 on `PATH`, and that `composer -V` reports the new PHP.
-1.4 Record the installed PHP version in requirements.md.
+1.1 [x] Add `.gitattributes` (LF line endings for text files; mark binaries and lockfiles) and `.editorconfig`.
+1.2 [x] Add a root `.gitignore` for OS and editor files, `.env` files and `.fvm/`.
+1.3 [x] Add `.fvmrc` pinning Flutter 3.47.9.
+1.4 [x] Add `docker/backend/Dockerfile`: `php:8.4-cli` with `pdo_pgsql`, `pgsql`, `intl`, `zip`, `bcmath`, `pcntl`, Composer from `composer:2`, Node from `node:24`, running as a non-root user.
+1.5 [x] Add `docker/recommender/entrypoint.sh`: keeps a virtualenv in a Docker volume in sync with `requirements.txt` on every start.
+1.6 [x] Add `compose.yaml` with services `backend` (port 8000), `recommender` (port 8001, `uvicorn app.main:app --reload`) and `vite` (port 5173, profile `assets`, for Stage 1.6).
+1.7 [x] Add shared VS Code settings (`.vscode/extensions.json`, `.vscode/settings.json` pointing the Flutter SDK at FVM).
+1.8 [x] Add the development setup section to the root `README.md`.
 
-## 2. Laravel app (`backend/`)
+The Dockerfiles live in `docker/`, not in the project folders, so `backend/` is still empty when `composer create-project` runs.
 
-2.1 Create a Laravel 13.x project in `backend/` with Composer.
-2.2 Confirm `backend/.env` is gitignored and `backend/.env.example` is committed.
-2.3 Replace PHPUnit with Pest and convert the default example tests to Pest.
-2.4 Run the tests (`php artisan test` or `./vendor/bin/pest`). They must pass.
-2.5 Run `php artisan serve` and check that the welcome page loads.
+## 2. Developer tools (each developer, on their own machine)
 
-## 3. Flutter app (`mobile/`)
+2.1 Follow the README prerequisites: Docker Desktop, FVM, and Xcode (macOS) or Android Studio (Windows).
+2.2 Run `docker compose build`, and check `docker compose version` and `fvm --version`.
+2.3 Run `fvm install` in the repo, and check that `fvm flutter --version` reports 3.47.9.
 
-3.1 Create a Flutter project in `mobile/` with platforms iOS and Android.
-3.2 Add `mobile/.env.example`, and gitignore `mobile/.env`.
-3.3 Make sure the default widget test passes with `flutter test`.
-3.4 Run the app on an iOS simulator with `flutter run`.
+## 3. Laravel app (`backend/`)
+
+3.1 Create a Laravel 13.x project: `docker compose run --rm backend composer create-project laravel/laravel:^13.0 .`
+3.2 Confirm `backend/.env` is gitignored, and `backend/.env.example`, `composer.lock` and `package-lock.json` are committed.
+3.3 Replace PHPUnit with Pest and convert the default example tests to Pest.
+3.4 Run the tests (`docker compose run --rm backend php artisan test`). They must pass.
+3.5 Run `docker compose up backend` and check that the welcome page loads on `http://localhost:8000`.
 
 ## 4. Python service (`recommender/`)
 
-4.1 Create a virtualenv with `/opt/homebrew/bin/python3.11`, and gitignore it.
-4.2 Add a pinned dependency file with FastAPI, uvicorn and pytest.
-4.3 Add a minimal FastAPI app.
-4.4 Add `recommender/.env.example`, and gitignore `recommender/.env`.
-4.5 Add one sample pytest test and make sure it passes.
-4.6 Run the app with `uvicorn` and check that `/docs` loads.
+4.1 Add `recommender/requirements.txt` with exact (`==`) versions of FastAPI, uvicorn and pytest.
+4.2 Add a minimal FastAPI app at `recommender/app/main.py` (the module path `compose.yaml` runs).
+4.3 Add `recommender/.env.example`.
+4.4 Add one sample pytest test and make sure it passes (`docker compose run --rm recommender pytest`).
+4.5 Run `docker compose up recommender` and check that `http://localhost:8001/docs` loads.
 
-## 5. Docs & wrap-up
+## 5. Flutter app (`mobile/`)
 
-5.1 Update the root `README.md` with prerequisites (PHP 8.4, Composer, Flutter, Python 3.11, Node) and install, run and test steps for each project.
-5.2 Check that no `.env` file or other secret is tracked by git.
-5.3 Update the Versions table in requirements.md with the exact installed versions.
-5.4 Go through [validation.md](validation.md) and tick every item.
+5.1 Create a Flutter project in `mobile/` with `fvm flutter create`, platforms iOS and Android.
+5.2 Commit `pubspec.lock`.
+5.3 Add `mobile/.env.example`, and gitignore `mobile/.env`.
+5.4 Make sure the default widget test passes with `fvm flutter test`.
+5.5 Run the app with `fvm flutter run`: on an iOS simulator (macOS) and on an Android emulator (Windows).
+
+## 6. Docs & wrap-up
+
+6.1 Check the root `README.md` setup steps against what was built, and fix anything that differs.
+6.2 Check that no `.env` file or other secret is tracked by git.
+6.3 Fill in the pinned Versions table in requirements.md.
+6.4 Go through [validation.md](validation.md) and tick every item. The Windows items are checked by the Windows developer on their machine.
