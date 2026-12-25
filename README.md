@@ -15,7 +15,8 @@ A smart application for parents to track their children's vaccinations, nutritio
 
 - **Mobile app:** Flutter
 - **Backend & admin dashboard:** Laravel (admin dashboard in Blade + Tailwind CSS)
-- **Database & auth:** Supabase (PostgreSQL + Supabase Auth)
+- **Database:** PostgreSQL (Supabase)
+- **Authentication:** Laravel Sanctum
 - **Notifications:** Firebase Cloud Messaging
 - **Meal recommendations:** Python microservice (FastAPI)
 
@@ -69,7 +70,7 @@ docker compose run --rm backend php artisan key:generate
 cd mobile && fvm flutter pub get
 ```
 
-There is no local database. Both developers use one **shared Supabase dev project**, and the automated tests use in-memory SQLite. Get the dev project's connection details and keys from your teammate privately (not through git or the PR), and put them in your `.env` files.
+There is no local database. Both developers use one **shared Supabase dev project**, and the automated tests use in-memory SQLite. Get the dev database's connection details from your teammate privately (not through git or the PR), and put them in your `.env` files.
 
 ### 3. Daily commands
 

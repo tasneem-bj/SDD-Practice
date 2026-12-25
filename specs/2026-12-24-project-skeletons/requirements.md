@@ -51,7 +51,7 @@ Branch: `feature/0.1-project-skeletons`
 | CI (tests and lint run automatically) | 0.4 |
 | Arabic & RTL setup | 0.5 |
 | Tailwind / admin dashboard | 1.6 and later |
-| Supabase Auth (replaces Sanctum) | 1.1 |
+| Parent registration & login with Laravel Sanctum | 1.1 |
 
 ## Decisions
 
