@@ -22,14 +22,14 @@ Order: **Foundation → Accounts & admin → Child profile → Vaccines → Grow
 
 | # | Phase | Outcome | Owner |
 |---|---|---|---|
-| 1.1 | Supabase Auth in the API | Supabase Auth project set up; the API accepts only valid Supabase access tokens and creates the Laravel user on the first request; tested with faked tokens | TBD |
-| 1.2 | Parent auth screens (mobile) | Sign up, log in, log out in Flutter with Supabase Auth; API calls carry the token | TBD |
-| 1.3 | Email verification | Supabase Auth sends a code to the parent's email; the account is verified when the code is entered | TBD |
-| 1.4 | Password reset | Parent resets a forgotten password through Supabase Auth | TBD |
-| 1.5 | Account deletion | Parent deletes their account: Laravel removes their data and deletes the Supabase Auth user | TBD |
-| 1.6 | Admin login & dashboard shell | Admin signs in with Supabase Auth; admin-only web dashboard with an empty home page | TBD |
+| 1.1 | Parent registration & login (API) with Sanctum | Register, log-in and log-out endpoints with Sanctum token auth (one token per device), with tests | TBD |
+| 1.2 | Parent auth screens (mobile) | Sign up, log in, log out in Flutter through the Laravel API; API calls carry the Sanctum token | TBD |
+| 1.3 | Email verification | Laravel sends a 6-digit code to the parent's email (SMTP); the account is verified when the code is entered | TBD |
+| 1.4 | Password reset | Parent resets a forgotten password with a 6-digit code that Laravel sends by email | TBD |
+| 1.5 | Account deletion | Parent deletes their account: Laravel removes their data and revokes all their Sanctum tokens | TBD |
+| 1.6 | Admin login & dashboard shell | Admin logs in with Laravel session auth; admin-only web dashboard with an empty home page | TBD |
 | 1.7 | Roles | Parent vs admin roles, stored in Laravel, enforced on API and dashboard | TBD |
-| 1.8 | User management (admin) | Admin lists, views, deactivates and reactivates users (banned and unbanned in Supabase Auth) | TBD |
+| 1.8 | User management (admin) | Admin lists, views, deactivates and reactivates users; deactivating revokes all the user's Sanctum tokens | TBD |
 
 ## Stage 2: Child Profile
 

@@ -3,23 +3,17 @@
 ## Overview
 
 ```
-      ┌───────────────────────────────────────────────────────────────┐
-      │   Supabase Auth: sign-up, log-in, email code, password reset  │
-      └───────────────────────────────────────────────────────────────┘
-         ▲                                                     ▲
-         │ parents sign in            verify token, admin API  │
-         │                                                     │
-┌────────┴─────────┐        HTTPS / JSON         ┌─────────────┴─────────────┐
+┌──────────────────┐        HTTPS / JSON         ┌───────────────────────────┐
 │  Flutter mobile  │ ──────────────────────────▶ │  Laravel API + Admin web  │
 │  app (parents)   │ ◀────── FCM push ────────── │  dashboard                │
 └──────────────────┘                             └─────────────┬─────────────┘
                                                                │
-                                     ┌─────────────────────────┼──────────────────────┐
-                                     ▼                         ▼                      ▼
-                          ┌────────────────────┐   ┌──────────────────────┐  ┌──────────────────┐
-                          │ PostgreSQL         │   │ Python meal-         │  │ Firebase Cloud   │
-                          │ (Supabase)         │   │ recommendation svc   │  │ Messaging (FCM)  │
-                          └────────────────────┘   └──────────────────────┘  └──────────────────┘
+                   ┌────────────────────┬──────────────────────┼──────────────────────┐
+                   ▼                    ▼                      ▼                      ▼
+        ┌────────────────────┐ ┌─────────────────┐ ┌──────────────────────┐ ┌──────────────────┐
+        │ PostgreSQL         │ │ Email service   │ │ Python meal-         │ │ Firebase Cloud   │
+        │ (Supabase)         │ │ (SMTP)          │ │ recommendation svc   │ │ Messaging (FCM)  │
+        └────────────────────┘ └─────────────────┘ └──────────────────────┘ └──────────────────┘
 ```
 
 ## Components
@@ -27,7 +21,7 @@
 ### Mobile app: Flutter
 - **Language:** Dart, Flutter stable channel
 - **Targets:** iOS and Android from one codebase
-- **Talks to:** the Laravel REST API, and **Supabase Auth** (`supabase_flutter`) only for sign-up, log-in, log-out, email verification and password reset. It never reads or writes the database directly. Every API call carries the parent's Supabase access token.
+- **Talks to:** the Laravel REST API only, including sign-up, log-in, log-out, email verification, password reset and account deletion. It never talks to Supabase directly (no Supabase Auth, no database access). Every API call carries the device's Sanctum token.
 - **Push:** `firebase_messaging` for receiving FCM notifications
 - **Charts:** a Flutter charting library for WHO height and weight curves
 - **Localization:** Flutter `intl`; Arabic with RTL is the default from the start
@@ -35,18 +29,18 @@
 ### Backend API & admin dashboard: Laravel
 - **Language:** PHP, current Laravel LTS/stable
 - **API:** versioned REST (`/api/v1/...`), JSON responses
-- **Auth:** **Supabase Auth** for parents and admins (not Laravel Sanctum).
-  - **API:** checks the Supabase access token (JWT) on every request, and maps its Supabase user ID to a Laravel `users` row, creating it on the first request.
-  - **Admin dashboard:** signs admins in through Supabase Auth, then keeps a normal Laravel session.
-  - **Roles** (parent or admin) are stored in Laravel's own tables, not in Supabase.
-  - **Supabase admin API:** Laravel calls it with the service role key, server-side only, to delete a user (account deletion) and to ban or unban one (deactivate or reactivate).
+- **Auth:** **Laravel Sanctum** for parents and admins. Sign-up, log-in, email verification, password reset, log-out and account deletion all go through the Laravel API.
+  - **Mobile app:** Sanctum token auth, with one token per device.
+  - **Admin dashboard:** Laravel session auth.
+  - **Email verification and password reset:** Laravel generates a 6-digit code, stores it hashed in the `verification_codes` table with an expiry, and sends it through the external email service (SMTP).
+  - **Roles** (parent or admin), deactivating and reactivating accounts, and deleting accounts are handled in Laravel. Deactivating or deleting an account revokes all its Sanctum tokens.
 - **Admin dashboard:** server-rendered inside the same Laravel app with **Blade + Tailwind CSS** (not Filament), with role-based access for admins only. The admin screens are already designed in Google Stitch; the Stitch exports (HTML + Tailwind) are converted into Blade templates. Arabic with RTL is the default from the start. It manages users, vaccination rules, foods, allergies and developmental-stage content.
 - **Responsibilities:** users and children, vaccine schedule generation and **rescheduling when a dose is delayed**, height/weight growth calculations against WHO standards (z-scores/percentiles), developmental-stage content, scheduling and sending reminders (vaccinations, monthly measurements, new stages)
 - **Jobs & scheduling:** Laravel queues + scheduler for reminder dispatch
 
 ### Database: PostgreSQL (Supabase)
 - Managed PostgreSQL hosted on Supabase. There is no local database.
-- Laravel is the **only** client that writes app data (via Eloquent and migrations). Supabase Auth manages its own `auth` schema, and Laravel never migrates it.
+- Laravel is the **only** client that writes app data (via Eloquent and migrations). Supabase is used as the PostgreSQL database only.
 - Laravel migrations are the single source of truth for the app schema
 - **Environments:**
 
@@ -68,6 +62,10 @@
 - Device tokens are stored per user and device in PostgreSQL
 - Reminders are scheduled by Laravel. FCM only delivers them.
 
+### Email: external SMTP service
+- Laravel sends the email verification and password reset codes through an external email service over SMTP
+- Called by Laravel only
+
 ### Meal recommendations: Python microservice
 - **Language:** Python 3 with FastAPI
 - **Called by:** Laravel only (internal, not exposed to the mobile app)
@@ -80,9 +78,9 @@
 
 | Concern | Standard |
 |---|---|
-| Security | HTTPS everywhere; secrets in environment variables, never in git; encryption at rest via Supabase; the Supabase service role key stays on the server and never goes into the mobile app |
-| Privacy | Minimal data collection; parent-initiated account deletion removes both the Laravel data and the Supabase Auth user |
-| Testing | Laravel: Pest feature tests on in-memory SQLite, with Supabase tokens faked; Flutter: unit + widget tests; Python: pytest |
+| Security | HTTPS everywhere; secrets in environment variables, never in git; encryption at rest via Supabase |
+| Privacy | Minimal data collection; parent-initiated account deletion removes the parent's data and revokes all their Sanctum tokens |
+| Testing | Laravel: Pest feature tests on in-memory SQLite; Flutter: unit + widget tests; Python: pytest |
 | Medical data correctness | WHO calculations, schedule generation and delay rescheduling covered by tests against published reference values |
 | Disclaimer | Health screens state that the app is a supporting information tool and does not replace consulting a doctor |
 | API contract | Documented (OpenAPI) and versioned |
