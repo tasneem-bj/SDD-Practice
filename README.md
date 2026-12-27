@@ -72,6 +72,14 @@ cd mobile && fvm flutter pub get
 
 There is no local database. Both developers use one **shared Supabase dev project**, and the automated tests use in-memory SQLite. Get the dev database's connection details from your teammate privately (not through git or the PR), and put them in your `.env` files.
 
+#### Connecting Google Stitch
+
+The screens in our Google Stitch project are the visual reference for the app and the admin dashboard (see *UI designs* in [tech-stack.md](specs/tech-stack.md#ui-designs)). Claude Code reads them through a Stitch connection, which each developer sets up once:
+
+1. Get **your own** API key from the Stitch settings.
+2. Add the Stitch connection to Claude Code on your own machine only: in your user-level Claude Code settings, or with the key in an environment variable.
+3. **Never commit the key**: not in a spec, the README, the CHANGELOG, `.mcp.json` or any other project file.
+
 ### 3. Daily commands
 
 | Task | Command |

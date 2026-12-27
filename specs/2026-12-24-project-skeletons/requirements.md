@@ -39,7 +39,7 @@ Branch: `feature/0.1-project-skeletons`
   - Laravel: **Pest**, replacing the default PHPUnit example tests
   - Flutter: `flutter_test`
   - Python: `pytest`
-- Use PHP **8.4** (in the backend Docker image), because Laravel 13.x requires 8.3 or later (see Decisions).
+- Use **Laravel 12** with PHP **8.4** (in the backend Docker image). Laravel 12 supports PHP 8.2 to 8.5 (see Decisions).
 - Root `README.md` documents how to install and run each project on macOS and Windows.
 
 ### Out of scope (later phases)
@@ -58,7 +58,7 @@ Branch: `feature/0.1-project-skeletons`
 1. **Layout:** monorepo with top-level folders `backend/`, `mobile/`, `recommender/`.
 2. **Extras beyond the framework scaffold:** the shared dev environment (Docker Compose, FVM, lockfiles, `.gitattributes`, `.editorconfig`), `.env.example` files and test runners only.
 3. **Dev environment: Docker + FVM.** The team uses macOS and Windows, and installing the same PHP and Python versions natively on both is hard. Decision: **run `backend/` and `recommender/` in Docker Compose, and pin Flutter with FVM.** Flutter stays native because the iOS simulator and the Android emulator cannot run inside Docker. Each developer installs only Docker Desktop, FVM and an IDE. Windows uses Docker Desktop with the WSL 2 backend. This replaces the earlier plan to install PHP 8.4 with Homebrew.
-4. **PHP:** Laravel 13.x requires `php ^8.3`, and Laravel's support table lists PHP 8.3–8.5. Decision: **PHP 8.4, from the official `php:8.4` Docker image.** PHP 8.4 is also supported by Laravel 11 and 12. No PHP needs to be installed on the developer's machine.
+4. **Laravel and PHP:** Decision: **Laravel 12** (`laravel/laravel:^12.0`) instead of Laravel 13. Laravel 12 requires `php ^8.2`, and Laravel's support table lists PHP 8.2–8.5 for it. Decision: **PHP 8.4, from the official `php:8.4` Docker image**, unchanged. PHP 8.4 is also supported by Laravel 11. No PHP needs to be installed on the developer's machine, and the Docker setup does not change.
 5. **Python:** FastAPI 0.168.4 requires `>=3.11`. Decision: **Python 3.11, from the official `python:3.11-slim` Docker image.** Dependencies are pinned with exact versions in `requirements.txt`.
 6. **Android:** the Windows developer cannot run the iOS simulator, so Android is their only target. Decision: **validate Flutter on iOS (macOS) and on the Android emulator (Windows) in this phase.** Each developer fixes their own `flutter doctor` issues for their target.
 7. **Laravel tests:** **Pest** (as set in the tech stack).
@@ -70,9 +70,9 @@ Installed versions found on the development machine on 2026-12-24:
 
 | Tool | Installed | Required by latest | Action |
 |---|---|---|---|
-| PHP | 8.2.4 (XAMPP); now 8.4.29 (Homebrew `php@8.4`) | Laravel 13.x: `^8.3` | **Upgraded to 8.4.29** |
+| PHP | 8.2.4 (XAMPP); now 8.4.29 (Homebrew `php@8.4`) | Laravel 12.x: `^8.2` | **Upgraded to 8.4.29** |
 | Composer | 2.10.3 | — | Use as is |
-| Laravel | — | latest `laravel/laravel` v13.11.0 | Install 13.x |
+| Laravel | — | latest Laravel 12: `laravel/laravel` v12.12.2 | Install 12.x |
 | Flutter | 3.47.1 (stable) | — | Use as is |
 | Dart | 3.13.1 | — | Use as is |
 | Python | 3.9.6 (system), 3.11.15 (Homebrew) | FastAPI 0.168.4: `>=3.11` | Use 3.11.15 |
@@ -89,7 +89,7 @@ With Docker + FVM (Decision 3), the table above is history: the pinned versions 
 | Node / npm | `docker/backend/Dockerfile` (`node:24` image) | 24.x |
 | Python | `compose.yaml` (`python:3.11-slim` image) | 3.11.x |
 | Flutter | `.fvmrc` | 3.47.9 (stable) |
-| Laravel, Pest | `backend/composer.lock` | to fill in |
+| Laravel (12.x), Pest | `backend/composer.lock` | to fill in |
 | FastAPI, uvicorn, pytest | `recommender/requirements.txt` | to fill in |
 
 After implementation, fill in the exact versions in this table.
