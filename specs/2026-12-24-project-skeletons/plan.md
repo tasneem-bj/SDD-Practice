@@ -29,7 +29,7 @@ Owner: Both
 
 Owner: TBD
 
-3.1 Create a Laravel 13.x project: `docker compose run --rm backend composer create-project laravel/laravel:^13.0 .`
+3.1 Create a Laravel 12.x project: `docker compose run --rm backend composer create-project laravel/laravel:^12.0 .`
 3.2 Confirm `backend/.env` is gitignored, and `backend/.env.example`, `composer.lock` and `package-lock.json` are committed.
 3.3 Replace PHPUnit with Pest and convert the default example tests to Pest.
 3.4 Run the tests (`docker compose run --rm backend php artisan test`). They must pass.

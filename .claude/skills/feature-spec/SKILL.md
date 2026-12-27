@@ -39,6 +39,7 @@ Read these so your questions are informed rather than generic:
 - `specs/roadmap.md`: the phase's outcome, and the phases right before and after it. Their outcomes set this phase's scope boundary: anything that belongs to a later phase goes in *Out of scope*, with that phase's number.
 - The most recent spec folder in `specs/`, as the style reference to match.
 - The code the phase touches, if it exists, so you don't ask questions the code already answers.
+- **For any phase with UI** (Flutter screens or admin dashboard pages): the matching screens in the Google Stitch project "Remix of Arabic Baby Care Onboarding App Edited" (project ID `14292862199377992446`), read through the Stitch connection (see *UI designs* in `specs/tech-stack.md`). Use only this Stitch project. Never read or use screens from any other Stitch project, including the shared Arabic Baby Care Onboarding App, even if their names are similar. If you can't tell which screens match, or the Stitch connection isn't set up, ask the developer.
 
 ## 5. Interview the user (before writing anything to disk)
 
@@ -71,9 +72,17 @@ Branch: `feature/<phase>-<feature-name>`
 ### Out of scope (later phases)
 | Item | Phase |
 
+## UI designs
+Only for a phase with UI.
+Stitch project: Remix of Arabic Baby Care Onboarding App Edited (`14292862199377992446`)
+The screens this phase builds, one row each:
+| Screen (as named in Stitch) | Screen ID | Used for |
+
 ## Decisions
 1. **<Topic>:** the fact or constraint that forced a choice. Decision: **<what was chosen>**, and why.
 ```
+
+For a phase with UI, list every matching Stitch screen under *UI designs*: its name exactly as Stitch shows it and its screen ID (from the Stitch connection), with the project ID line above the table, so the developer can check each screen. Every screen must come from project `14292862199377992446`. The designs set the look; texts and behavior follow the specs, and where a design differs from them, record the difference as a decision (the specs win).
 
 Record every answer from the interview as a numbered decision, with its reason. The reason is what lets a later developer tell whether the decision still holds.
 

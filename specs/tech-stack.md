@@ -27,7 +27,7 @@
 - **Localization:** Flutter `intl`; Arabic with RTL is the default from the start
 
 ### Backend API & admin dashboard: Laravel
-- **Language:** PHP, current Laravel LTS/stable
+- **Language:** PHP, Laravel 12
 - **API:** versioned REST (`/api/v1/...`), JSON responses
 - **Auth:** **Laravel Sanctum** for parents and admins. Sign-up, log-in, email verification, password reset, log-out and account deletion all go through the Laravel API.
   - **Mobile app:** Sanctum token auth, with one token per device.
@@ -70,9 +70,18 @@
 - **Language:** Python 3 with FastAPI
 - **Called by:** Laravel only (internal, not exposed to the mobile app)
 - **Safety rule:** meal safety filtering (by age and allergies) is done in **Laravel**, before the service is called. The Python service only ranks the safe meals Laravel sends it, and never adds meals.
-- **Input:** child age (months), the safe meals filtered by Laravel, and the child's previous food ratings
-- **Output:** the same safe meals as a ranked list of meal IDs
+- **Input:** the safe foods filtered by Laravel, with their properties, and the child's previous food ratings
+- **Output:** the same safe foods, ranked, each with a short reason for suggesting it
 - **Ranking:** content-based filtering with cosine similarity, built from the child's previous food ratings. This is a core part of the project from the start.
+
+## UI designs
+
+- **Stitch project:** "Remix of Arabic Baby Care Onboarding App Edited", project ID `14292862199377992446`. Use only this Stitch project. Never read or use screens from any other Stitch project, including the shared Arabic Baby Care Onboarding App, even if their names are similar.
+- The screens in this **Google Stitch** project are the visual reference for the Flutter app and the admin dashboard: colors, fonts, spacing, corner radius, components and layout. Claude Code reads them through the Stitch connection.
+- Each phase with UI lists the screens it uses in its requirements.md, under *UI designs*, with the screen names and this project ID.
+- **Admin dashboard:** the Stitch HTML + Tailwind is converted into Blade templates.
+- **Flutter:** the screens are rebuilt in Flutter to match the designs; the HTML is a reference only.
+- Texts and behavior follow the specs. If a design differs from them, the specs win.
 
 ## Cross-cutting Standards
 
