@@ -2,6 +2,8 @@
 
 A smart application for parents to track their children's vaccinations, nutrition, and growth from birth to 36 months.
 
+> This app is a supporting information tool and does not replace consulting a doctor.
+
 ## Features
 
 - **Vaccinations:** automatic schedule from the birth date, with rescheduling when a vaccine is delayed.
@@ -16,6 +18,7 @@ A smart application for parents to track their children's vaccinations, nutritio
 - **Mobile app:** Flutter
 - **Backend & admin dashboard:** Laravel (admin dashboard in Blade + Tailwind CSS)
 - **Database:** PostgreSQL (Supabase)
+- **Authentication:** Laravel Sanctum
 - **Notifications:** Firebase Cloud Messaging
 - **Meal recommendations:** Python microservice (FastAPI)
 
@@ -60,7 +63,7 @@ fvm install                   # downloads the Flutter version in .fvmrc
 After phase 0.1, also run:
 
 ```sh
-cp backend/.env.example backend/.env          # then fill in your own values
+cp backend/.env.example backend/.env          # then fill in the values (see below)
 cp recommender/.env.example recommender/.env
 cp mobile/.env.example mobile/.env
 docker compose run --rm backend composer install
@@ -69,6 +72,16 @@ docker compose run --rm backend php artisan key:generate
 cd mobile && fvm flutter pub get
 ```
 
+There is no local database. Both developers use one **shared Supabase dev project**, and the automated tests use in-memory SQLite. Get the dev database's connection details from your teammate privately (not through git or the PR), and put them in your `.env` files.
+
+#### Connecting Google Stitch
+
+The screens in our Google Stitch project are the visual reference for the app and the admin dashboard (see *UI designs* in [tech-stack.md](specs/tech-stack.md#ui-designs)). Claude Code reads them through a Stitch connection, which each developer sets up once:
+
+1. Get **your own** API key from the Stitch settings.
+2. Add the Stitch connection to Claude Code on your own machine only: in your user-level Claude Code settings, or with the key in an environment variable.
+3. **Never commit the key**: not in a spec, the README, the CHANGELOG, `.mcp.json` or any other project file.
+
 ### 3. Daily commands
 
 | Task | Command |
@@ -76,7 +89,8 @@ cd mobile && fvm flutter pub get
 | Start backend + recommender | `docker compose up` |
 | Laravel app | http://localhost:8000 |
 | Recommender API docs | http://localhost:8001/docs |
-| Run an artisan / composer / npm command | `docker compose run --rm backend php artisan migrate` |
+| Run an artisan / composer / npm command | `docker compose run --rm backend php artisan <command>` |
+| Migrate the shared dev database | `... php artisan migrate:status` first, then `... php artisan migrate` (see the rules below) |
 | Laravel tests | `docker compose run --rm backend php artisan test` |
 | Python tests | `docker compose run --rm recommender pytest` |
 | Flutter app | `cd mobile && fvm flutter run` |
@@ -96,10 +110,17 @@ cd mobile && fvm flutter pub get
 - If a lockfile conflicts in a merge, don't edit it by hand. Take the main branch's version, then run the same `require` / `add` command again.
 - Changing a tool version (`.fvmrc`, `docker/`, an image tag) is its own small PR, so both developers switch together.
 - Never commit a `.env` file. Add new settings to the matching `.env.example`.
+- **Shared dev database** (full rules in [tech-stack.md](specs/tech-stack.md#database-postgresql-supabase)):
+  - Run `php artisan migrate:status` before every `migrate`. If it shows migrations that your branch doesn't have, the other developer migrated from their branch: talk before migrating.
+  - Never run `migrate:fresh`, `migrate:reset`, `migrate:rollback` or `db:wipe` on it.
+  - Migrations only add. Dropping or renaming something needs the other developer's agreement first.
+
+### Troubleshooting
+
+- **Laravel can't connect to the database:** in the Supabase dashboard, copy the connection string of the **Session pooler**, not the direct connection, into `backend/.env`. The direct connection may need IPv6, which Docker Desktop often lacks.
+- **The database stopped answering after a quiet week:** Supabase pauses free projects after 1 week of inactivity. Open the project in the Supabase dashboard and click **Resume project**. The data stays.
 
 ## Team
 
 - Tasneem Ali Awlad Al-Haj
-- Muntaha Ibrahim Harakat
-
-> This app is a supporting information tool and does not replace consulting a doctor.
+- Montaha Ibrahim Harakat

@@ -4,6 +4,8 @@ See [requirements.md](requirements.md) for scope and decisions, and [validation.
 
 ## 1. Shared environment (prepared before the developers start)
 
+Owner: advisor (done)
+
 1.1 [x] Add `.gitattributes` (LF line endings for text files; mark binaries and lockfiles) and `.editorconfig`.
 1.2 [x] Add a root `.gitignore` for OS and editor files, `.env` files and `.fvm/`.
 1.3 [x] Add `.fvmrc` pinning Flutter 3.47.9.
@@ -17,19 +19,25 @@ The Dockerfiles live in `docker/`, not in the project folders, so `backend/` is 
 
 ## 2. Developer tools (each developer, on their own machine)
 
+Owner: Both
+
 2.1 Follow the README prerequisites: Docker Desktop, FVM, and Xcode (macOS) or Android Studio (Windows).
 2.2 Run `docker compose build`, and check `docker compose version` and `fvm --version`.
 2.3 Run `fvm install` in the repo, and check that `fvm flutter --version` reports 3.47.9.
 
 ## 3. Laravel app (`backend/`)
 
-3.1 Create a Laravel 13.x project: `docker compose run --rm backend composer create-project laravel/laravel:^13.0 .`
+Owner: TBD
+
+3.1 Create a Laravel 12.x project: `docker compose run --rm backend composer create-project laravel/laravel:^12.0 .`
 3.2 Confirm `backend/.env` is gitignored, and `backend/.env.example`, `composer.lock` and `package-lock.json` are committed.
 3.3 Replace PHPUnit with Pest and convert the default example tests to Pest.
 3.4 Run the tests (`docker compose run --rm backend php artisan test`). They must pass.
 3.5 Run `docker compose up backend` and check that the welcome page loads on `http://localhost:8000`.
 
 ## 4. Python service (`recommender/`)
+
+Owner: TBD
 
 4.1 Add `recommender/requirements.txt` with exact (`==`) versions of FastAPI, uvicorn and pytest.
 4.2 Add a minimal FastAPI app at `recommender/app/main.py` (the module path `compose.yaml` runs).
@@ -39,6 +47,8 @@ The Dockerfiles live in `docker/`, not in the project folders, so `backend/` is 
 
 ## 5. Flutter app (`mobile/`)
 
+Owner: TBD
+
 5.1 Create a Flutter project in `mobile/` with `fvm flutter create`, platforms iOS and Android.
 5.2 Commit `pubspec.lock`.
 5.3 Add `mobile/.env.example`, and gitignore `mobile/.env`.
@@ -46,6 +56,8 @@ The Dockerfiles live in `docker/`, not in the project folders, so `backend/` is 
 5.5 Run the app with `fvm flutter run`: on an iOS simulator (macOS) and on an Android emulator (Windows).
 
 ## 6. Docs & wrap-up
+
+Owner: TBD
 
 6.1 Check the root `README.md` setup steps against what was built, and fix anything that differs.
 6.2 Check that no `.env` file or other secret is tracked by git.

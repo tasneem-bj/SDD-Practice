@@ -26,7 +26,7 @@ Help parents follow their child's health from **birth to 36 months** with one si
 
 1. **Safety first.** Vaccination rules, WHO data and allergen rules must come from authoritative sources. When there is doubt, the app takes the conservative path: it hides a meal rather than risk an allergen.
 2. **Not a doctor.** The app is a supporting information tool. It informs and reminds, and never diagnoses. Growth flags and health content carry a clear "consult your doctor" message.
-3. **Privacy of child data.** Child health data is sensitive. We collect only what is needed, encrypt it in transit and at rest, never sell or share it, and let parents delete it.
+3. **Privacy of child data.** Child health data is sensitive. We collect only what is needed, encrypt it in transit and at rest, never sell or share it, and let parents delete it. No parent can reach another parent's data, and admins never see children's health data.
 4. **Simplicity for tired parents.** Every core action takes one or two taps. The language is plain and the design calm and readable.
 5. **Reliable reminders.** A missed reminder is a product failure. Notifications must be dependable and testable.
 6. **Content without releases.** Admins can update rules, foods, allergies and stage content without a new app release.
@@ -44,6 +44,8 @@ Help parents follow their child's health from **birth to 36 months** with one si
 - Data export
 - Offline viewing
 - Store release preparation
+- Premature babies
+- A support or contact system
 
 ## Success Looks Like
 
@@ -56,4 +58,4 @@ Help parents follow their child's health from **birth to 36 months** with one si
 ## Team
 
 - Tasneem Ali Awlad Al-Haj
-- Muntaha Ibrahim Harakat
+- Montaha Ibrahim Harakat
