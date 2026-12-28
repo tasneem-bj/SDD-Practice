@@ -59,7 +59,7 @@
 
 ### Notifications: Firebase Cloud Messaging
 - Laravel sends pushes to FCM using a service account
-- Device tokens are stored per user and device in PostgreSQL
+- A device token is stored per device in PostgreSQL, linked to the account currently logged in on it
 - A device token belongs to the phone, not the person: on log-in it moves to the account now logged in, and it is deleted on log-out.
 - Reminders are scheduled by Laravel. FCM only delivers them.
 
