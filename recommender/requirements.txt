@@ -1,0 +1,4 @@
+# Exact versions only (==). The recommender container installs this on every start.
+fastapi==0.170.1
+uvicorn==0.58.0
+pytest==9.2.0

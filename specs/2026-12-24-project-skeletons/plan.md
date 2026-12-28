@@ -39,11 +39,11 @@ Owner: Both
 
 Owner: Both
 
-4.1 Add `recommender/requirements.txt` with exact (`==`) versions of FastAPI, uvicorn and pytest.
-4.2 Add a minimal FastAPI app at `recommender/app/main.py` (the module path `compose.yaml` runs).
-4.3 Add `recommender/.env.example`.
-4.4 Add one sample pytest test and make sure it passes (`docker compose run --rm recommender pytest`).
-4.5 Run `docker compose up recommender` and check that `http://localhost:8001/docs` loads.
+4.1 [x] Add `recommender/requirements.txt` with exact (`==`) versions of FastAPI, uvicorn and pytest.
+4.2 [x] Add a minimal FastAPI app at `recommender/app/main.py` (the module path `compose.yaml` runs).
+4.3 [x] Add `recommender/.env.example`.
+4.4 [x] Add one sample pytest test and make sure it passes (`docker compose run --rm recommender pytest`).
+4.5 [x] Run `docker compose up recommender` and check that `http://localhost:8001/docs` loads.
 
 ## 5. Flutter app (`mobile/`)
 
