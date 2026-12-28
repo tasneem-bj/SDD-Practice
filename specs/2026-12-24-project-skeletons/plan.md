@@ -49,11 +49,11 @@ Owner: Both
 
 Owner: Both
 
-5.1 Create a Flutter project in `mobile/` with `fvm flutter create`, platforms iOS and Android.
-5.2 Commit `pubspec.lock`.
-5.3 Add `mobile/.env.example`, and gitignore `mobile/.env`.
-5.4 Make sure the default widget test passes with `fvm flutter test`.
-5.5 Run the app with `fvm flutter run`: on an iOS simulator (macOS) and on an Android emulator (Windows).
+5.1 [x] Create a Flutter project in `mobile/` with `fvm flutter create`, platforms iOS and Android.
+5.2 [x] Commit `pubspec.lock`.
+5.3 [x] Add `mobile/.env.example`, and gitignore `mobile/.env`.
+5.4 [x] Make sure the default widget test passes with `fvm flutter test`.
+5.5 Run the app with `fvm flutter run`: on an iOS simulator (macOS) and on an Android emulator (Windows). iOS simulator: done (macOS). Android emulator: still to check on Windows.
 
 ## 6. Docs & wrap-up
 
