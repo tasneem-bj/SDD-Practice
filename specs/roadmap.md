@@ -4,7 +4,7 @@ High-level build order in **very small phases**. Each phase should be shippable 
 
 **Owner** is the developer who implements the phase: Tasneem, Montaha, or Both (the phase's plan.md then gives an owner per task group). TBD until the work is divided.
 
-Order: **Foundation → Accounts & admin → Child profile → Vaccines → Growth → Nutrition → Developmental stages → Polish**
+Order: **Foundation → Accounts & admin → Child profile → Vaccines → Nutrition → Growth → Developmental stages → Polish**
 
 ---
 
@@ -29,7 +29,7 @@ Order: **Foundation → Accounts & admin → Child profile → Vaccines → Grow
 | 1.5 | Account deletion | Parent deletes their account: Laravel removes their data and revokes all their Sanctum tokens | TBD |
 | 1.6 | Admin login & dashboard shell | Admin logs in with Laravel session auth; admin-only web dashboard with an empty home page | TBD |
 | 1.7 | Roles | Parent vs admin roles, stored in Laravel, enforced on API and dashboard | TBD |
-| 1.8 | User management (admin) | Admin lists, views, deactivates, reactivates and deletes users (deleting asks for confirmation first); deactivating or deleting revokes all the user's Sanctum tokens. Log-in is refused for a deactivated account, with a clear message | TBD |
+| 1.8 | User management (admin) | Admin lists users with search and a status filter, and views, deactivates, reactivates and deletes them (deleting asks for confirmation first); deactivating or deleting revokes all the user's Sanctum tokens. Log-in is refused for a deactivated account, with a clear message | TBD |
 | 1.9 | Edit own profile | Parent edits their own data: the name can be edited, the email is read-only | TBD |
 
 ## Stage 2: Child Profile
@@ -64,22 +64,11 @@ Order: **Foundation → Accounts & admin → Child profile → Vaccines → Grow
 | 3.7 | Device token registration | App registers its FCM token with the API | TBD |
 | 3.8 | Vaccine reminders | Scheduler sends reminders before the due date and when overdue, using the updated schedule | TBD |
 | 3.9 | Reminder preferences | Parent turns reminders on or off | TBD |
+| 3.10 | Notification log | In-app list of the parent's notifications, including those not delivered to the phone | TBD |
 
-## Stage 4: Growth Tracking
+## Stage 4: Nutrition
 
-| # | Phase | Outcome | Owner |
-|---|---|---|---|
-| 4.1 | WHO reference data | WHO height-for-age and weight-for-age tables seeded and versioned | TBD |
-| 4.2 | Log measurement (API) | Store height (length) and weight by date | TBD |
-| 4.3 | Log measurement screen | Parent enters a measurement | TBD |
-| 4.4 | Z-score & percentile calc | API computes WHO z-scores and percentiles; tested against WHO values | TBD |
-| 4.5 | Growth chart | Child's points plotted on WHO percentile curves | TBD |
-| 4.6 | Out-of-range alerts | When growth goes out of the normal range, the parent gets a push notification and sees a "consult your doctor" note | TBD |
-| 4.7 | Monthly measurement reminders | Monthly push to record height and weight | TBD |
-
-## Stage 5: Nutrition
-
-> Decided in our use cases; the Stage 5 specs follow these:
+> Decided in our use cases; the Stage 4 specs follow these:
 > - **New foods only:** foods the child has already accepted are excluded from suggestions.
 > - **Python service:** receives the safe foods with their properties and the child's past ratings, and returns each food with a short reason for suggesting it.
 > - **Cross allergies:** meals linked to the child's cross allergies are hidden too.
@@ -87,16 +76,28 @@ Order: **Foundation → Accounts & admin → Child profile → Vaccines → Grow
 > - **Age range:** nutrition covers 6 to 36 months. Under 6 months, a message explains that complementary feeding starts at 6 months.
 > - **No safe food left:** a message replaces the empty list and suggests reviewing the allergies or asking a doctor.
 >
-> Still open, to decide in the Stage 5 specs: a meal with missing allergen data, the order for a child with no ratings, and what happens if the Python service is down.
+> Still open, to decide in the Stage 4 specs: a meal with missing allergen data, the order for a child with no ratings, and what happens if the Python service is down.
 
 | # | Phase | Outcome | Owner |
 |---|---|---|---|
-| 5.1 | Food catalogue (admin) | Admin creates foods and meals with minimum age, ingredients and linked allergies | TBD |
-| 5.2 | Laravel: safe filter | Laravel filters meals by the child's age and allergies; tested so no unsafe meal ever appears | TBD |
-| 5.3 | Food rating (API) | API to rate a food as accepted or rejected; a "rated foods" list; rejected foods are hidden from suggestions and come back after 7 days, or after 90 days at the 10th rejection. Enough for the Python ranking (5.4) to work and be tested | TBD |
-| 5.4 | Python ranking & integration | Laravel sends only the safe meals to the FastAPI service, which ranks them with content-based filtering (cosine similarity) built from the child's previous food ratings | TBD |
-| 5.5 | Meal suggestions screen | Parent sees suggested meals for the child | TBD |
-| 5.6 | Meal details | Ingredients, preparation and allergy info, with a rating button (accepted or rejected) | TBD |
+| 4.1 | Food catalogue (admin) | Admin creates foods and meals with minimum age, ingredients and linked allergies | TBD |
+| 4.2 | Laravel: safe filter | Laravel filters meals by the child's age and allergies; tested so no unsafe meal ever appears | TBD |
+| 4.3 | Food rating (API) | API to rate a food as accepted or rejected; a "rated foods" list; rejected foods are hidden from suggestions and come back after 7 days, or after 90 days at the 10th rejection. Enough for the Python ranking (4.4) to work and be tested | TBD |
+| 4.4 | Python ranking & integration | Laravel sends only the safe meals to the FastAPI service, which ranks them with content-based filtering (cosine similarity) built from the child's previous food ratings | TBD |
+| 4.5 | Meal suggestions screen | Parent sees suggested meals for the child | TBD |
+| 4.6 | Meal details | Ingredients, preparation and allergy info, with a rating button (accepted or rejected) | TBD |
+
+## Stage 5: Growth Tracking
+
+| # | Phase | Outcome | Owner |
+|---|---|---|---|
+| 5.1 | WHO reference data | WHO height-for-age, weight-for-age and weight-for-length/height tables seeded and versioned | TBD |
+| 5.2 | Log measurement (API) | Store height (length) and weight by date | TBD |
+| 5.3 | Log measurement screen | Parent enters, corrects or deletes a measurement | TBD |
+| 5.4 | Z-score & percentile calc | API computes WHO z-scores and percentiles; tested against WHO values | TBD |
+| 5.5 | Growth chart | Child's points plotted on WHO percentile curves | TBD |
+| 5.6 | Out-of-range alerts | When growth goes out of the normal range, the parent gets a push notification and sees a "consult your doctor" note | TBD |
+| 5.7 | Monthly measurement reminders | Monthly push to record height and weight | TBD |
 
 ## Stage 6: Developmental Stages
 

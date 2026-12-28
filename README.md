@@ -2,6 +2,8 @@
 
 A smart application for parents to track their children's vaccinations, nutrition, and growth from birth to 36 months.
 
+> This app is a supporting information tool and does not replace consulting a doctor.
+
 ## Features
 
 - **Vaccinations:** automatic schedule from the birth date, with rescheduling when a vaccine is delayed.
@@ -113,9 +115,12 @@ The screens in our Google Stitch project are the visual reference for the app an
   - Never run `migrate:fresh`, `migrate:reset`, `migrate:rollback` or `db:wipe` on it.
   - Migrations only add. Dropping or renaming something needs the other developer's agreement first.
 
+### Troubleshooting
+
+- **Laravel can't connect to the database:** in the Supabase dashboard, copy the connection string of the **Session pooler**, not the direct connection, into `backend/.env`. The direct connection may need IPv6, which Docker Desktop often lacks.
+- **The database stopped answering after a quiet week:** Supabase pauses free projects after 1 week of inactivity. Open the project in the Supabase dashboard and click **Resume project**. The data stays.
+
 ## Team
 
 - Tasneem Ali Awlad Al-Haj
 - Montaha Ibrahim Harakat
-
-> This app is a supporting information tool and does not replace consulting a doctor.
