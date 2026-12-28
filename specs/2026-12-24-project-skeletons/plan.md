@@ -21,19 +21,19 @@ The Dockerfiles live in `docker/`, not in the project folders, so `backend/` is 
 
 Owner: Both
 
-2.1 Follow the README prerequisites: Docker Desktop, FVM, and Xcode (macOS) or Android Studio (Windows).
-2.2 Run `docker compose build`, and check `docker compose version` and `fvm --version`.
-2.3 Run `fvm install` in the repo, and check that `fvm flutter --version` reports 3.47.9.
+2.1 [x] Follow the README prerequisites: Docker Desktop, FVM, and Xcode (macOS) or Android Studio (Windows).
+2.2 [x] Run `docker compose build`, and check `docker compose version` and `fvm --version`.
+2.3 [x] Run `fvm install` in the repo, and check that `fvm flutter --version` reports 3.47.9.
 
 ## 3. Laravel app (`backend/`)
 
 Owner: Both
 
-3.1 Create a Laravel 12.x project: `docker compose run --rm backend composer create-project laravel/laravel:^12.0 .`
-3.2 Confirm `backend/.env` is gitignored, and `backend/.env.example`, `composer.lock` and `package-lock.json` are committed.
-3.3 Replace PHPUnit with Pest and convert the default example tests to Pest.
-3.4 Run the tests (`docker compose run --rm backend php artisan test`). They must pass.
-3.5 Run `docker compose up backend` and check that the welcome page loads on `http://localhost:8000`.
+3.1 [x] Create a Laravel 12.x project: `docker compose run --rm backend composer create-project laravel/laravel:^12.0 .`
+3.2 [x] Confirm `backend/.env` is gitignored, and `backend/.env.example`, `composer.lock` and `package-lock.json` are committed.
+3.3 [x] Replace PHPUnit with Pest and convert the default example tests to Pest.
+3.4 [x] Run the tests (`docker compose run --rm backend php artisan test`). They must pass.
+3.5 [x] Run `docker compose up backend` and check that the welcome page loads on `http://localhost:8000`.
 
 ## 4. Python service (`recommender/`)
 
