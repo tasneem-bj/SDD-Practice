@@ -27,7 +27,7 @@ Owner: Both
 
 ## 3. Laravel app (`backend/`)
 
-Owner: TBD
+Owner: Both
 
 3.1 Create a Laravel 12.x project: `docker compose run --rm backend composer create-project laravel/laravel:^12.0 .`
 3.2 Confirm `backend/.env` is gitignored, and `backend/.env.example`, `composer.lock` and `package-lock.json` are committed.
@@ -37,7 +37,7 @@ Owner: TBD
 
 ## 4. Python service (`recommender/`)
 
-Owner: TBD
+Owner: Both
 
 4.1 Add `recommender/requirements.txt` with exact (`==`) versions of FastAPI, uvicorn and pytest.
 4.2 Add a minimal FastAPI app at `recommender/app/main.py` (the module path `compose.yaml` runs).
@@ -47,7 +47,7 @@ Owner: TBD
 
 ## 5. Flutter app (`mobile/`)
 
-Owner: TBD
+Owner: Both
 
 5.1 Create a Flutter project in `mobile/` with `fvm flutter create`, platforms iOS and Android.
 5.2 Commit `pubspec.lock`.
@@ -57,7 +57,7 @@ Owner: TBD
 
 ## 6. Docs & wrap-up
 
-Owner: TBD
+Owner: Both
 
 6.1 Check the root `README.md` setup steps against what was built, and fix anything that differs.
 6.2 Check that no `.env` file or other secret is tracked by git.
