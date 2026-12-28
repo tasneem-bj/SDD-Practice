@@ -29,7 +29,7 @@ Order: **Foundation → Accounts & admin → Child profile → Vaccines → Nutr
 | 1.5 | Account deletion | Parent deletes their account: Laravel removes their data and revokes all their Sanctum tokens | TBD |
 | 1.6 | Admin login & dashboard shell | Admin logs in with Laravel session auth; admin-only web dashboard with an empty home page | TBD |
 | 1.7 | Roles | Parent vs admin roles, stored in Laravel, enforced on API and dashboard | TBD |
-| 1.8 | User management (admin) | Admin lists users with search and a status filter, and views, deactivates, reactivates and deletes them (deleting asks for confirmation first); deactivating or deleting revokes all the user's Sanctum tokens. Log-in is refused for a deactivated account, with a clear message | TBD |
+| 1.8 | User management (admin) | Admin lists users with search and a status filter, and views, deactivates, reactivates and deletes them (deleting asks for confirmation first); deactivating or deleting revokes all the user's Sanctum tokens. Log-in is refused for a deactivated account, with a clear message. Viewing a user does not show the children's health data | TBD |
 | 1.9 | Edit own profile | Parent edits their own data: the name can be edited, the email is read-only | TBD |
 
 ## Stage 2: Child Profile
@@ -44,8 +44,8 @@ Order: **Foundation → Accounts & admin → Child profile → Vaccines → Nutr
 | 2.6 | My children list | "My children" screen listing the parent's children, with the active child marked | TBD |
 | 2.7 | Child profile | Unified child profile screen | TBD |
 | 2.8 | Edit & delete child | Parent edits a child's data and deletes the child from the edit screen | TBD |
-| 2.9 | Allergy catalogue (admin) | Admin manages the list of food allergies, including cross allergies | TBD |
-| 2.10 | Allergies on profile | Parent tags the child's allergies | TBD |
+| 2.9 | Allergy catalogue (admin) | Admin manages the list of food allergies, including cross allergies. A Laravel seeder loads the initial allergy list, and the admin manages it from the dashboard | TBD |
+| 2.10 | Allergies on profile | Parent tags the child's allergies. The allergy step is added to the add-child flow, as in the design, and the allergies can be edited from the child profile | TBD |
 | 2.11 | Age guard | Adding a child older than 36 months is rejected with a message that explains the reason | TBD |
 | 2.12 | Deleted children screen | Parent sees deleted children and restores one within 30 days | TBD |
 

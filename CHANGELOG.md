@@ -10,6 +10,7 @@ All notable changes to this project, newest first.
 - A device token belongs to the phone, not the person: it moves to the account that logs in, and is deleted on log-out (replan)
 - The mission states that no parent can reach another parent's data and that admins never see children's health data; premature babies and a support or contact system are out of scope for now (replan)
 - The README shows the medical disclaimer at the top and has a Troubleshooting section for Supabase connection problems and paused projects (replan)
+- Smaller spec fixes: a device token is stored per device, linked to the account logged in on it; viewing a user in the admin dashboard doesn't show the children's health data (phase 1.8); a Laravel seeder loads the initial allergy list (phase 2.9); the allergy step joins the add-child flow, as in the design, and allergies can be edited from the child profile (phase 2.10) (replan)
 
 ## 2026-12-25
 
