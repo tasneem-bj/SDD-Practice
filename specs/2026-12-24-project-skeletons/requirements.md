@@ -84,12 +84,12 @@ With Docker + FVM (Decision 3), the table above is history: the pinned versions 
 
 | Tool | Pinned in | Version |
 |---|---|---|
-| PHP | `docker/backend/Dockerfile` (`php:8.4-cli` image) | 8.4.x |
-| Composer | `docker/backend/Dockerfile` (`composer:2` image) | 2.x |
-| Node / npm | `docker/backend/Dockerfile` (`node:24` image) | 24.x |
-| Python | `compose.yaml` (`python:3.11-slim` image) | 3.11.x |
+| PHP | `docker/backend/Dockerfile` (`php:8.4-cli` image) | 8.4.x (8.4.29 on 2026-12-29) |
+| Composer | `docker/backend/Dockerfile` (`composer:2` image) | 2.x (2.11.4 on 2026-12-29) |
+| Node / npm | `docker/backend/Dockerfile` (`node:24` image) | 24.x (Node 24.24.0, npm 11.21.3 on 2026-12-29) |
+| Python | `compose.yaml` (`python:3.11-slim` image) | 3.11.x (3.11.18 on 2026-12-29) |
 | Flutter | `.fvmrc` | 3.47.9 (stable) |
-| Laravel (12.x), Pest | `backend/composer.lock` | to fill in |
-| FastAPI, uvicorn, pytest | `recommender/requirements.txt` | to fill in |
+| Laravel (12.x), Pest | `backend/composer.lock` | `laravel/framework` 12.78.0, `pestphp/pest` 4.7.8 (with `phpunit/phpunit` 12.5.33) |
+| FastAPI, uvicorn, pytest | `recommender/requirements.txt` | FastAPI 0.170.1, uvicorn 0.58.0, pytest 9.2.0 |
 
-After implementation, fill in the exact versions in this table.
+Docker images are pinned to a minor version (Decision 8), so the patch versions in brackets are what the images contained when this phase was built. FastAPI 0.170.1 replaced 0.168.4 as the latest release before implementation; it also requires Python `>=3.11`.

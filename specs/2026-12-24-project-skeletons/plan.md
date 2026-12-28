@@ -59,7 +59,12 @@ Owner: Both
 
 Owner: Both
 
-6.1 Check the root `README.md` setup steps against what was built, and fix anything that differs.
-6.2 Check that no `.env` file or other secret is tracked by git.
-6.3 Fill in the pinned Versions table in requirements.md.
+6.1 [x] Check the root `README.md` setup steps against what was built, and fix anything that differs.
+6.2 [x] Check that no `.env` file or other secret is tracked by git.
+6.3 [x] Fill in the pinned Versions table in requirements.md.
 6.4 Go through [validation.md](validation.md) and tick every item. The Windows items are checked by the Windows developer on their machine.
+
+Changes made during implementation (6.1):
+
+- `backend/.env.example` stores sessions and cache in files (`SESSION_DRIVER=file`, `CACHE_STORE=file`), not in the database. Laravel's default needs a local SQLite file that isn't in git, so the welcome page failed on a fresh clone. Phase 0.2 switches them when it connects the database.
+- `.fvmrc` sets `"updateVscodeSettings": false` and has no final newline, and `.editorconfig` keeps it that way. Otherwise `fvm install` (FVM 4.4.1) rewrites `.fvmrc` and `.vscode/settings.json` and leaves `git status` dirty.
