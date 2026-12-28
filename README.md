@@ -34,8 +34,6 @@ Everyone works with the same tool versions, on macOS and Windows:
 
 Library versions are locked by `composer.lock`, `package-lock.json`, `pubspec.lock` and `recommender/requirements.txt`. **Don't install PHP, Composer or Python yourself**, and always use `fvm flutter`, not plain `flutter`.
 
-> `backend/`, `recommender/` and `mobile/` are created in roadmap phase 0.1 ([plan](specs/2026-12-24-project-skeletons/plan.md)). Until then, only the tool setup below applies.
-
 ### 1. Install the tools (once per machine)
 
 | Tool | macOS | Windows |
@@ -58,11 +56,6 @@ git clone https://github.com/tasneem-bj/SDD-Practice.git
 cd SDD-Practice
 docker compose build          # builds the backend image
 fvm install                   # downloads the Flutter version in .fvmrc
-```
-
-After phase 0.1, also run:
-
-```sh
 cp backend/.env.example backend/.env          # then fill in the values (see below)
 cp recommender/.env.example recommender/.env
 cp mobile/.env.example mobile/.env
@@ -71,6 +64,8 @@ docker compose run --rm backend npm install
 docker compose run --rm backend php artisan key:generate
 cd mobile && fvm flutter pub get
 ```
+
+Until phase 0.2 connects the database, `backend/.env.example` keeps sessions and cache in files, so the Laravel app runs without one.
 
 There is no local database. Both developers use one **shared Supabase dev project**, and the automated tests use in-memory SQLite. Get the dev database's connection details from your teammate privately (not through git or the PR), and put them in your `.env` files.
 

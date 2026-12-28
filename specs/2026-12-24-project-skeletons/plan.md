@@ -21,45 +21,50 @@ The Dockerfiles live in `docker/`, not in the project folders, so `backend/` is 
 
 Owner: Both
 
-2.1 Follow the README prerequisites: Docker Desktop, FVM, and Xcode (macOS) or Android Studio (Windows).
-2.2 Run `docker compose build`, and check `docker compose version` and `fvm --version`.
-2.3 Run `fvm install` in the repo, and check that `fvm flutter --version` reports 3.47.9.
+2.1 [x] Follow the README prerequisites: Docker Desktop, FVM, and Xcode (macOS) or Android Studio (Windows).
+2.2 [x] Run `docker compose build`, and check `docker compose version` and `fvm --version`.
+2.3 [x] Run `fvm install` in the repo, and check that `fvm flutter --version` reports 3.47.9.
 
 ## 3. Laravel app (`backend/`)
 
-Owner: TBD
+Owner: Both
 
-3.1 Create a Laravel 12.x project: `docker compose run --rm backend composer create-project laravel/laravel:^12.0 .`
-3.2 Confirm `backend/.env` is gitignored, and `backend/.env.example`, `composer.lock` and `package-lock.json` are committed.
-3.3 Replace PHPUnit with Pest and convert the default example tests to Pest.
-3.4 Run the tests (`docker compose run --rm backend php artisan test`). They must pass.
-3.5 Run `docker compose up backend` and check that the welcome page loads on `http://localhost:8000`.
+3.1 [x] Create a Laravel 12.x project: `docker compose run --rm backend composer create-project laravel/laravel:^12.0 .`
+3.2 [x] Confirm `backend/.env` is gitignored, and `backend/.env.example`, `composer.lock` and `package-lock.json` are committed.
+3.3 [x] Replace PHPUnit with Pest and convert the default example tests to Pest.
+3.4 [x] Run the tests (`docker compose run --rm backend php artisan test`). They must pass.
+3.5 [x] Run `docker compose up backend` and check that the welcome page loads on `http://localhost:8000`.
 
 ## 4. Python service (`recommender/`)
 
-Owner: TBD
+Owner: Both
 
-4.1 Add `recommender/requirements.txt` with exact (`==`) versions of FastAPI, uvicorn and pytest.
-4.2 Add a minimal FastAPI app at `recommender/app/main.py` (the module path `compose.yaml` runs).
-4.3 Add `recommender/.env.example`.
-4.4 Add one sample pytest test and make sure it passes (`docker compose run --rm recommender pytest`).
-4.5 Run `docker compose up recommender` and check that `http://localhost:8001/docs` loads.
+4.1 [x] Add `recommender/requirements.txt` with exact (`==`) versions of FastAPI, uvicorn and pytest.
+4.2 [x] Add a minimal FastAPI app at `recommender/app/main.py` (the module path `compose.yaml` runs).
+4.3 [x] Add `recommender/.env.example`.
+4.4 [x] Add one sample pytest test and make sure it passes (`docker compose run --rm recommender pytest`).
+4.5 [x] Run `docker compose up recommender` and check that `http://localhost:8001/docs` loads.
 
 ## 5. Flutter app (`mobile/`)
 
-Owner: TBD
+Owner: Both
 
-5.1 Create a Flutter project in `mobile/` with `fvm flutter create`, platforms iOS and Android.
-5.2 Commit `pubspec.lock`.
-5.3 Add `mobile/.env.example`, and gitignore `mobile/.env`.
-5.4 Make sure the default widget test passes with `fvm flutter test`.
-5.5 Run the app with `fvm flutter run`: on an iOS simulator (macOS) and on an Android emulator (Windows).
+5.1 [x] Create a Flutter project in `mobile/` with `fvm flutter create`, platforms iOS and Android.
+5.2 [x] Commit `pubspec.lock`.
+5.3 [x] Add `mobile/.env.example`, and gitignore `mobile/.env`.
+5.4 [x] Make sure the default widget test passes with `fvm flutter test`.
+5.5 Run the app with `fvm flutter run`: on an iOS simulator (macOS) and on an Android emulator (Windows). iOS simulator: done (macOS). Android emulator: still to check on Windows.
 
 ## 6. Docs & wrap-up
 
-Owner: TBD
+Owner: Both
 
-6.1 Check the root `README.md` setup steps against what was built, and fix anything that differs.
-6.2 Check that no `.env` file or other secret is tracked by git.
-6.3 Fill in the pinned Versions table in requirements.md.
+6.1 [x] Check the root `README.md` setup steps against what was built, and fix anything that differs.
+6.2 [x] Check that no `.env` file or other secret is tracked by git.
+6.3 [x] Fill in the pinned Versions table in requirements.md.
 6.4 Go through [validation.md](validation.md) and tick every item. The Windows items are checked by the Windows developer on their machine.
+
+Changes made during implementation (6.1):
+
+- `backend/.env.example` stores sessions and cache in files (`SESSION_DRIVER=file`, `CACHE_STORE=file`), not in the database. Laravel's default needs a local SQLite file that isn't in git, so the welcome page failed on a fresh clone. Phase 0.2 switches them when it connects the database.
+- `.fvmrc` sets `"updateVscodeSettings": false` and has no final newline, and `.editorconfig` keeps it that way. Otherwise `fvm install` (FVM 4.4.1) rewrites `.fvmrc` and `.vscode/settings.json` and leaves `git status` dirty.
