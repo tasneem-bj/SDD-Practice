@@ -2,6 +2,15 @@
 
 All notable changes to this project, newest first.
 
+## 2026-12-29
+
+- The repo now holds three projects: the Laravel 12 API and admin app in `backend/`, the Flutter app for iOS and Android in `mobile/`, and the FastAPI meal-recommendation service in `recommender/`. Each one runs locally and has a passing sample test (phase 0.1, #7)
+- Laravel and Python run in Docker (PHP 8.4, Python 3.11), and Flutter is pinned to 3.47.9 with FVM, so both developers use the same versions on macOS and Windows. Library versions are locked by committed lockfiles and an exact-version `requirements.txt` (phase 0.1, #7)
+- Laravel tests use Pest instead of PHPUnit (phase 0.1, #7)
+- Until the database is connected, Laravel stores sessions and cache in files, so a fresh clone runs without a database (phase 0.1, #7)
+- `fvm install` no longer changes `.fvmrc` or the VS Code settings, so `git status` stays clean after setup (phase 0.1, #7)
+- Phase 0.1 passed validation on macOS (iOS simulator) and Windows (Android emulator) (phase 0.1, #8)
+
 ## 2026-12-28
 
 - Nutrition now comes before growth tracking: Nutrition is Stage 4 (phases 4.1–4.6) and Growth Tracking is Stage 5 (phases 5.1–5.7). Entries before this date use the old numbers (replan)
