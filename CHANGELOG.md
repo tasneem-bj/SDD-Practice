@@ -10,6 +10,12 @@ All notable changes to this project, newest first.
 - Until the database is connected, Laravel stores sessions and cache in files, so a fresh clone runs without a database (phase 0.1, #7)
 - `fvm install` no longer changes `.fvmrc` or the VS Code settings, so `git status` stays clean after setup (phase 0.1, #7)
 - Phase 0.1 passed validation on macOS (iOS simulator) and Windows (Android emulator) (phase 0.1, #8)
+- Laravel connects to the shared Supabase dev database through the Session pooler, always over SSL. The first migration has run and created the users, sessions, cache and jobs tables; from now on, changing them takes a new migration (phase 0.2, #10)
+- Sessions and cache moved from files to the database, so the Laravel pages now need the `DB_*` values in `backend/.env`. The README lists them and where to find them (phase 0.2, #10)
+- Laravel feature tests run the real migrations on in-memory SQLite and never touch the shared database (phase 0.2, #10)
+- Two guards protect the shared database: the tests refuse to run on anything but in-memory SQLite, and `migrate:fresh`, `migrate:reset`, `migrate:rollback`, `migrate:refresh` and `db:wipe` are blocked (phase 0.2, #10)
+- The Supabase Data API is off, so tables can only be reached through Laravel (phase 0.2)
+- Phase 0.2 passed validation on macOS and Windows (phase 0.2)
 
 ## 2026-12-28
 

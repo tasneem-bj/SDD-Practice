@@ -13,7 +13,7 @@ Order: **Foundation → Accounts & admin → Child profile → Vaccines → Nutr
 | # | Phase | Outcome | Owner |
 |---|---|---|---|
 | 0.1 | Repo & project skeletons ✅ | Laravel app, Flutter app and Python service scaffolded; each runs locally | TBD |
-| 0.2 | Database connection | Laravel connected to the shared Supabase dev database; first migration runs; Pest tests run on in-memory SQLite | Montaha |
+| 0.2 | Database connection ✅ | Laravel connected to the shared Supabase dev database; first migration runs; Pest tests run on in-memory SQLite | Montaha |
 | 0.3 | Health check | `GET /api/v1/health` returns OK; Flutter app calls it and shows the result | TBD |
 | 0.4 | CI basics | Tests and lint run automatically for all three projects | TBD |
 | 0.5 | Arabic & RTL setup | Flutter app and Laravel admin dashboard set to Arabic with RTL from the start | TBD |
