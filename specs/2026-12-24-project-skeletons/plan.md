@@ -53,7 +53,7 @@ Owner: Both
 5.2 [x] Commit `pubspec.lock`.
 5.3 [x] Add `mobile/.env.example`, and gitignore `mobile/.env`.
 5.4 [x] Make sure the default widget test passes with `fvm flutter test`.
-5.5 Run the app with `fvm flutter run`: on an iOS simulator (macOS) and on an Android emulator (Windows). iOS simulator: done (macOS). Android emulator: still to check on Windows.
+5.5 [x] Run the app with `fvm flutter run`: on an iOS simulator (macOS) and on an Android emulator (Windows). iOS simulator: done (macOS). Android emulator: done (Windows).
 
 ## 6. Docs & wrap-up
 
@@ -62,7 +62,7 @@ Owner: Both
 6.1 [x] Check the root `README.md` setup steps against what was built, and fix anything that differs.
 6.2 [x] Check that no `.env` file or other secret is tracked by git.
 6.3 [x] Fill in the pinned Versions table in requirements.md.
-6.4 Go through [validation.md](validation.md) and tick every item. The Windows items are checked by the Windows developer on their machine.
+6.4 [x] Go through [validation.md](validation.md) and tick every item. The Windows items are checked by the Windows developer on their machine.
 
 Changes made during implementation (6.1):
 
