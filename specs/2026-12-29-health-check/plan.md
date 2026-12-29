@@ -8,16 +8,17 @@ Groups 1 and 2 don't depend on each other. Group 2 can be built and tested again
 
 Owner: Tasneem
 
-1.1 Add `backend/routes/api.php`, and register it in `backend/bootstrap/app.php` with `apiPrefix: 'api/v1'`. Don't run `php artisan install:api` (it installs Sanctum).
-1.2 Add `GET /health` to `routes/api.php`, handled by `App\Http\Controllers\HealthController`. It runs `select 1` on the default connection and answers `200 {"status":"ok","database":"ok"}`. If the query throws, it logs the exception and answers `503 {"status":"error","database":"error"}`.
-1.3 Add `backend/tests/Feature/HealthTest.php`. It checks that:
+1.1 [x] Add `backend/routes/api.php`, and register it in `backend/bootstrap/app.php` with `apiPrefix: 'api/v1'`. Don't run `php artisan install:api` (it installs Sanctum).
+1.2 [x] Add `GET /health` to `routes/api.php`, handled by `App\Http\Controllers\HealthController`. It runs `select 1` on the default connection and answers `200 {"status":"ok","database":"ok"}`. If the query throws, it logs the exception and answers `503 {"status":"error","database":"error"}`.
+1.3 [x] Add `backend/tests/Feature/HealthTest.php`. It checks that:
   - `GET /api/v1/health` returns 200 with exactly `{"status":"ok","database":"ok"}`
   - when the database can't be reached, it returns 503 with exactly `{"status":"error","database":"error"}`, and the body contains no error message
   - the endpoint needs no authentication and sets no session cookie
-1.4 Add `backend/openapi.yaml` (OpenAPI 3.1) describing `GET /api/v1/health` and both responses.
-1.5 Run the tests: `docker compose run --rm backend php artisan test`. They must pass.
-1.6 Check the code style: `docker compose run --rm backend ./vendor/bin/pint --test`.
-1.7 Run `docker compose up backend`, and check that `curl -i http://localhost:8000/api/v1/health` returns 200 with the shared database.
+1.4 [x] Add `backend/openapi.yaml` (OpenAPI 3.1) describing `GET /api/v1/health` and both responses.
+1.5 [x] Run the tests: `docker compose run --rm backend php artisan test`. They must pass.
+1.6 [x] Check the code style: `docker compose run --rm backend ./vendor/bin/pint --test`.
+1.7 [x] Run `docker compose up backend`, and check that `curl -i http://localhost:8000/api/v1/health` returns 200 with the shared database.
+1.8 [x] Fix the 503 check in validation.md: `php artisan serve` passes only a few environment variables to its server, so `-e DB_HOST=127.0.0.1` never reached Laravel and the endpoint still answered 200. The check now starts PHP's built-in server directly (`php -S 0.0.0.0:8000 public/index.php`), which keeps the variable.
 
 ## 2. Health screen (Flutter)
 

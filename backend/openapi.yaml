@@ -1,0 +1,52 @@
+openapi: 3.1.0
+info:
+  title: Smart Child Health Tracker API
+  version: v1
+  description: >
+    REST API used by the Flutter app. Every endpoint is under /api/v1.
+    Later phases add their endpoints to this file.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development (docker compose up backend)
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Check that the API and its database are up
+      description: >
+        Public, no authentication. Runs a simple query on the database.
+        The response never contains error details.
+      tags: [health]
+      security: []
+      responses:
+        "200":
+          description: The API runs and the database answers.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+              example:
+                status: ok
+                database: ok
+        "503":
+          description: The API runs, but the database doesn't answer.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+              example:
+                status: error
+                database: error
+components:
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status, database]
+      properties:
+        status:
+          type: string
+          enum: [ok, error]
+        database:
+          type: string
+          enum: [ok, error]

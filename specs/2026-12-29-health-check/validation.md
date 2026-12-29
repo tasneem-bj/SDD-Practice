@@ -5,7 +5,7 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 ## Endpoint
 
 - [ ] **(both)** With `docker compose up backend` running, `curl -i http://localhost:8000/api/v1/health` returns `200` with `{"status":"ok","database":"ok"}`.
-- [ ] With the backend stopped, `docker compose run --rm --service-ports -e DB_HOST=127.0.0.1 backend` starts Laravel pointed away from the database. `curl -i http://localhost:8000/api/v1/health` then returns `503` with `{"status":"error","database":"error"}`, and the body contains no error message, host name or version.
+- [ ] With the backend stopped, `docker compose run --rm --service-ports -e DB_HOST=127.0.0.1 backend php -S 0.0.0.0:8000 public/index.php` starts Laravel pointed away from the database. (Not `php artisan serve`: it drops `DB_HOST` before starting its server, which then reads `backend/.env`.) `curl -i http://localhost:8000/api/v1/health` then returns `503` with `{"status":"error","database":"error"}`, and the body contains no error message, host name or version.
 - [ ] The endpoint answers without a token, and its response sets no session cookie.
 - [ ] `backend/openapi.yaml` describes `GET /api/v1/health` with both responses, and `composer.json` has no new package (in particular, no `laravel/sanctum`).
 
