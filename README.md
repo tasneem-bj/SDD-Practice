@@ -65,9 +65,15 @@ docker compose run --rm backend php artisan key:generate
 cd mobile && fvm flutter pub get
 ```
 
-Until phase 0.2 connects the database, `backend/.env.example` keeps sessions and cache in files, so the Laravel app runs without one.
+There is no local database. Both developers use one **shared Supabase dev project**, and the automated tests use in-memory SQLite. The Laravel pages need the database connection, because sessions and cache are stored there. Fill in these values in `backend/.env`:
 
-There is no local database. Both developers use one **shared Supabase dev project**, and the automated tests use in-memory SQLite. Get the dev database's connection details from your teammate privately (not through git or the PR), and put them in your `.env` files.
+| Setting | Value |
+|---|---|
+| `DB_HOST` | Session pooler host, like `aws-0-<region>.pooler.supabase.com` |
+| `DB_USERNAME` | `postgres.<project-ref>`, with nothing after the project ref |
+| `DB_PASSWORD` | The database password. Put it in single quotes if it contains `#`, `$` or spaces |
+
+`DB_CONNECTION`, `DB_PORT`, `DB_DATABASE` and `DB_SSLMODE` are already set in `backend/.env.example`; keep them as they are. Get the values from your teammate privately (never through git, a PR, an issue or an AI chat). The host and username are also in the Supabase dashboard: open the project, click **Connect** and choose **Session pooler**. To check the connection, run `docker compose run --rm backend php artisan migrate:status`.
 
 #### Connecting Google Stitch
 
@@ -109,6 +115,7 @@ The screens in our Google Stitch project are the visual reference for the app an
   - Run `php artisan migrate:status` before every `migrate`. If it shows migrations that your branch doesn't have, the other developer migrated from their branch: talk before migrating.
   - Never run `migrate:fresh`, `migrate:reset`, `migrate:rollback` or `db:wipe` on it.
   - Migrations only add. Dropping or renaming something needs the other developer's agreement first.
+  - Two guards in the code back these rules up. The commands above (and `migrate:refresh`) are blocked, and the tests refuse to run on anything but in-memory SQLite. Don't remove or bypass them.
 
 ### Troubleshooting
 
