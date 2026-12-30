@@ -1,30 +1,80 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:async';
+import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:mobile/api/health_api.dart';
 import 'package:mobile/main.dart';
 
+import 'support/fake_adapter.dart';
+
+const okBody = '{"status":"ok","database":"ok"}';
+const errorBody = '{"status":"error","database":"error"}';
+
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  Future<void> pumpApp(
+    WidgetTester tester,
+    Future<ResponseBody> Function(RequestOptions options) handler,
+  ) async {
+    await tester.pumpWidget(MyApp(api: HealthApi(fakeDio(handler))));
+  }
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('shows Checking while the request runs', (tester) async {
+    final answer = Completer<ResponseBody>();
+    await pumpApp(tester, (_) => answer.future);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('Checking the server…'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    answer.complete(jsonBody(okBody, 200));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('shows Connected on 200', (tester) async {
+    await pumpApp(tester, (_) async => jsonBody(okBody, 200));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Connected to the server'), findsOneWidget);
+    expect(find.text('Database: ok'), findsOneWidget);
+    expect(find.text('Retry'), findsNothing);
+  });
+
+  testWidgets('shows Database unavailable on 503', (tester) async {
+    await pumpApp(tester, (_) async => jsonBody(errorBody, 503));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('The server is running, but the database is unavailable'),
+      findsOneWidget,
+    );
+    expect(find.text('Retry'), findsOneWidget);
+  });
+
+  testWidgets('shows Unreachable on a network error', (tester) async {
+    await pumpApp(
+      tester,
+      (_) async => throw const SocketException('Connection refused'),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text("Can't reach the server"), findsOneWidget);
+    expect(find.text('Retry'), findsOneWidget);
+  });
+
+  testWidgets('Retry checks again', (tester) async {
+    var serverUp = false;
+    await pumpApp(tester, (_) async {
+      if (!serverUp) throw const SocketException('Connection refused');
+      return jsonBody(okBody, 200);
+    });
+    await tester.pumpAndSettle();
+    expect(find.text("Can't reach the server"), findsOneWidget);
+
+    serverUp = true;
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Connected to the server'), findsOneWidget);
   });
 }

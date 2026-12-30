@@ -89,6 +89,7 @@ The screens in our Google Stitch project are the visual reference for the app an
 |---|---|
 | Start backend + recommender | `docker compose up` |
 | Laravel app | http://localhost:8000 |
+| API health check | `curl -i http://localhost:8000/api/v1/health`: `200 {"status":"ok","database":"ok"}`, or `503` when the database doesn't answer |
 | Recommender API docs | http://localhost:8001/docs |
 | Run an artisan / composer / npm command | `docker compose run --rm backend php artisan <command>` |
 | Migrate the shared dev database | `... php artisan migrate:status` first, then `... php artisan migrate` (see the rules below) |
@@ -97,6 +98,20 @@ The screens in our Google Stitch project are the visual reference for the app an
 | Flutter app | `cd mobile && fvm flutter run` |
 | Flutter tests | `cd mobile && fvm flutter test` |
 | Stop everything | `docker compose down` |
+
+#### Pointing the app at the API
+
+The Flutter app finds the Laravel API without any setting on the emulator and simulator: `http://10.0.2.2:8000` on Android and `http://localhost:8000` on iOS. Start the backend first (`docker compose up backend`). The app's first screen shows whether it reached the API.
+
+On a real phone on the same Wi-Fi, pass your machine's IP address:
+
+```sh
+cd mobile && fvm flutter run --dart-define=API_BASE_URL=http://192.168.1.20:8000
+```
+
+This has been checked on the emulator and simulator, not yet on a real phone.
+
+Plain HTTP is allowed only for development: in Android debug builds, and for local addresses on iOS. The API is described in [backend/openapi.yaml](backend/openapi.yaml).
 
 ### After pulling changes
 
