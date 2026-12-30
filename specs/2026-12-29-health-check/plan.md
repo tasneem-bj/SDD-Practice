@@ -43,4 +43,4 @@ Owner: Tasneem (3.1–3.3), Montaha (3.4)
 3.1 [x] Update the root `README.md`: add the health endpoint to *Daily commands*, and explain `--dart-define=API_BASE_URL=...` for a phone on Wi-Fi.
 3.2 [x] Check that no `.env` file or credentials are tracked by git.
 3.3 [x] Go through [validation.md](validation.md) and tick the macOS and iOS items.
-3.4 On Windows, check the Windows and Android items in [validation.md](validation.md).
+3.4 [x] On Windows, check the Windows and Android items in [validation.md](validation.md).

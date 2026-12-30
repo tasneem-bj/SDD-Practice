@@ -2,6 +2,14 @@
 
 All notable changes to this project, newest first.
 
+## 2026-12-30
+
+- The API has its first endpoint, `GET /api/v1/health`: it answers 200 when Laravel and the database are up, and 503 when the database doesn't answer. It is public and never shows error details (phase 0.3, #12)
+- The Flutter app calls the Laravel API for the first time: a temporary screen, replacing the counter demo, shows whether the server and the database are reachable, with a Retry button when they aren't (phase 0.3, #12)
+- The app finds the developer's machine by itself on the Android emulator and the iOS simulator; a phone on Wi-Fi needs `--dart-define=API_BASE_URL=...`, as the README explains. Plain HTTP is allowed only in Android debug builds and for local addresses on iOS (phase 0.3, #12)
+- The API contract starts in `backend/openapi.yaml`; later phases add their endpoints to it (phase 0.3, #12)
+- Phase 0.3 passed validation on macOS (iOS simulator) and Windows (Android emulator) (phase 0.3)
+
 ## 2026-12-29
 
 - The repo now holds three projects: the Laravel 12 API and admin app in `backend/`, the Flutter app for iOS and Android in `mobile/`, and the FastAPI meal-recommendation service in `recommender/`. Each one runs locally and has a passing sample test (phase 0.1, #7)
