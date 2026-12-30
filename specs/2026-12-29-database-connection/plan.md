@@ -20,16 +20,16 @@ Owner: Montaha
 
 Owner: Montaha
 
-2.1 Remove `password_reset_tokens` from `0001_01_01_000000_create_users_table.php`, in both `up()` and `down()`.
-2.2 In `backend/tests/TestCase.php`, stop with a clear error before any test touches the database, unless the default connection is `sqlite` with the database `:memory:`.
-2.3 In `backend/tests/Pest.php`, turn on `RefreshDatabase` for the `Feature` tests.
-2.4 Add `backend/tests/Feature/DatabaseTest.php`. It checks that:
+2.1 [x] Remove `password_reset_tokens` from `0001_01_01_000000_create_users_table.php`, in both `up()` and `down()`.
+2.2 [x] In `backend/tests/TestCase.php`, stop with a clear error before any test touches the database, unless the default connection is `sqlite` with the database `:memory:`.
+2.3 [x] In `backend/tests/Pest.php`, turn on `RefreshDatabase` for the `Feature` tests.
+2.4 [x] Add `backend/tests/Feature/DatabaseTest.php`. It checks that:
   - the tests run on in-memory SQLite
   - the tables listed in requirements.md exist, and `password_reset_tokens` doesn't
   - a user made with the factory can be saved and read back
-2.5 In `AppServiceProvider::boot()`, call `DB::prohibitDestructiveCommands()`, except while tests run.
-2.6 Run the tests: `docker compose run --rm backend php artisan test`. They must pass.
-2.7 Check the code style: `docker compose run --rm backend ./vendor/bin/pint --test`.
+2.5 [x] In `AppServiceProvider::boot()`, call `DB::prohibitDestructiveCommands()`, except while tests run on in-memory SQLite. Checking the environment name alone would let `--env=testing` get around the guard.
+2.6 [x] Run the tests: `docker compose run --rm backend php artisan test`. They must pass.
+2.7 [x] Check the code style: `docker compose run --rm backend ./vendor/bin/pint --test`.
 
 ## 3. First migration on the shared database
 
