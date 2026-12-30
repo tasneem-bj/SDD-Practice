@@ -1,0 +1,6 @@
+target-version = "py311"
+
+[lint]
+# Docker on Windows shows every mounted file as executable, so these rules
+# (executable bit vs. shebang) fail there on correct code.
+extend-ignore = ["EXE001", "EXE002"]

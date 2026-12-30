@@ -94,9 +94,12 @@ The screens in our Google Stitch project are the visual reference for the app an
 | Run an artisan / composer / npm command | `docker compose run --rm backend php artisan <command>` |
 | Migrate the shared dev database | `... php artisan migrate:status` first, then `... php artisan migrate` (see the rules below) |
 | Laravel tests | `docker compose run --rm backend php artisan test` |
+| Laravel code style | `docker compose run --rm backend ./vendor/bin/pint` (add `--test` to only check) |
 | Python tests | `docker compose run --rm recommender pytest` |
+| Python lint and format | `docker compose run --rm recommender ruff check .` and `docker compose run --rm recommender ruff format .` |
 | Flutter app | `cd mobile && fvm flutter run` |
 | Flutter tests | `cd mobile && fvm flutter test` |
+| Flutter lint and format | `cd mobile && fvm flutter analyze` and `fvm dart format lib test` |
 | Stop everything | `docker compose down` |
 
 #### Pointing the app at the API
@@ -112,6 +115,15 @@ cd mobile && fvm flutter run --dart-define=API_BASE_URL=http://192.168.1.20:8000
 This has been checked on the emulator and simulator, not yet on a real phone.
 
 Plain HTTP is allowed only for development: in Android debug builds, and for local addresses on iOS. The API is described in [backend/openapi.yaml](backend/openapi.yaml).
+
+### CI
+
+GitHub Actions runs the tests and lint of all three projects on every pull request to `main` and on every push to `main` ([ci.yml](.github/workflows/ci.yml)). The three checks are `backend`, `mobile` and `recommender`. They use the same Docker setup and Flutter version as your machine, so run the commands above before you push.
+
+- A pull request with a failing check can't be merged. To see why it failed, open the pull request, click **Details** next to the check and open the failed step.
+- CI needs no secrets and never connects to the shared database. Keep it that way.
+
+**This repo is public.** Nothing private goes into commits, pull requests, issues or comments: no passwords, API keys or Supabase host and project ref.
 
 ### After pulling changes
 
