@@ -22,6 +22,7 @@
 - **Language:** Dart, Flutter stable channel
 - **Targets:** iOS and Android from one codebase
 - **Talks to:** the Laravel REST API only, including sign-up, log-in, log-out, email verification, password reset and account deletion. It never talks to Supabase directly (no Supabase Auth, no database access). Every API call carries the device's Sanctum token.
+- **State management:** Riverpod (`flutter_riverpod`), for state shared between screens and for data from the API. `setState` is fine for state local to one widget, such as showing or hiding a password. The package is added in phase 1.2, the first phase that needs it.
 - **Push:** `firebase_messaging` for receiving FCM notifications
 - **Charts:** a Flutter charting library for WHO height and weight curves
 - **Localization:** Flutter `intl`; Arabic with RTL is the default from the start
