@@ -8,13 +8,13 @@ Groups 1 and 2 don't depend on each other. Group 3 needs both, because the migra
 
 Owner: Montaha
 
-1.1 In the Supabase dashboard, check that the dev project is running and that its `public` schema has no tables. If it has some, stop and agree with Tasneem what to do with them.
-1.2 Turn the **Data API** off in the project's settings.
-1.3 Copy the **Session pooler** connection details, and share them with Tasneem privately.
+1.1 [x] In the Supabase dashboard, check that the dev project is running and that its `public` schema has no tables. If it has some, stop and agree with Tasneem what to do with them.
+1.2 [x] Turn the **Data API** off in the project's settings.
+1.3 [x] Copy the **Session pooler** connection details, and share them with Tasneem privately.
 1.4 [x] In `backend/.env.example`, set `DB_CONNECTION=pgsql`, `DB_PORT=5432`, `DB_DATABASE=postgres` and `DB_SSLMODE=require`. Leave `DB_HOST`, `DB_USERNAME` and `DB_PASSWORD` empty, with a comment pointing to the README.
 1.5 [x] In `backend/.env.example`, set `SESSION_DRIVER=database` and `CACHE_STORE=database`, and remove the comment about phase 0.2.
 1.6 [x] In `backend/config/database.php`, change the default `sslmode` of the `pgsql` connection from `prefer` to `require`.
-1.7 If `backend/` isn't set up yet, follow *First-time setup in the repo* in the README. Then fill in the real values in `backend/.env`.
+1.7 [x] If `backend/` isn't set up yet, follow *First-time setup in the repo* in the README. Then fill in the real values in `backend/.env`.
 
 ## 2. Migrations, tests and guards
 
@@ -35,11 +35,11 @@ Owner: Montaha
 
 Owner: Montaha
 
-3.1 Check the connection: `docker compose run --rm backend php artisan db:show`. It must show PostgreSQL and the Session pooler host.
-3.2 Run `docker compose run --rm backend php artisan migrate:status`. It must report that the migration table doesn't exist yet.
-3.3 Tell Tasneem, then run `docker compose run --rm backend php artisan migrate`. From here on, these three migration files must not be edited. Any change is a new migration.
-3.4 Run `migrate:status` again. All three migrations must show `Ran`.
-3.5 Run `docker compose up backend`, open `http://localhost:8000`, and check that a row appears in the `sessions` table.
+3.1 [x] Check the connection: `docker compose run --rm backend php artisan db:show`. It must show PostgreSQL and the Session pooler host.
+3.2 [x] Run `docker compose run --rm backend php artisan migrate:status`. It must report that the migration table doesn't exist yet.
+3.3 [x] Tell Tasneem, then run `docker compose run --rm backend php artisan migrate`. From here on, these three migration files must not be edited. Any change is a new migration.
+3.4 [x] Run `migrate:status` again. All three migrations must show `Ran`.
+3.5 [x] Run `docker compose up backend`, open `http://localhost:8000`, and check that a row appears in the `sessions` table.
 
 ## 4. Docs and wrap-up
 
