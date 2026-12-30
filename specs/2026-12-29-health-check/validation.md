@@ -13,7 +13,7 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 
 - [x] **iOS (macOS):** with the backend running, `fvm flutter run` on the iOS simulator shows "Connected to the server" and "Database: ok".
 - [ ] **Android (Windows):** with the backend running, `fvm flutter run` on the Android emulator shows "Connected to the server" and "Database: ok", without setting `API_BASE_URL`.
-- [ ] **(both)** With the backend stopped, Retry shows "Can't reach the server" within about 5 seconds. After starting the backend again, Retry shows "Connected to the server". *macOS: the unreachable state was shown after a hot restart, not a tap. Tapping Retry by hand is still to check on both.*
+- [ ] **(both)** With the backend stopped, Retry shows "Can't reach the server" within about 5 seconds. After starting the backend again, Retry shows "Connected to the server". *macOS: passed 2026-12-30 (iOS simulator, Retry tapped by hand: "Connected to the server" with the backend running, "Can't reach the server" after stopping it). Windows: still to check.*
 - [x] `android:usesCleartextTraffic` is set only in `android/app/src/debug/AndroidManifest.xml`, not in the main manifest.
 
 ## Tests
