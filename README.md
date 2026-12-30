@@ -116,6 +116,21 @@ This has been checked on the emulator and simulator, not yet on a real phone.
 
 Plain HTTP is allowed only for development: in Android debug builds, and for local addresses on iOS. The API is described in [backend/openapi.yaml](backend/openapi.yaml).
 
+### Arabic and RTL
+
+The app and the dashboard are in Arabic only and always run right to left, whatever the phone's language is. For every new screen:
+
+- **Texts go in translation files**, never directly in a screen or a Blade view:
+
+  | Project | Texts | Used as |
+  |---|---|---|
+  | `mobile/` | `lib/l10n/app_ar.arb` | `AppLocalizations.of(context).retry` |
+  | `backend/` | `lang/ar/*.php` | `__('dashboard.title')` |
+
+  Flutter generates `lib/l10n/app_localizations*.dart` from the ARB file on every `fvm flutter pub get` and build. They aren't committed. If the editor doesn't find a new text, run `fvm flutter pub get`.
+- **Use start and end, not left and right.** In Flutter: `EdgeInsetsDirectional`, `AlignmentDirectional`, `TextAlign.start`. In Blade: Tailwind's `ms-`, `me-`, `ps-`, `pe-`, `text-start`, or CSS like `margin-inline-start`.
+- **Show Western digits (0123)**, also in dates: `30 ديسمبر 2026`. In Flutter, format dates with `DateFormat` and the `ar` locale; `MyApp` turns off its Arabic-Indic digits. In Laravel, use Carbon's `translatedFormat`.
+
 ### CI
 
 GitHub Actions runs the tests and lint of all three projects on every pull request to `main` and on every push to `main` ([ci.yml](.github/workflows/ci.yml)). The three checks are `backend`, `mobile` and `recommender`. They use the same Docker setup and Flutter version as your machine, so run the commands above before you push.

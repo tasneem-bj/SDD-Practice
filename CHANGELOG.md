@@ -15,6 +15,13 @@ All notable changes to this project, newest first.
 - `main` is protected: changes go through a pull request, and GitHub refuses the merge until the `backend`, `mobile` and `recommender` checks pass, for admins too. A temporary pull request with failing tests proved it (phase 0.4, #15)
 - The README lists the lint commands and explains CI (phase 0.4, #14)
 - Phase 0.4 passed validation on macOS and Windows (phase 0.4)
+- The app and the dashboard are in Arabic and run right to left, even on a phone set to another language. App texts live in `mobile/lib/l10n/app_ar.arb` and Laravel's in `backend/lang/ar/`, never directly in a screen (phase 0.5, #17)
+- Laravel's validation, log-in and password messages are in Arabic, for the API too. A test fails if a Laravel upgrade adds a message without an Arabic translation (phase 0.5, #17)
+- The dashboard has its base RTL layout, and a temporary Arabic page replaces Laravel's welcome page at `/` (phase 0.5, #17)
+- Dates and numbers show Western digits (0123) everywhere (phase 0.5, #17)
+- The app waits 15 seconds for the health check instead of 5, because connecting to Supabase alone can take several seconds (phase 0.5, #17)
+- The README has the rules for Arabic texts and RTL layouts, which every new screen follows (phase 0.5, #17)
+- Phase 0.5 passed validation on macOS (iOS simulator) and Windows (Android emulator), which completes Stage 0 (phase 0.5)
 
 ## 2026-12-29
 

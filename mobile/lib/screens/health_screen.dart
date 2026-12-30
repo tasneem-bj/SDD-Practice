@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api/health_api.dart';
+import '../l10n/app_localizations.dart';
 
 /// Temporary start screen: checks that the app can reach the Laravel API.
 /// Later phases replace it with the real start flow.
@@ -34,7 +35,7 @@ class _HealthScreenState extends State<HealthScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Server check')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).healthTitle)),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -48,30 +49,31 @@ class _HealthScreenState extends State<HealthScreen> {
   }
 
   List<Widget> _content(BuildContext context) {
+    final texts = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final retry = FilledButton(onPressed: _check, child: const Text('Retry'));
+    final retry = FilledButton(onPressed: _check, child: Text(texts.retry));
 
     switch (_status) {
       case null:
         return [
           const CircularProgressIndicator(),
           const SizedBox(height: 16),
-          Text('Checking the server…', style: textTheme.titleMedium),
+          Text(texts.healthChecking, style: textTheme.titleMedium),
         ];
       case HealthStatus.connected:
         return [
           const Icon(Icons.check_circle, size: 48, color: Colors.green),
           const SizedBox(height: 16),
-          Text('Connected to the server', style: textTheme.titleMedium),
+          Text(texts.healthConnected, style: textTheme.titleMedium),
           const SizedBox(height: 8),
-          const Text('Database: ok'),
+          Text(texts.healthDatabaseOk),
         ];
       case HealthStatus.databaseUnavailable:
         return [
           const Icon(Icons.warning_amber, size: 48, color: Colors.orange),
           const SizedBox(height: 16),
           Text(
-            'The server is running, but the database is unavailable',
+            texts.healthDatabaseUnavailable,
             style: textTheme.titleMedium,
             textAlign: TextAlign.center,
           ),
@@ -82,7 +84,7 @@ class _HealthScreenState extends State<HealthScreen> {
         return [
           const Icon(Icons.cloud_off, size: 48, color: Colors.red),
           const SizedBox(height: 16),
-          Text("Can't reach the server", style: textTheme.titleMedium),
+          Text(texts.healthUnreachable, style: textTheme.titleMedium),
           const SizedBox(height: 16),
           retry,
         ];

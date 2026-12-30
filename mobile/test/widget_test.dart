@@ -25,7 +25,7 @@ void main() {
     await pumpApp(tester, (_) => answer.future);
 
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    expect(find.text('Checking the server…'), findsOneWidget);
+    expect(find.text('جارٍ فحص الخادم…'), findsOneWidget);
 
     answer.complete(jsonBody(okBody, 200));
     await tester.pumpAndSettle();
@@ -35,9 +35,9 @@ void main() {
     await pumpApp(tester, (_) async => jsonBody(okBody, 200));
     await tester.pumpAndSettle();
 
-    expect(find.text('Connected to the server'), findsOneWidget);
-    expect(find.text('Database: ok'), findsOneWidget);
-    expect(find.text('Retry'), findsNothing);
+    expect(find.text('تم الاتصال بالخادم'), findsOneWidget);
+    expect(find.text('قاعدة البيانات تعمل'), findsOneWidget);
+    expect(find.text('إعادة المحاولة'), findsNothing);
   });
 
   testWidgets('shows Database unavailable on 503', (tester) async {
@@ -45,10 +45,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.text('The server is running, but the database is unavailable'),
+      find.text('الخادم يعمل، لكن قاعدة البيانات غير متاحة'),
       findsOneWidget,
     );
-    expect(find.text('Retry'), findsOneWidget);
+    expect(find.text('إعادة المحاولة'), findsOneWidget);
   });
 
   testWidgets('shows Unreachable on a network error', (tester) async {
@@ -58,8 +58,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text("Can't reach the server"), findsOneWidget);
-    expect(find.text('Retry'), findsOneWidget);
+    expect(find.text('تعذّر الاتصال بالخادم'), findsOneWidget);
+    expect(find.text('إعادة المحاولة'), findsOneWidget);
   });
 
   testWidgets('Retry checks again', (tester) async {
@@ -69,12 +69,12 @@ void main() {
       return jsonBody(okBody, 200);
     });
     await tester.pumpAndSettle();
-    expect(find.text("Can't reach the server"), findsOneWidget);
+    expect(find.text('تعذّر الاتصال بالخادم'), findsOneWidget);
 
     serverUp = true;
-    await tester.tap(find.text('Retry'));
+    await tester.tap(find.text('إعادة المحاولة'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Connected to the server'), findsOneWidget);
+    expect(find.text('تم الاتصال بالخادم'), findsOneWidget);
   });
 }

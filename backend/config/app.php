@@ -76,11 +76,14 @@ return [
     | by Laravel's translation / localization methods. This option can be
     | set to any locale for which you plan to have translation strings.
     |
+    | Fixed on purpose, not read from .env: the app is in Arabic only, and
+    | English is the fallback for messages without an Arabic translation.
+    |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => 'ar',
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+    'fallback_locale' => 'en',
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 

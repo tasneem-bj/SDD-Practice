@@ -76,10 +76,10 @@ void main() {
     expect(status, HealthStatus.unreachable);
   });
 
-  test('the real client times out after 5 seconds', () {
+  test('the real client times out after 15 seconds', () {
     final options = HealthApi.create(baseUrl: 'http://api.test').dio.options;
-    expect(options.connectTimeout, const Duration(seconds: 5));
-    expect(options.receiveTimeout, const Duration(seconds: 5));
+    expect(options.connectTimeout, const Duration(seconds: 15));
+    expect(options.receiveTimeout, const Duration(seconds: 15));
     expect(options.baseUrl, 'http://api.test');
   });
 }

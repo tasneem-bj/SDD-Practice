@@ -1,0 +1,11 @@
+{
+  "@@locale": "ar",
+  "appTitle": "متابعة صحة الطفل",
+  "healthTitle": "فحص الخادم",
+  "healthChecking": "جارٍ فحص الخادم…",
+  "healthConnected": "تم الاتصال بالخادم",
+  "healthDatabaseOk": "قاعدة البيانات تعمل",
+  "healthDatabaseUnavailable": "الخادم يعمل، لكن قاعدة البيانات غير متاحة",
+  "healthUnreachable": "تعذّر الاتصال بالخادم",
+  "retry": "إعادة المحاولة"
+}
