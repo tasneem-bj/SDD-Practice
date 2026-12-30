@@ -11,9 +11,9 @@ Owner: Montaha
 1.1 In the Supabase dashboard, check that the dev project is running and that its `public` schema has no tables. If it has some, stop and agree with Tasneem what to do with them.
 1.2 Turn the **Data API** off in the project's settings.
 1.3 Copy the **Session pooler** connection details, and share them with Tasneem privately.
-1.4 In `backend/.env.example`, set `DB_CONNECTION=pgsql`, `DB_PORT=5432`, `DB_DATABASE=postgres` and `DB_SSLMODE=require`. Leave `DB_HOST`, `DB_USERNAME` and `DB_PASSWORD` empty, with a comment pointing to the README.
-1.5 In `backend/.env.example`, set `SESSION_DRIVER=database` and `CACHE_STORE=database`, and remove the comment about phase 0.2.
-1.6 In `backend/config/database.php`, change the default `sslmode` of the `pgsql` connection from `prefer` to `require`.
+1.4 [x] In `backend/.env.example`, set `DB_CONNECTION=pgsql`, `DB_PORT=5432`, `DB_DATABASE=postgres` and `DB_SSLMODE=require`. Leave `DB_HOST`, `DB_USERNAME` and `DB_PASSWORD` empty, with a comment pointing to the README.
+1.5 [x] In `backend/.env.example`, set `SESSION_DRIVER=database` and `CACHE_STORE=database`, and remove the comment about phase 0.2.
+1.6 [x] In `backend/config/database.php`, change the default `sslmode` of the `pgsql` connection from `prefer` to `require`.
 1.7 If `backend/` isn't set up yet, follow *First-time setup in the repo* in the README. Then fill in the real values in `backend/.env`.
 
 ## 2. Migrations, tests and guards
