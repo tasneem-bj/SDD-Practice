@@ -42,6 +42,8 @@
 - Managed PostgreSQL hosted on Supabase. There is no local database.
 - Laravel is the **only** client that writes app data (via Eloquent and migrations). Supabase is used as the PostgreSQL database only.
 - Laravel migrations are the single source of truth for the app schema
+- **Connection:** Laravel connects through the Supabase **Session pooler**, always over SSL (`sslmode=require`).
+- **Data API:** the Supabase Data API is turned off in every Supabase project, so tables can't be reached without going through Laravel.
 - **Environments:**
 
   | Environment | Database |
@@ -55,6 +57,7 @@
   2. Never run `migrate:fresh`, `migrate:reset`, `migrate:rollback` or `db:wipe` against it. They delete or undo both developers' work.
   3. Migrations only add (new tables, new nullable columns). Dropping, renaming or changing the type of a column needs the other developer's agreement first.
   4. Seeders are safe to run twice (`updateOrCreate`, not plain inserts).
+  5. Two guards in the code back these rules up (added in phase 0.2), and must not be removed or bypassed: the destructive commands in rule 2 are blocked, and tests refuse to run on anything but in-memory SQLite.
 - Holds WHO reference tables (LMS values) as seeded, versioned data
 
 ### Notifications: Firebase Cloud Messaging
