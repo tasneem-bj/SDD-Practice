@@ -45,7 +45,7 @@ Owner: Montaha
 
 Owner: Montaha (4.1, 4.2, 4.4), Tasneem (4.3)
 
-4.1 Update the root `README.md`: replace the note about files and phase 0.2, list the `DB_*` values to fill in and where to find them, and mention the two guards.
-4.2 Check that no credentials are tracked by git.
+4.1 [x] Update the root `README.md`: replace the note about files and phase 0.2, list the `DB_*` values to fill in and where to find them, and mention the two guards.
+4.2 [x] Check that no credentials are tracked by git.
 4.3 On macOS, connect with the shared details and run `migrate:status` and the tests. Don't run `migrate`.
 4.4 Go through [validation.md](validation.md) and tick every item.
