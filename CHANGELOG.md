@@ -9,6 +9,12 @@ All notable changes to this project, newest first.
 - The app finds the developer's machine by itself on the Android emulator and the iOS simulator; a phone on Wi-Fi needs `--dart-define=API_BASE_URL=...`, as the README explains. Plain HTTP is allowed only in Android debug builds and for local addresses on iOS (phase 0.3, #12)
 - The API contract starts in `backend/openapi.yaml`; later phases add their endpoints to it (phase 0.3, #12)
 - Phase 0.3 passed validation on macOS (iOS simulator) and Windows (Android emulator) (phase 0.3)
+- GitHub Actions runs the tests and lint of all three projects on every pull request to `main` and every push to `main`, with the same Docker setup and Flutter version as our machines. It uses no secrets and never touches the shared database (phase 0.4, #14)
+- The Python service has its first linter: Ruff checks both lint and formatting. CI also checks the Dart formatting (phase 0.4, #14)
+- The repo is public, after a scan of the git history and the pull requests found no secrets. Nothing private goes into commits, pull requests, issues or comments (phase 0.4)
+- `main` is protected: changes go through a pull request, and GitHub refuses the merge until the `backend`, `mobile` and `recommender` checks pass, for admins too. A temporary pull request with failing tests proved it (phase 0.4, #15)
+- The README lists the lint commands and explains CI (phase 0.4, #14)
+- Phase 0.4 passed validation on macOS and Windows (phase 0.4)
 
 ## 2026-12-29
 
