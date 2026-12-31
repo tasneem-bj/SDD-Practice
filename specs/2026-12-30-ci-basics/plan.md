@@ -52,10 +52,10 @@ Owner: Montaha (3.1), Both (3.2), Tasneem (3.3–3.4, as the repo owner)
 
 Owner: Montaha (4.1–4.3), Tasneem (4.4)
 
-4.1 [ ] Update the root `README.md`:
+4.1 [x] Update the root `README.md`:
   - add the lint commands to *Daily commands*: Pint, `fvm flutter analyze`, `fvm dart format lib test`, `ruff check .` and `ruff format .`
   - add a short *CI* section: what runs and when, that a pull request with a failing check can't be merged, and where to read the log
   - state that the repo is public, so nothing private goes into commits, pull requests or issues
-4.2 [ ] Check that no `.env` file or credentials are tracked by git.
+4.2 [x] Check that no `.env` file or credentials are tracked by git.
 4.3 [ ] Go through [validation.md](validation.md) and tick the items.
 4.4 [ ] On macOS, check the items marked **(both)** in [validation.md](validation.md).
