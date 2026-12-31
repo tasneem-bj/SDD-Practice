@@ -15,12 +15,12 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 - [x] On the temporary pull request from `chore/ci-red-test`, all three jobs fail, and `gh pr view --json mergeStateStatus` returns `BLOCKED`. *Passed 2026-12-30 (#15).*
 - [x] That pull request is closed without merging, and its branch is deleted. *Passed 2026-12-30.*
 - [x] `gh api repos/tasneem-bj/SDD-Practice/branches/main --jq '.protected, .protection.required_status_checks.contexts'` shows `true` and the three checks. *Passed 2026-12-30.*
-- [ ] Tasneem confirms in the repo settings that *Do not allow bypassing the above settings* is on. *The GitHub API already reports `enforcement_level: everyone`; still to confirm in the settings.*
+- [x] Tasneem confirms in the repo settings that *Do not allow bypassing the above settings* is on. *Confirmed 2026-12-30; the GitHub API also reports `enforcement_level: everyone`.*
 
 ## Local lint
 
-- [ ] **(both)** `docker compose run --rm recommender ruff check .` and `docker compose run --rm recommender ruff format --check .` report no issues. *Windows: passed 2026-12-30.*
-- [ ] **(both)** `docker compose run --rm recommender pytest` passes. *Windows: passed 2026-12-30.*
+- [x] **(both)** `docker compose run --rm recommender ruff check .` and `docker compose run --rm recommender ruff format --check .` report no issues. *Windows: passed 2026-12-30. macOS: passed, reported 2026-12-30.*
+- [x] **(both)** `docker compose run --rm recommender pytest` passes. *Windows: passed 2026-12-30. macOS: passed, reported 2026-12-30.*
 - [x] `docker compose run --rm backend ./vendor/bin/pint --test` and `docker compose run --rm backend php artisan test` pass. *Passed 2026-12-30.*
 - [x] `cd mobile && fvm flutter analyze`, `fvm flutter test` and `fvm dart format --output=none --set-exit-if-changed lib test` pass. *Passed 2026-12-30.*
 
