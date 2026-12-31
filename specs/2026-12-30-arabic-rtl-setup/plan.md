@@ -28,17 +28,17 @@ Owner: Montaha
 
 Owner: Montaha
 
-2.1 In `backend/config/app.php`, set `'locale' => 'ar'` and `'fallback_locale' => 'en'`, without `env()`. Remove `APP_LOCALE` and `APP_FALLBACK_LOCALE` from `backend/.env.example`.
-2.2 Add `auth.php`, `pagination.php`, `passwords.php` and `validation.php` in `backend/lang/ar/`: the Arabic translation of the files in `vendor/laravel/framework/src/Illuminate/Translation/lang/en/`, with the same keys and placeholders (`:attribute`, `:min`…).
-2.3 Add `backend/lang/ar/dashboard.php` with the texts of the temporary page.
-2.4 Add the base layout `backend/resources/views/layouts/admin.blade.php`: `lang="ar"`, `dir="rtl"`, UTF-8, the viewport tag, a title and a content section. No `@vite` (Decision 9).
-2.5 Add the temporary page `backend/resources/views/home.blade.php` on that layout, point `/` to it in `backend/routes/web.php`, and delete `welcome.blade.php`.
-2.6 Add `backend/tests/Feature/LocalizationTest.php`. It checks that:
+2.1 [x] In `backend/config/app.php`, set `'locale' => 'ar'` and `'fallback_locale' => 'en'`, without `env()`. Remove `APP_LOCALE` and `APP_FALLBACK_LOCALE` from `backend/.env.example`.
+2.2 [x] Add `auth.php`, `pagination.php`, `passwords.php` and `validation.php` in `backend/lang/ar/`: the Arabic translation of the files in `vendor/laravel/framework/src/Illuminate/Translation/lang/en/`, with the same keys and placeholders (`:attribute`, `:min`…).
+2.3 [x] Add `backend/lang/ar/dashboard.php` with the texts of the temporary page.
+2.4 [x] Add the base layout `backend/resources/views/layouts/admin.blade.php`: `lang="ar"`, `dir="rtl"`, UTF-8, the viewport tag, a title and a content section. No `@vite` (Decision 9).
+2.5 [x] Add the temporary page `backend/resources/views/home.blade.php` on that layout, point `/` to it in `backend/routes/web.php`, and delete `welcome.blade.php`.
+2.6 [x] Add `backend/tests/Feature/LocalizationTest.php`. It checks that:
   - `/` returns 200 with `lang="ar"`, `dir="rtl"` and the Arabic heading
   - with the date set to 2026-12-30, `/` shows `30 ديسمبر 2026`
   - a failed `required` rule gives an Arabic message
   - every key in Laravel's four English files exists in `lang/ar`, with the same placeholders
-2.7 Run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`. Both must pass.
+2.7 [x] Run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`. Both must pass.
 
 ## 3. Docs and wrap-up
 
