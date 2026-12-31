@@ -8,21 +8,21 @@ Groups 1 and 2 don't depend on each other and touch different files. Group 3 com
 
 Owner: Montaha
 
-1.1 Add the packages: `cd mobile && fvm flutter pub add flutter_localizations --sdk=flutter`, then `fvm flutter pub add intl:any` (`flutter_localizations` decides the `intl` version). Commit `pubspec.yaml` and `pubspec.lock` together.
-1.2 Set up the generated translations:
+1.1 [x] Add the packages: `cd mobile && fvm flutter pub add flutter_localizations --sdk=flutter`, then `fvm flutter pub add intl:any` (`flutter_localizations` decides the `intl` version). Commit `pubspec.yaml` and `pubspec.lock` together.
+1.2 [x] Set up the generated translations:
   - `generate: true` under `flutter:` in `pubspec.yaml`
   - `mobile/l10n.yaml` with `arb-dir: lib/l10n`, `template-arb-file: app_ar.arb`, `output-localization-file: app_localizations.dart` and `nullable-getter: false`
   - `mobile/lib/l10n/app_ar.arb` with the texts in requirements.md
   - `lib/l10n/app_localizations*.dart` in `mobile/.gitignore`
-1.3 In `mobile/lib/main.dart`, give `MaterialApp` `locale: Locale('ar')` and the generated `localizationsDelegates` and `supportedLocales`, and read the title with `onGenerateTitle`. In `MyApp.build`, before `MaterialApp`, call `DateFormat.useNativeDigitsByDefaultFor('ar', false)`, so the widget tests cover it too.
-1.4 Replace the English texts in `mobile/lib/screens/health_screen.dart` with the generated ones.
-1.5 Update `mobile/test/widget_test.dart` to the Arabic texts. All existing cases stay.
-1.6 Add `mobile/test/localization_test.dart`, which starts `MyApp` and checks that:
+1.3 [x] In `mobile/lib/main.dart`, give `MaterialApp` `locale: Locale('ar')` and the generated `localizationsDelegates` and `supportedLocales`, and read the title with `onGenerateTitle`. In `MyApp.build`, before `MaterialApp`, call `DateFormat.useNativeDigitsByDefaultFor('ar', false)`, so the widget tests cover it too.
+1.4 [x] Replace the English texts in `mobile/lib/screens/health_screen.dart` with the generated ones.
+1.5 [x] Update `mobile/test/widget_test.dart` to the Arabic texts. All existing cases stay.
+1.6 [x] Add `mobile/test/localization_test.dart`, which starts `MyApp` and checks that:
   - the text direction is RTL and the locale is `ar`
   - both stay the same when the phone's language is English (`tester.platformDispatcher.localesTestValue`)
   - `DateFormat.yMMMMd('ar')` gives `30 ديسمبر 2026` for 2026-12-30, and `MaterialLocalizations.formatFullDate` has no Arabic-Indic digits
-1.7 Add `CFBundleLocalizations` with `ar` to `mobile/ios/Runner/Info.plist`.
-1.8 Run `cd mobile && fvm flutter test`, `fvm flutter analyze` and `fvm dart format --output=none --set-exit-if-changed lib test`. All must pass.
+1.7 [x] Add `CFBundleLocalizations` with `ar` to `mobile/ios/Runner/Info.plist`.
+1.8 [x] Run `cd mobile && fvm flutter test`, `fvm flutter analyze` and `fvm dart format --output=none --set-exit-if-changed lib test`. All must pass.
 
 ## 2. Arabic and RTL in Laravel
 

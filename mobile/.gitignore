@@ -49,3 +49,6 @@ app.*.map.json
 
 # Secrets: commit .env.example, never .env
 .env
+
+# Generated from lib/l10n/app_ar.arb
+/lib/l10n/app_localizations*.dart
