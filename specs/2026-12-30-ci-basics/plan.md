@@ -33,7 +33,7 @@ Owner: Montaha
   - `dart format --output=none --set-exit-if-changed lib test`
   - `flutter analyze`
   - `flutter test`
-2.5 [ ] Push the branch and open a **draft** pull request to `main`, so the workflow runs. Fix it until all three jobs pass. `/validate` later uses this same pull request instead of opening a new one.
+2.5 [x] Push the branch and open a **draft** pull request to `main`, so the workflow runs. Fix it until all three jobs pass. `/validate` later uses this same pull request instead of opening a new one.
 
 ## 3. Public repo and branch protection
 

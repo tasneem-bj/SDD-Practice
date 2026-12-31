@@ -1,7 +1,7 @@
 # Tests and lint for all three projects. Branch protection on main requires the
 # three jobs by name (backend, mobile, recommender): don't rename them, and don't
 # add path filters, which would leave a required check pending forever.
-# The workflow needs no secrets. Keep it that way: the repo is public.
+# Keep the workflow free of secrets: the repo is public.
 name: CI
 
 on:

@@ -4,10 +4,10 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 
 ## CI
 
-- [ ] The phase's pull request shows three checks, `backend`, `mobile` and `recommender`, and all three pass.
-- [ ] The `backend` log shows Pint and the Pest tests running, and `DatabaseTest` ("runs on in-memory SQLite") passing.
-- [ ] The `mobile` log shows the Flutter version in `.fvmrc`, and the format check, the analyzer and the tests running.
-- [ ] The `recommender` log shows `ruff check`, `ruff format --check` and `pytest` running.
+- [x] The phase's pull request shows three checks, `backend`, `mobile` and `recommender`, and all three pass. *Passed 2026-12-30 (#14).*
+- [x] The `backend` log shows Pint and the Pest tests running, and `DatabaseTest` ("runs on in-memory SQLite") passing. *Passed 2026-12-30 (#14).*
+- [x] The `mobile` log shows the Flutter version in `.fvmrc`, and the format check, the analyzer and the tests running. *Passed 2026-12-30 (#14).*
+- [x] The `recommender` log shows `ruff check`, `ruff format --check` and `pytest` running. *Passed 2026-12-30 (#14).*
 - [ ] Pushing a new commit to the pull request starts a new run.
 
 ## Failing checks block the merge
@@ -19,19 +19,19 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 
 ## Local lint
 
-- [ ] **(both)** `docker compose run --rm recommender ruff check .` and `docker compose run --rm recommender ruff format --check .` report no issues.
-- [ ] **(both)** `docker compose run --rm recommender pytest` passes.
-- [ ] `docker compose run --rm backend ./vendor/bin/pint --test` and `docker compose run --rm backend php artisan test` pass.
-- [ ] `cd mobile && fvm flutter analyze`, `fvm flutter test` and `fvm dart format --output=none --set-exit-if-changed lib test` pass.
+- [ ] **(both)** `docker compose run --rm recommender ruff check .` and `docker compose run --rm recommender ruff format --check .` report no issues. *Windows: passed 2026-12-30.*
+- [ ] **(both)** `docker compose run --rm recommender pytest` passes. *Windows: passed 2026-12-30.*
+- [x] `docker compose run --rm backend ./vendor/bin/pint --test` and `docker compose run --rm backend php artisan test` pass. *Passed 2026-12-30.*
+- [x] `cd mobile && fvm flutter analyze`, `fvm flutter test` and `fvm dart format --output=none --set-exit-if-changed lib test` pass. *Passed 2026-12-30.*
 
 ## Secrets and privacy
 
 - [x] The secret scan of all branches, pull requests and issues found nothing. *Passed 2026-12-30, run just after the repo went public (see plan.md, 3.1).*
 - [ ] Both developers agreed to the repo being public.
 - [x] `gh repo view --json visibility` returns `PUBLIC`. *Passed 2026-12-30.*
-- [ ] `ci.yml` has `permissions: contents: read`, and `grep -nE 'secrets\.|pull_request_target' .github/workflows/ci.yml` returns nothing.
-- [ ] No `.env` file is tracked: `git ls-files | grep -E '(^|/)\.env$'` returns nothing.
+- [x] `ci.yml` has `permissions: contents: read`, and `grep -nE 'secrets\.|pull_request_target' .github/workflows/ci.yml` returns nothing. *Passed 2026-12-30.*
+- [x] No `.env` file is tracked: `git ls-files | grep -E '(^|/)\.env$'` returns nothing. *Passed 2026-12-30.*
 
 ## Docs
 
-- [ ] The README lists the lint commands, explains CI, and says that the repo is public.
+- [x] The README lists the lint commands, explains CI, and says that the repo is public. *Passed 2026-12-30.*
