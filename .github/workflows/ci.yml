@@ -1,0 +1,122 @@
+# Tests and lint for all three projects. Branch protection on main requires the
+# three jobs by name (backend, mobile, recommender): don't rename them, and don't
+# add path filters, which would leave a required check pending forever.
+# The workflow needs no secrets. Keep it that way: the repo is public.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run. Runs on main all finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@v4
+
+      # Same image name as in compose.yaml, so `docker compose run` uses it as is
+      - name: Build the backend image
+        uses: docker/build-push-action@v7
+        with:
+          context: docker/backend
+          tags: child-health-backend-dev
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # The container runs as user 1000, but the runner's files belong to another user
+      - name: Prepare backend/
+        run: |
+          cp backend/.env.example backend/.env
+          sudo chown -R 1000:1000 backend
+
+      - name: Install dependencies
+        id: install
+        run: |
+          docker compose run --rm backend composer install --no-interaction --no-progress
+          docker compose run --rm backend php artisan key:generate
+
+      # Each check runs even if the one before it failed, so one run shows every problem
+      - name: Code style (Pint)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: docker compose run --rm backend ./vendor/bin/pint --test
+
+      - name: Tests (Pest)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: docker compose run --rm backend php artisan test
+
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - name: Install dependencies
+        id: install
+        run: |
+          flutter --version
+          flutter pub get --enforce-lockfile
+
+      - name: Format check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyzer
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: flutter analyze
+
+      - name: Tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: flutter test
+
+  recommender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The container's entrypoint installs requirements.txt
+      - name: Install dependencies
+        id: install
+        run: docker compose run --rm recommender python --version
+
+      - name: Lint (Ruff)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: docker compose run --rm recommender ruff check .
+
+      - name: Format check (Ruff)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: docker compose run --rm recommender ruff format --check .
+
+      - name: Tests (pytest)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: docker compose run --rm recommender pytest

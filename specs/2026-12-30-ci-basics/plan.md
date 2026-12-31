@@ -17,9 +17,9 @@ Owner: Montaha
 
 Owner: Montaha
 
-2.1 [ ] Add `.github/workflows/ci.yml` with the triggers `pull_request` (to `main`) and `push` (to `main`), `permissions: contents: read`, and a `concurrency` group that cancels the older run when a pull request gets a new push. Every job runs on `ubuntu-latest` with `timeout-minutes: 15`. In every job, a failed check doesn't stop the checks after it (`if: ${{ !cancelled() }}`), so one run shows every problem.
-2.2 [ ] Add the `recommender` job: check out, then run the three commands from 1.4.
-2.3 [ ] Add the `backend` job:
+2.1 [x] Add `.github/workflows/ci.yml` with the triggers `pull_request` (to `main`) and `push` (to `main`), `permissions: contents: read`, and a `concurrency` group that cancels the older run when a pull request gets a new push. Every job runs on `ubuntu-latest` with `timeout-minutes: 15`. In every job, a failed check doesn't stop the checks after it (`if: ${{ !cancelled() }}`), so one run shows every problem.
+2.2 [x] Add the `recommender` job: check out, then run the three commands from 1.4.
+2.3 [x] Add the `backend` job:
   - check out, and run `sudo chown -R 1000:1000 backend`
   - build `docker/backend` with `docker/build-push-action`, tagged `child-health-backend-dev` (the image name in `compose.yaml`), loaded into Docker, with the GitHub Actions layer cache
   - copy `backend/.env.example` to `backend/.env` (with `sudo`, keeping user 1000 as the owner)
@@ -27,7 +27,7 @@ Owner: Montaha
   - `docker compose run --rm backend php artisan key:generate`
   - `docker compose run --rm backend ./vendor/bin/pint --test`
   - `docker compose run --rm backend php artisan test`
-2.4 [ ] Add the `mobile` job, working in `mobile/`:
+2.4 [x] Add the `mobile` job, working in `mobile/`:
   - check out, and set up Flutter with `subosito/flutter-action`, pinned to a commit hash with its version in a comment (v2.24.0 is `65e5822761c45b7f5db6a348c78e39e77e3ff2dc`), with `flutter-version-file: .fvmrc` and `cache: true`
   - `flutter pub get --enforce-lockfile`
   - `dart format --output=none --set-exit-if-changed lib test`
