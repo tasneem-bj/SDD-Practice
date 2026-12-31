@@ -44,7 +44,7 @@ Owner: Montaha
 
 Owner: Montaha (3.1–3.3), Tasneem (3.4)
 
-3.1 Update the root `README.md` with a short *Arabic and RTL* section: where the texts live in each project, that no text is written directly in a screen or a Blade view, start and end instead of left and right (Decision 10), and Western digits (Decision 4).
-3.2 Check that no `.env` file or credentials are tracked by git.
+3.1 [x] Update the root `README.md` with a short *Arabic and RTL* section: where the texts live in each project, that no text is written directly in a screen or a Blade view, start and end instead of left and right (Decision 10), and Western digits (Decision 4).
+3.2 [x] Check that no `.env` file or credentials are tracked by git.
 3.3 Go through [validation.md](validation.md) and tick the Windows and Android items.
 3.4 On macOS, check the macOS and iOS items in [validation.md](validation.md).
