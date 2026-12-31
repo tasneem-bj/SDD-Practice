@@ -104,7 +104,7 @@ The screens in our Google Stitch project are the visual reference for the app an
 
 #### Pointing the app at the API
 
-The Flutter app finds the Laravel API without any setting on the emulator and simulator: `http://10.0.2.2:8000` on Android and `http://localhost:8000` on iOS. Start the backend first (`docker compose up backend`). The app's first screen shows whether it reached the API.
+The Flutter app finds the Laravel API without any setting on the emulator and simulator: `http://10.0.2.2:8000` on Android and `http://localhost:8000` on iOS. Start the backend first (`docker compose up backend`). To check that the API answers, run `curl -i http://localhost:8000/api/v1/health`. When the app can't reach it, log-in and sign-up say so in a red box.
 
 On a real phone on the same Wi-Fi, pass your machine's IP address:
 
@@ -128,6 +128,8 @@ Parents log in with a Sanctum token, one per device:
 
 - Endpoints that need a log-in expect the token in the header `Authorization: Bearer <token>`.
 - `device_id` is a random UUID that the app creates once and keeps. Logging in again with the same one ends that device's older token.
+- The app keeps the token, the parent's name and email, and the `device_id` in the phone's secure storage (`mobile/lib/auth/session_store.dart`), never in ordinary settings. A fresh install starts logged out.
+- `ApiClient` (`mobile/lib/api/api_client.dart`) adds the token to every request. New API classes use it, and never create their own Dio.
 
 ```sh
 curl -i http://localhost:8000/api/v1/login -H 'Content-Type: application/json' \
@@ -150,6 +152,16 @@ The app and the dashboard are in Arabic only and always run right to left, whate
   Flutter generates `lib/l10n/app_localizations*.dart` from the ARB file on every `fvm flutter pub get` and build. They aren't committed. If the editor doesn't find a new text, run `fvm flutter pub get`.
 - **Use start and end, not left and right.** In Flutter: `EdgeInsetsDirectional`, `AlignmentDirectional`, `TextAlign.start`. In Blade: Tailwind's `ms-`, `me-`, `ps-`, `pe-`, `text-start`, or CSS like `margin-inline-start`.
 - **Show Western digits (0123)**, also in dates: `30 ديسمبر 2026`. In Flutter, format dates with `DateFormat` and the `ar` locale; `MyApp` turns off its Arabic-Indic digits. In Laravel, use Carbon's `translatedFormat`.
+
+### App screens
+
+New screens in `mobile/` reuse what the log-in and sign-up screens use:
+
+- **Colors, text styles, spacing and corner radius:** `lib/theme/app_theme.dart`. Never write a color as a hex value in a screen.
+- **Fields, buttons, message boxes and the logo:** `lib/widgets/`.
+- **Sending a form:** `lib/screens/form_submission.dart` checks the fields, ignores a second tap and shows the API's errors.
+- **Who is logged in:** `sessionProvider` in `lib/auth/session_controller.dart`.
+- **Texts** use neutral wording, for mothers and fathers (see *UI designs* in [tech-stack.md](specs/tech-stack.md#ui-designs)).
 
 ### CI
 

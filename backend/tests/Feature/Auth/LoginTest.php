@@ -120,7 +120,7 @@ it('refuses the 6th attempt after 5 failures, until a minute has passed', functi
         ->assertHeader('Retry-After', 60)
         ->assertExactJson([
             'code' => 'too_many_attempts',
-            'message' => 'محاولات كثيرة. حاول مرة أخرى بعد 60 ثانية.',
+            'message' => 'محاولات كثيرة. يمكن المحاولة مرة أخرى بعد 60 ثانية.',
         ]);
 
     // Another account isn't affected.
