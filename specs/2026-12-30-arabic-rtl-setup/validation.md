@@ -8,7 +8,7 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 - [x] `cd mobile && fvm flutter analyze` and `fvm dart format --output=none --set-exit-if-changed lib test` report no issues. *Passed 2026-12-30.*
 - [x] `docker compose run --rm backend php artisan test` passes, including `LocalizationTest`. *Passed 2026-12-30.*
 - [x] `docker compose run --rm backend ./vendor/bin/pint --test` reports no issues. *Passed 2026-12-30.*
-- [ ] The pull request's three checks, `backend`, `mobile` and `recommender`, pass.
+- [x] The pull request's three checks, `backend`, `mobile` and `recommender`, pass. *Passed 2026-12-30 (#17).*
 
 ## App
 
