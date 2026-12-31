@@ -1,8 +1,25 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HealthController;
 use Illuminate\Support\Facades\Route;
 
 // Every route in this file is served under /api/v1 (see bootstrap/app.php).
 
 Route::get('/health', HealthController::class)->name('health');
+
+// 10 requests per minute for each IP address. The last value keeps this count
+// separate from other limited routes.
+Route::post('/register', RegisterController::class)
+    ->middleware('throttle:10,1,register')
+    ->name('api.register');
+
+// LoginController limits the failed attempts itself. The names start with "api."
+// because Laravel sends the dashboard's guests to the route named "login" (1.6).
+Route::post('/login', LoginController::class)->name('api.login');
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', LogoutController::class)->name('api.logout');
+});

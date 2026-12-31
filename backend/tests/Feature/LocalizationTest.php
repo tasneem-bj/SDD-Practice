@@ -19,7 +19,7 @@ it('shows dates with Arabic month names and Western digits', function () {
 it('gives validation messages in Arabic', function () {
     $validator = Validator::make([], ['email' => 'required']);
 
-    expect($validator->errors()->first('email'))->toBe('حقل email مطلوب.');
+    expect($validator->errors()->first('email'))->toBe('حقل البريد الإلكتروني مطلوب.');
 });
 
 it('translates every message of Laravel, with the same placeholders', function (string $file) {

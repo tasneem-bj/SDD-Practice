@@ -37,8 +37,208 @@ paths:
               example:
                 status: error
                 database: error
+  /register:
+    post:
+      operationId: register
+      summary: Create a parent's account
+      description: >
+        Returns the account without a token: log in separately. The email is
+        saved in lowercase. Limited to 10 requests per minute for each IP address.
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name:
+                  type: string
+                  maxLength: 255
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+                password:
+                  type: string
+                  format: password
+                  minLength: 8
+                  description: >
+                    At least 8 characters and at most 72 bytes in UTF-8
+                    (72 English or 36 Arabic letters).
+            example:
+              name: منى
+              email: mona@example.com
+              password: test-password
+      responses:
+        "201":
+          description: The account was created.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [user]
+                properties:
+                  user:
+                    $ref: "#/components/schemas/User"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyAttempts"
+  /login:
+    post:
+      operationId: login
+      summary: Log a parent in on one device
+      description: >
+        Ends every older token of the same device, whichever account it belongs
+        to. After 5 failed attempts in a minute for the same email and IP
+        address, answers 429.
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, device_id]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+                password:
+                  type: string
+                  format: password
+                device_id:
+                  type: string
+                  format: uuid
+                  description: A random UUID that the app creates once and keeps.
+            example:
+              email: mona@example.com
+              password: test-password
+              device_id: 11111111-1111-4111-8111-111111111111
+      responses:
+        "200":
+          description: The parent is logged in. The token doesn't expire.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [token, user]
+                properties:
+                  token:
+                    type: string
+                    description: "Send it as `Authorization: Bearer <token>`."
+                  user:
+                    $ref: "#/components/schemas/User"
+        "401":
+          description: Wrong password, or no account with this email.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: invalid_credentials
+                message: البريد أو كلمة المرور غير صحيحة
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyAttempts"
+  /logout:
+    post:
+      operationId: logout
+      summary: End the token used in this request
+      description: The parent's other devices stay logged in.
+      tags: [auth]
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: Logged out. No body.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: The Sanctum token returned by /login.
+  responses:
+    Unauthenticated:
+      description: The token is missing, wrong or revoked.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: unauthenticated
+            message: يرجى تسجيل الدخول.
+    TooManyAttempts:
+      description: Too many attempts.
+      headers:
+        Retry-After:
+          description: Seconds to wait before the next attempt.
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: too_many_attempts
+            message: محاولات كثيرة. حاول مرة أخرى بعد 60 ثانية.
+    ValidationError:
+      description: A field is missing or invalid.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ValidationError"
+          example:
+            message: حقل البريد الإلكتروني مطلوب.
+            errors:
+              email: [حقل البريد الإلكتروني مطلوب.]
   schemas:
+    User:
+      type: object
+      additionalProperties: false
+      required: [id, name, email]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: Fixed, for the app to check.
+        message:
+          type: string
+          description: In Arabic, for the parent.
+    ValidationError:
+      type: object
+      required: [message, errors]
+      properties:
+        message:
+          type: string
+        errors:
+          type: object
+          description: The messages of each invalid field.
+          additionalProperties:
+            type: array
+            items:
+              type: string
     Health:
       type: object
       additionalProperties: false
