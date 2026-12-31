@@ -40,7 +40,7 @@ Branch: `feature/1.1-parent-auth-api`
   |---|---|
   | `name` | Required, up to 255 characters |
   | `email` | Required, a valid address with a full domain (`mona@mail` is refused), up to 255 characters. Not used by another account (register only) |
-  | `password` | Required. Register: 8 to 72 characters |
+  | `password` | Required. Register: at least 8 characters, and at most 72 bytes (Decision 6) |
   | `device_id` | Required, a UUID |
 
 - Errors in Arabic, each with a fixed `code` that the app can check:
@@ -59,7 +59,7 @@ Branch: `feature/1.1-parent-auth-api`
 
 | Item | Phase |
 |---|---|
-| Sign-up and log-in screens, and storing the token and `device_id` on the phone | 1.2 |
+| Sign-up and log-in screens, and storing the token and `device_id` on the phone. The sign-up screen must show the 8-character minimum (Decision 6) | 1.2 |
 | Email verification, and refusing unverified accounts | 1.3 |
 | Password reset | 1.4 |
 | Account deletion | 1.5 |
@@ -77,7 +77,9 @@ Branch: `feature/1.1-parent-auth-api`
 3. **One token per device:** the server needs to know which device is logging in. Decision: **the app creates a random UUID once, keeps it, and sends it as `device_id`. It is saved as the token's name.** Log-in first deletes every token with that `device_id`, for any account, so a phone has one valid token at most. The ID is random, so it says nothing about the phone or the parent.
 4. **Token lifetime:** asking tired parents to log in again adds work, and the app must stay logged in to be useful. Decision: **tokens don't expire. They end at log-out**, and later when the account is deactivated or deleted. The cost: a lost phone stays logged in until then.
 5. **Account status:** 1.3 and 1.8 each add a reason to refuse a log-in. Decision: **log-in calls one method, `ensureCanLogIn`, which refuses nobody yet.** It runs after the password is checked, so a stranger can't learn an account's status, and before a token is created. Later refusals answer `403` with their own `code`. No new column now.
-6. **Password rule:** the sign-up design has one password field and shows no rules. Decision: **at least 8 characters, no other rule, and no confirmation field.** The maximum is 72 because bcrypt ignores anything after 72 bytes.
+6. **Password rule:** the sign-up design has one password field and shows no rules. Decision: **at least 8 characters, no other rule, and no confirmation field.** The minimum counts characters; the maximum counts bytes.
+   - **Maximum:** bcrypt ignores anything after 72 bytes, and an Arabic letter takes 2 bytes, so a limit of 72 characters would let part of an Arabic password be ignored without warning. Register refuses a password over **72 bytes** with `422` and this message under `errors.password`: "كلمة المرور طويلة جدًا. الحد الأقصى 72 حرفًا إنجليزيًا أو 36 حرفًا عربيًا."
+   - **For phase 1.2:** the design doesn't show the minimum, so the sign-up screen must show it before the parent submits the form.
 7. **Email in lowercase:** PostgreSQL treats `Mona@mail.com` and `mona@mail.com` as different. Decision: **convert emails to lowercase before checking and saving them**, so one address can't have two accounts, and capitals don't matter at log-in.
 8. **Too many attempts:** without a limit, passwords can be guessed. Decision: **5 failed log-ins per minute for each email and IP address together, and 10 registrations per minute for each IP address.** A successful log-in clears its count.
 9. **What log-in reveals:** a different answer for an unknown email would show who has an account. Decision: **the same `401` for a wrong password and an unknown email, and the password hash is computed in both cases** so the response time doesn't show it either. Register does say when an email is taken, because the parent needs to know; its limit in Decision 8 slows down anyone trying many addresses.

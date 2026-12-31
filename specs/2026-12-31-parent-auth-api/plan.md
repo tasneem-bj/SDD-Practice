@@ -15,19 +15,21 @@ Owner: Tasneem
   - always render errors as JSON (`shouldRenderJsonWhen`)
   - don't redirect guests (`redirectGuestsTo` returns `null`)
   - answer an `AuthenticationException` with `401` and the `unauthenticated` body
-1.5 [ ] Update the Arabic texts: in `backend/lang/ar/auth.php`, the new `failed` and `throttle` wording and an `unauthenticated` text; in `backend/lang/ar/validation.php`, the names of `name`, `email`, `password` and `device_id` under `attributes`.
+1.5 [ ] Update the Arabic texts: in `backend/lang/ar/auth.php`, the new `failed` and `throttle` wording and an `unauthenticated` text; in `backend/lang/ar/validation.php`, the names of `name`, `email`, `password` and `device_id` under `attributes`, and the message for a password that is too long (Decision 6).
 
 ## 2. Register
 
 Owner: Tasneem
 
 2.1 [ ] Add `backend/app/Http/Resources/UserResource.php`, which returns only `id`, `name` and `email`.
-2.2 [ ] Add `backend/app/Http/Requests/RegisterRequest.php` with the field rules. It converts the email to lowercase before validation, and checks it with `email:rfc,filter`.
+2.2 [ ] Add `backend/app/Http/Requests/RegisterRequest.php` with the field rules. It converts the email to lowercase before validation, and checks it with `email:rfc,filter`. The password's maximum is checked in bytes with `strlen`, not with Laravel's `max` rule, which counts characters.
 2.3 [ ] Add `backend/app/Http/Controllers/Auth/RegisterController.php` and the route `POST /register`, limited to 10 requests per minute for each IP address. The limit answers with the `too_many_attempts` body.
 2.4 [ ] Add `backend/tests/Feature/Auth/RegisterTest.php`. It checks that:
   - a valid request returns `201` with exactly `id`, `name` and `email`, no token, and creates no token
   - the password is saved hashed, and the email in lowercase
   - each missing or invalid field returns `422` with an Arabic message, including `mona@mail` and a 7-character password
+  - a password of 72 English letters or 36 Arabic letters (both 72 bytes) is accepted
+  - a password of 73 English letters or 37 Arabic letters returns `422` with the message in Decision 6
   - an email already used is refused, also with different capitals
   - the 11th request in a minute returns `429`
 

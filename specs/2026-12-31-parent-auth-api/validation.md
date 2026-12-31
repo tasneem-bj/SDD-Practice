@@ -35,6 +35,7 @@ curl -i -X POST $API/logout -H 'Authorization: Bearer <token>'
 
 - [ ] **(both)** Register returns `201` with `id`, `name` and `email`, and no token or password.
 - [ ] Registering the same email again, in capitals, returns `422` with an Arabic message under `errors.email`.
+- [ ] Registering with a password of 37 Arabic letters returns `422`, and `errors.password` says "كلمة المرور طويلة جدًا. الحد الأقصى 72 حرفًا إنجليزيًا أو 36 حرفًا عربيًا." (`curl` shows Arabic as `\u…` codes; add `| docker compose run --rm -T backend php -r 'echo json_encode(json_decode(stream_get_contents(STDIN)), JSON_UNESCAPED_UNICODE);'` and use `-s` instead of `-i` to read it.)
 - [ ] **(both)** Log-in returns `200` with a `token` and the account.
 - [ ] Log-in with a wrong password, and with an email that has no account, both return `401` with the same body, `invalid_credentials`.
 - [ ] After a second log-in with the same `device_id`, the first token returns `401` on log-out, and the second returns `204`.
