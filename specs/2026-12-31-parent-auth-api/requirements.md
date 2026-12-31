@@ -61,7 +61,7 @@ Branch: `feature/1.1-parent-auth-api`
 |---|---|
 | Sign-up and log-in screens, and storing the token and `device_id` on the phone. The sign-up screen must show the 8-character minimum (Decision 6) | 1.2 |
 | Email verification, and refusing unverified accounts | 1.3 |
-| Password reset | 1.4 |
+| Password reset. The new password follows the same rule (Decision 6) | 1.4 |
 | Account deletion | 1.5 |
 | Admin log-in | 1.6 |
 | Parent and admin roles | 1.7 |
