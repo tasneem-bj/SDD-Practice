@@ -91,6 +91,7 @@ The screens in our Google Stitch project are the visual reference for the app an
 | Laravel app | http://localhost:8000 |
 | API health check | `curl -i http://localhost:8000/api/v1/health`: `200 {"status":"ok","database":"ok"}`, or `503` when the database doesn't answer |
 | Recommender API docs | http://localhost:8001/docs |
+| Emails sent by Laravel (Mailpit) | http://localhost:8025. It starts with the backend, and nothing leaves your computer |
 | Run an artisan / composer / npm command | `docker compose run --rm backend php artisan <command>` |
 | Migrate the shared dev database | `... php artisan migrate:status` first, then `... php artisan migrate` (see the rules below) |
 | Laravel tests | `docker compose run --rm backend php artisan test` |
@@ -122,16 +123,20 @@ Parents log in with a Sanctum token, one per device:
 
 | Endpoint | Sends | Returns |
 |---|---|---|
-| `POST /api/v1/register` | `name`, `email`, `password` | `201` with the account, and no token |
+| `POST /api/v1/register` | `name`, `email`, `password` | `201` with the account, and no token. Emails a 6-digit code |
+| `POST /api/v1/email/verify` | `email`, `code` | `204`: the account is verified and can log in |
+| `POST /api/v1/email/resend` | `email` | `204`: emails a new code, once a minute at most |
 | `POST /api/v1/login` | `email`, `password`, `device_id` | `200` with a `token` and the account |
 | `POST /api/v1/logout` | The token | `204` |
 
+- **An account must be verified before it can log in.** In development, find its code in Mailpit, at http://localhost:8025. Mailpit shows only the emails sent by your own backend. Logging in to an unverified account answers `403` and emails a new code.
 - Endpoints that need a log-in expect the token in the header `Authorization: Bearer <token>`.
 - `device_id` is a random UUID that the app creates once and keeps. Logging in again with the same one ends that device's older token.
 - The app keeps the token, the parent's name and email, and the `device_id` in the phone's secure storage (`mobile/lib/auth/session_store.dart`), never in ordinary settings. A fresh install starts logged out.
 - `ApiClient` (`mobile/lib/api/api_client.dart`) adds the token to every request. New API classes use it, and never create their own Dio.
 
 ```sh
+# After verifying the account
 curl -i http://localhost:8000/api/v1/login -H 'Content-Type: application/json' \
   -d '{"email":"mona@example.com","password":"test-password","device_id":"11111111-1111-4111-8111-111111111111"}'
 ```
@@ -158,7 +163,7 @@ The app and the dashboard are in Arabic only and always run right to left, whate
 New screens in `mobile/` reuse what the log-in and sign-up screens use:
 
 - **Colors, text styles, spacing and corner radius:** `lib/theme/app_theme.dart`. Never write a color as a hex value in a screen.
-- **Fields, buttons, message boxes and the logo:** `lib/widgets/`.
+- **Fields, buttons, message boxes, the 6-digit code field and the logo:** `lib/widgets/`.
 - **Sending a form:** `lib/screens/form_submission.dart` checks the fields, ignores a second tap and shows the API's errors.
 - **Who is logged in:** `sessionProvider` in `lib/auth/session_controller.dart`.
 - **Texts** use neutral wording, for mothers and fathers (see *UI designs* in [tech-stack.md](specs/tech-stack.md#ui-designs)).
@@ -178,6 +183,16 @@ GitHub Actions runs the tests and lint of all three projects on every pull reque
 - `pubspec.lock` changed: run `fvm flutter pub get`.
 - `recommender/requirements.txt` changed: nothing to do. The service installs it on start.
 - `.fvmrc` or `docker/` changed: run `fvm install` or `docker compose build`.
+- `compose.yaml` changed: run `docker compose up -d backend`, which also starts new services.
+- `backend/.env.example` changed: copy the new values into your `backend/.env`. Phase 1.3 changed these, so that emails go to Mailpit:
+
+  ```sh
+  MAIL_MAILER=smtp
+  MAIL_HOST=mailpit
+  MAIL_PORT=1025
+  MAIL_FROM_ADDRESS="no-reply@example.com"
+  MAIL_FROM_NAME="نُمو"
+  ```
 
 ### Rules that prevent conflicts
 
