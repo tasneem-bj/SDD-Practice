@@ -100,3 +100,4 @@ Stitch project: Remix of Arabic Baby Care Onboarding App Edited (`14292862199377
     | No message after resending | "أرسلنا رمزًا جديدًا إلى بريدك." in the green box | Otherwise nothing shows that it worked |
 
     The other texts of the code screen are already neutral and stay as designed.
+15. **The cache during development:** the limits in Decision 7 are counted in the cache, which phase 0.2 put in the shared database. Each query to Supabase takes 0.3 to 0.8 seconds from our computers, and counting one code takes 12 queries. Measured on macOS on 2027-01-01: sign-up took 8–15 seconds, and once 63, longer than the app waits. Decision: **`CACHE_STORE=file` in development.** This replaces the cache part of Decision 5 of phase 0.2; sessions stay in the database. The limits are then counted per computer, like the inbox in Decision 2. Production chooses its own cache in Stage 7.

@@ -65,7 +65,7 @@ docker compose run --rm backend php artisan key:generate
 cd mobile && fvm flutter pub get
 ```
 
-There is no local database. Both developers use one **shared Supabase dev project**, and the automated tests use in-memory SQLite. The Laravel pages need the database connection, because sessions and cache are stored there. Fill in these values in `backend/.env`:
+There is no local database. Both developers use one **shared Supabase dev project**, and the automated tests use in-memory SQLite. The Laravel pages need the database connection, because sessions are stored there. Fill in these values in `backend/.env`:
 
 | Setting | Value |
 |---|---|
@@ -184,9 +184,10 @@ GitHub Actions runs the tests and lint of all three projects on every pull reque
 - `recommender/requirements.txt` changed: nothing to do. The service installs it on start.
 - `.fvmrc` or `docker/` changed: run `fvm install` or `docker compose build`.
 - `compose.yaml` changed: run `docker compose up -d backend`, which also starts new services.
-- `backend/.env.example` changed: copy the new values into your `backend/.env`. Phase 1.3 changed these, so that emails go to Mailpit:
+- `backend/.env.example` changed: copy the new values into your `backend/.env`. Phase 1.3 changed these, so that emails go to Mailpit and the cache is in files:
 
   ```sh
+  CACHE_STORE=file
   MAIL_MAILER=smtp
   MAIL_HOST=mailpit
   MAIL_PORT=1025

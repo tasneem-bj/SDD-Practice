@@ -56,6 +56,18 @@ void main() {
     expect(tester.testTextInput.isVisible, isTrue);
   });
 
+  // On iOS, finishing the autofill of sign-up closes the open keyboard.
+  testWidgets('the autofill of sign-up ends before the keyboard opens', (
+    tester,
+  ) async {
+    await open(tester);
+    final calls = [for (final call in tester.testTextInput.log) call.method];
+
+    final finished = calls.lastIndexOf('TextInput.finishAutofillContext');
+    expect(finished, isNot(-1));
+    expect(calls.lastIndexOf('TextInput.setClient'), greaterThan(finished));
+  });
+
   testWidgets('the right code logs in without asking for the password', (
     tester,
   ) async {

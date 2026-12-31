@@ -11,6 +11,7 @@ Owner: Tasneem
 1.1 [x] Add the service `mailpit` to `compose.yaml`: image `axllent/mailpit` with an exact version tag (v1.35.1 is the latest on 2027-01-01), and its web page on `127.0.0.1:8025:8025`. The SMTP port, 1025, isn't published: only Laravel uses it. Add `depends_on: [mailpit]` to `backend`, so that `docker compose up backend` starts both.
 1.2 [x] In `backend/.env.example`, set `MAIL_MAILER=smtp`, `MAIL_HOST=mailpit`, `MAIL_PORT=1025`, `MAIL_FROM_ADDRESS="no-reply@example.com"` and `MAIL_FROM_NAME="نُمو"`. Make the same change in your own `backend/.env`. In `backend/config/mail.php`, set the SMTP `timeout` to 10 seconds.
 1.3 [ ] Check that CI still passes with the new service: `docker compose run` also starts Mailpit there. The tests use the `array` mailer and never send to it.
+1.4 [x] Set `CACHE_STORE=file` in `backend/.env.example` and in your own `backend/.env` (Decision 15, added during implementation).
 
 ## 2. Codes
 
@@ -51,8 +52,8 @@ Owner: Tasneem
 
 Owner: Tasneem
 
-4.1 [ ] Tell Montaha that a migration is coming, and that from this phase on, unverified accounts can't log in on a backend that runs this branch. Then run `docker compose run --rm backend php artisan migrate:status`. Only `create_verification_codes_table` may be pending, and no unknown migration may be listed.
-4.2 [ ] Run `docker compose run --rm backend php artisan migrate`.
+4.1 [x] Tell Montaha that a migration is coming, and that from this phase on, unverified accounts can't log in on a backend that runs this branch. Then run `docker compose run --rm backend php artisan migrate:status`. Only `create_verification_codes_table` may be pending, and no unknown migration may be listed.
+4.2 [x] Run `docker compose run --rm backend php artisan migrate`.
 
 ## 5. App: API and log-in state
 
@@ -91,7 +92,7 @@ Owner: Tasneem
 
 Owner: Tasneem (7.1–7.3), Montaha (7.4)
 
-7.1 [x] Update the root `README.md`: Mailpit and its address in *Daily commands*; the `MAIL_*` values to copy into an existing `backend/.env`, under *After pulling changes*; the new endpoints, and where to find the code, in *API log-in*.
+7.1 [x] Update the root `README.md`: Mailpit and its address in *Daily commands*; the `MAIL_*` and `CACHE_STORE` values to copy into an existing `backend/.env`, under *After pulling changes*; the new endpoints, and where to find the code, in *API log-in*.
 7.2 [x] Check that no `.env` file, token, code or real email address is tracked by git.
-7.3 [ ] Go through [validation.md](validation.md) on macOS with the iOS simulator and tick its items.
-7.4 [ ] On Windows, copy the new `MAIL_*` values into `backend/.env`, then check the **(both)** items with the Android emulator.
+7.3 [x] Go through [validation.md](validation.md) on macOS with the iOS simulator and tick its items.
+7.4 [ ] On Windows, copy the new `MAIL_*` and `CACHE_STORE` values into `backend/.env`, then check the **(both)** items with the Android emulator.
