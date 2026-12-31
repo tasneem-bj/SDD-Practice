@@ -8,14 +8,14 @@ The groups are done in order: 2 and 3 need the setup in group 1.
 
 Owner: Tasneem
 
-1.1 [ ] Install Sanctum: `docker compose run --rm backend composer require laravel/sanctum`. Commit `composer.json` and `composer.lock` together.
-1.2 [ ] Publish its config and migration: `docker compose run --rm backend php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"`. In `backend/config/sanctum.php`, set `'guard' => []` and keep `'expiration' => null`.
-1.3 [ ] In `backend/app/Models/User.php`, add the `HasApiTokens` trait and save `email` in lowercase.
-1.4 [ ] In `backend/bootstrap/app.php`, for requests under `api/*`:
+1.1 [x] Install Sanctum: `docker compose run --rm backend composer require laravel/sanctum`. Commit `composer.json` and `composer.lock` together.
+1.2 [x] Publish its config and migration: `docker compose run --rm backend php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"`. In `backend/config/sanctum.php`, set `'guard' => []` and keep `'expiration' => null`.
+1.3 [x] In `backend/app/Models/User.php`, add the `HasApiTokens` trait and save `email` in lowercase.
+1.4 [x] In `backend/bootstrap/app.php`, for requests under `api/*`:
   - always render errors as JSON (`shouldRenderJsonWhen`)
   - don't redirect guests (`redirectGuestsTo` returns `null`)
   - answer an `AuthenticationException` with `401` and the `unauthenticated` body
-1.5 [ ] Update the Arabic texts: in `backend/lang/ar/auth.php`, the new `failed` and `throttle` wording and an `unauthenticated` text; in `backend/lang/ar/validation.php`, the names of `name`, `email`, `password` and `device_id` under `attributes`, and the message for a password that is too long (Decision 6).
+1.5 [x] Update the Arabic texts: in `backend/lang/ar/auth.php`, the new `failed` and `throttle` wording and an `unauthenticated` text; in `backend/lang/ar/validation.php`, the names of `name`, `email`, `password` and `device_id` under `attributes`, and the message for a password that is too long (Decision 6). Add `backend/lang/ar.json` with Laravel's "(and :count more errors)", which it adds to `message` when several fields fail.
 
 ## 2. Register
 
