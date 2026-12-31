@@ -8,10 +8,10 @@ Group 2 needs group 1 (CI runs Ruff). Group 3 needs group 2, because the checks 
 
 Owner: Montaha
 
-1.1 [ ] Add `ruff==0.17.8` to `recommender/requirements.txt`. The container installs it on the next run.
-1.2 [ ] Add `recommender/ruff.toml`: `target-version = "py311"`, and ignore `EXE001` and `EXE002`, with a comment giving the reason (Decision 4). Keep Ruff's other defaults.
-1.3 [ ] Add `.ruff_cache/` to `recommender/.gitignore`.
-1.4 [ ] Run `docker compose run --rm recommender ruff check .`, `docker compose run --rm recommender ruff format --check .` and `docker compose run --rm recommender pytest`. All must pass.
+1.1 [x] Add `ruff==0.17.8` to `recommender/requirements.txt`. The container installs it on the next run.
+1.2 [x] Add `recommender/ruff.toml`: `target-version = "py311"`, and ignore `EXE001` and `EXE002`, with a comment giving the reason (Decision 4). Keep Ruff's other defaults.
+1.3 [x] Add `.ruff_cache/` to `recommender/.gitignore`.
+1.4 [x] Run `docker compose run --rm recommender ruff check .`, `docker compose run --rm recommender ruff format --check .` and `docker compose run --rm recommender pytest`. All must pass.
 
 ## 2. CI workflow
 
