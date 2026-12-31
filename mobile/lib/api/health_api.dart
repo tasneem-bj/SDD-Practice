@@ -32,7 +32,8 @@ class HealthApi {
     );
   }
 
-  static const Duration timeout = Duration(seconds: 5);
+  /// Opening the connection to Supabase alone can take several seconds.
+  static const Duration timeout = Duration(seconds: 15);
   static const String path = '/api/v1/health';
 
   final Dio _dio;

@@ -14,9 +14,9 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 
 Start the backend with `docker compose up backend`, then run `cd mobile && fvm flutter run`, with the emulator or simulator set to **English**.
 
-- [ ] **(both)** The title is "فحص الخادم", and the screen shows "تم الاتصال بالخادم" and "قاعدة البيانات تعمل". *Android: open. The title is right, but the health endpoint took 4–7 s on 2026-12-30 (about 4 s to connect to Supabase), over the 5 s limit, so the app showed "تعذّر الاتصال بالخادم".*
-- [ ] **(both)** With the backend stopped, a restart of the app shows "تعذّر الاتصال بالخادم" and an "إعادة المحاولة" button. After starting the backend again, tapping the button shows "تم الاتصال بالخادم". *Android: open. The unreachable screen and the button were seen with the network off; the connected state after the tap was not, for the same reason.*
-- [ ] **(both)** Arabic letters are joined and read from right to left, with no empty boxes and no English text on the screen. *Android: passed 2026-12-30 on the "server unreachable" screen.*
+- [ ] **(both)** The title is "فحص الخادم", and the screen shows "تم الاتصال بالخادم" and "قاعدة البيانات تعمل". *Android: passed 2026-12-30.*
+- [ ] **(both)** With the backend stopped, a restart of the app shows "تعذّر الاتصال بالخادم" and an "إعادة المحاولة" button. After starting the backend again, tapping the button shows "تم الاتصال بالخادم". *Android: seen on 2026-12-30 with the emulator's network turned off and on; still to do by stopping the backend itself.*
+- [ ] **(both)** Arabic letters are joined and read from right to left, with no empty boxes and no English text on the screen. *Android: passed 2026-12-30.*
 - [x] On Android, the screen title is on the right side of the app bar. (iOS centers it.) *Passed 2026-12-30.*
 
 ## Dashboard

@@ -23,6 +23,7 @@ Owner: Montaha
   - `DateFormat.yMMMMd('ar')` gives `30 ديسمبر 2026` for 2026-12-30, and `MaterialLocalizations.formatFullDate` has no Arabic-Indic digits
 1.7 [x] Add `CFBundleLocalizations` with `ar` to `mobile/ios/Runner/Info.plist`.
 1.8 [x] Run `cd mobile && fvm flutter test`, `fvm flutter analyze` and `fvm dart format --output=none --set-exit-if-changed lib test`. All must pass.
+1.9 [x] Raise the health check timeout from 5 to 15 seconds in `mobile/lib/api/health_api.dart` and its test (Decision 11). Added during validation, when the 5 seconds ran out on a working server.
 
 ## 2. Arabic and RTL in Laravel
 

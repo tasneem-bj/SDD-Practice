@@ -29,7 +29,7 @@ Branch: `feature/0.5-arabic-rtl-setup`
 - App texts live in `mobile/lib/l10n/app_ar.arb`. Flutter generates the Dart class that reads them.
 - Dates and numbers are shown with Western digits (`30 ديسمبر 2026`).
 - iOS knows that the app is in Arabic (`CFBundleLocalizations`).
-- The temporary health screen from phase 0.3 in Arabic. Its behavior doesn't change:
+- The temporary health screen from phase 0.3 in Arabic. Its behavior doesn't change, except for a longer timeout (Decision 11):
 
   | Place | Text |
   |---|---|
@@ -91,3 +91,4 @@ None. Both screens are temporary and have no design, and the font and colors com
 8. **Temporary page at `/`:** the dashboard has no pages until 1.6. Decision: **the base layout now, with a simple page on it, so RTL can be seen and tested.** The page needs no log-in and shows no data. 1.6 replaces the page and keeps the layout.
 9. **No Tailwind yet:** `@vite` fails when the assets aren't built, and CI doesn't build them until 1.6 (phase 0.4). Decision: **the layout doesn't load assets in this phase; the page has a few lines of plain CSS.**
 10. **Direction in code:** a fixed left or right breaks in RTL. Decision: **always use start and end.** In Flutter: `EdgeInsetsDirectional`, `AlignmentDirectional`, `TextAlign.start`. In Blade: Tailwind's `ms-`, `me-`, `ps-`, `pe-`, `text-start`, or CSS logical properties (`margin-inline-start`). Values that are the same on both sides, like `EdgeInsets.all`, are fine.
+11. **Health check timeout:** on 2026-12-30 the health endpoint took 4 to 7 seconds on Windows, about 4 of them to connect to Supabase, so the app often reported a working server as unreachable. Decision: **15 seconds instead of 5.** This replaces Decision 8 of [phase 0.3](../2026-12-29-health-check/requirements.md). The cost: a server that never answers is reported after up to 15 seconds. The first request after a pause can still take longer (12 to 24 seconds measured, with the emulator running); tapping the retry button then works.
