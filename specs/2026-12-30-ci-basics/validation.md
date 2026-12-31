@@ -27,7 +27,7 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 ## Secrets and privacy
 
 - [x] The secret scan of all branches, pull requests and issues found nothing. *Passed 2026-12-30, run just after the repo went public (see plan.md, 3.1).*
-- [ ] Both developers agreed to the repo being public.
+- [x] Both developers agreed to the repo being public. *Agreed 2026-12-30 (Tasneem's agreement reported by Montaha).*
 - [x] `gh repo view --json visibility` returns `PUBLIC`. *Passed 2026-12-30.*
 - [x] `ci.yml` has `permissions: contents: read`, and `grep -nE 'secrets\.|pull_request_target' .github/workflows/ci.yml` returns nothing. *Passed 2026-12-30.*
 - [x] No `.env` file is tracked: `git ls-files | grep -E '(^|/)\.env$'` returns nothing. *Passed 2026-12-30.*
