@@ -12,11 +12,13 @@ import '../widgets/password_field.dart';
 import '../widgets/primary_button.dart';
 import 'form_submission.dart';
 
-/// Opens on top of the log-in screen. After a sign-up, the app logs in by
-/// itself. When that log-in fails, this screen closes and returns the new
-/// account's email.
+/// Opens on top of the log-in screen.
 class SignUpScreen extends ConsumerStatefulWidget {
-  const SignUpScreen({super.key});
+  const SignUpScreen({super.key, required this.onSignedUp});
+
+  /// The account exists and its code is on the way. The log-in screen then
+  /// opens the code screen in place of this one.
+  final void Function(String email, String password) onSignedUp;
 
   @override
   ConsumerState<SignUpScreen> createState() => _SignUpScreenState();
@@ -49,13 +51,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen>
         'password': CredentialChecks.newPassword(texts, password),
       },
       send: () async {
-        try {
-          await ref
-              .read(sessionProvider.notifier)
-              .signUp(name: name, email: email, password: password);
-        } on LogInAfterSignUpFailed {
-          if (mounted) Navigator.of(context).pop(email);
-        }
+        await ref
+            .read(sessionProvider.notifier)
+            .signUp(name: name, email: email, password: password);
+        if (mounted) widget.onSignedUp(email, password);
       },
     );
   }

@@ -4,7 +4,7 @@ import '../auth/session.dart';
 import 'api_client.dart';
 import 'api_error.dart';
 
-/// Sign-up, log-in and log-out. Every method throws an [ApiError] on failure.
+/// Sign-up, email verification, log-in and log-out. Every method throws an [ApiError] on failure.
 class AuthApi {
   AuthApi(this._client);
 
@@ -12,7 +12,7 @@ class AuthApi {
 
   Dio get _dio => _client.dio;
 
-  /// Creates the account. It doesn't log in.
+  /// Creates the account and emails its code. It doesn't log in.
   Future<void> register({
     required String name,
     required String email,
@@ -23,6 +23,23 @@ class AuthApi {
         '/api/v1/register',
         data: {'name': name, 'email': email, 'password': password},
       );
+    });
+  }
+
+  /// Verifies the account with the code from the email. It doesn't log in.
+  Future<void> verifyEmail({required String email, required String code}) {
+    return _send(() async {
+      await _dio.post<Object?>(
+        '/api/v1/email/verify',
+        data: {'email': email, 'code': code},
+      );
+    });
+  }
+
+  /// Emails a new code, which replaces the older one.
+  Future<void> resendCode({required String email}) {
+    return _send(() async {
+      await _dio.post<Object?>('/api/v1/email/resend', data: {'email': email});
     });
   }
 

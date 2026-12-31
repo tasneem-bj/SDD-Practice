@@ -13,6 +13,7 @@ abstract final class AppColors {
   static const primaryContainer = Color(0xFFC2E4F8);
   static const onPrimaryContainer = Color(0xFF2F3A56);
   static const deepBlue = Color(0xFF5BA8DE);
+  static const boyTint = Color(0xFFEAF5FC);
   static const accent = Color(0xFFF5F593);
   static const outline = Color(0xFFDDE3E9);
 

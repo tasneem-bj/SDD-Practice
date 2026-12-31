@@ -58,26 +58,26 @@ Owner: Tasneem
 
 Owner: Tasneem
 
-5.1 [ ] Add `verifyEmail` and `resendCode` to `lib/api/auth_api.dart`.
-5.2 [ ] In `lib/auth/session_controller.dart`:
+5.1 [x] Add `verifyEmail` and `resendCode` to `lib/api/auth_api.dart`.
+5.2 [x] In `lib/auth/session_controller.dart`:
   - `signUp` only registers. The sign-up screen then opens the code screen
   - add `verifyEmail`: checks the code, then calls `logIn`. It tells the screen when only the log-in failed, in place of `LogInAfterSignUpFailed`
   - add `resendCode`
-5.3 [ ] Update `test/support/fake_api.dart`, `test/api/auth_api_test.dart` and `test/auth/session_controller_test.dart`: the path and body of each call, a wrong code that sends no log-in, and a right code followed by a failed log-in.
+5.3 [x] Update `test/support/fake_api.dart`, `test/api/auth_api_test.dart` and `test/auth/session_controller_test.dart`: the path and body of each call, a wrong code that sends no log-in, and a right code followed by a failed log-in.
 
 ## 6. App: code screen
 
 Owner: Tasneem
 
-6.1 [ ] Add the texts to `lib/l10n/app_ar.arb`, in neutral wording, remove the ones no longer used, and run `fvm flutter pub get`. Add the design's missing colors to `lib/theme/app_theme.dart`.
-6.2 [ ] Add the shared widget `lib/widgets/code_field.dart` (Decision 13), with an Arabic label for screen readers, and its widget tests: typing, deleting, pasting, Arabic digits, and nothing but digits.
-6.3 [ ] Add `lib/screens/verify_email_screen.dart`, using `FormSubmission`:
+6.1 [x] Add the texts to `lib/l10n/app_ar.arb`, in neutral wording, remove the ones no longer used, and run `fvm flutter pub get`. Add the design's missing colors to `lib/theme/app_theme.dart`.
+6.2 [x] Add the shared widget `lib/widgets/code_field.dart` (Decision 13), with an Arabic label for screen readers, and its widget tests: typing, deleting, pasting, Arabic digits, and nothing but digits.
+6.3 [x] Add `lib/screens/verify_email_screen.dart`, using `FormSubmission`:
   - fewer than 6 digits shows a message and sends nothing
   - an API error shows in the red box, and a refused code empties the field
   - "إعادة الإرسال" is off while the countdown runs. The countdown starts at 01:00 when the screen opens and after each new code, but not after a failed one
   - the password is passed to the screen in memory only
-6.4 [ ] `lib/screens/sign_up_screen.dart`: open the code screen after signing up. `lib/screens/login_screen.dart`: open it on `email_unverified`, instead of showing the message. In both cases the back arrow leads to log-in, with the email filled in.
-6.5 [ ] Add `test/screens/verify_email_screen_test.dart`, and update the tests of the other two screens. They check that:
+6.4 [x] `lib/screens/sign_up_screen.dart`: open the code screen after signing up. `lib/screens/login_screen.dart`: open it on `email_unverified`, instead of showing the message. In both cases the back arrow leads to log-in, with the email filled in.
+6.5 [x] Add `test/screens/verify_email_screen_test.dart`, and update the tests of the other two screens. They check that:
   - sign-up opens the code screen, and the right code opens the logged-in screen with no second password
   - an `email_unverified` log-in opens the code screen; other log-in errors stay in the red box
   - wrong code, expired code, `429`, `503` and no connection show in the box
@@ -85,7 +85,7 @@ Owner: Tasneem
   - when only the log-in fails, log-in opens with the email filled in and the message from Decision 4
   - back leads to log-in
   - the screen doesn't overflow at 320×568, or at 390×844 with text at 200%
-6.6 [ ] Run `fvm dart format lib test`, `fvm flutter analyze` and `fvm flutter test`. All must pass.
+6.6 [x] Run `fvm dart format lib test`, `fvm flutter analyze` and `fvm flutter test`. All must pass.
 
 ## 7. Docs and wrap-up
 

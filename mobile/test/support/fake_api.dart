@@ -25,6 +25,8 @@ class FakeApi {
     _dio = fakeDio((options) {
       return switch (options.path.split('/').last) {
         'register' => register(options),
+        'verify' => verify(options),
+        'resend' => resend(options),
         'login' => login(options),
         'logout' => logout(options),
         _ => throw StateError('Unexpected request: ${options.path}'),
@@ -37,6 +39,8 @@ class FakeApi {
   late final client = ApiClient(_dio);
 
   Answer register = (_) async => jsonBody('{"user":{"id":2}}', 201);
+  Answer verify = (_) async => jsonBody('', 204);
+  Answer resend = (_) async => jsonBody('', 204);
   Answer login = (options) async {
     final email = (options.data as Map)['email'];
     return jsonBody(
