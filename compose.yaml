@@ -13,6 +13,14 @@ services:
     ports:
       - "8000:8000"
     command: php artisan serve --host=0.0.0.0 --port=8000
+    depends_on: [mailpit]
+
+  # Catches every email that Laravel sends in development: http://localhost:8025
+  # Laravel reaches its SMTP port at mailpit:1025. Nothing leaves this computer.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:8025:8025"
 
   # Vite dev server for the admin dashboard assets (Stage 1.6+).
   # Start with: docker compose --profile assets up

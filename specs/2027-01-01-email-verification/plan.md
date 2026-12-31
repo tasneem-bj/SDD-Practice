@@ -8,8 +8,8 @@ Groups 1–4 (backend) are done in order. Group 5 needs only the endpoints as de
 
 Owner: Tasneem
 
-1.1 [ ] Add the service `mailpit` to `compose.yaml`: image `axllent/mailpit` with an exact version tag (v1.35.1 is the latest on 2027-01-01), and its web page on `127.0.0.1:8025:8025`. The SMTP port, 1025, isn't published: only Laravel uses it. Add `depends_on: [mailpit]` to `backend`, so that `docker compose up backend` starts both.
-1.2 [ ] In `backend/.env.example`, set `MAIL_MAILER=smtp`, `MAIL_HOST=mailpit`, `MAIL_PORT=1025`, `MAIL_FROM_ADDRESS="no-reply@example.com"` and `MAIL_FROM_NAME="نُمو"`. Make the same change in your own `backend/.env`. In `backend/config/mail.php`, set the SMTP `timeout` to 10 seconds.
+1.1 [x] Add the service `mailpit` to `compose.yaml`: image `axllent/mailpit` with an exact version tag (v1.35.1 is the latest on 2027-01-01), and its web page on `127.0.0.1:8025:8025`. The SMTP port, 1025, isn't published: only Laravel uses it. Add `depends_on: [mailpit]` to `backend`, so that `docker compose up backend` starts both.
+1.2 [x] In `backend/.env.example`, set `MAIL_MAILER=smtp`, `MAIL_HOST=mailpit`, `MAIL_PORT=1025`, `MAIL_FROM_ADDRESS="no-reply@example.com"` and `MAIL_FROM_NAME="نُمو"`. Make the same change in your own `backend/.env`. In `backend/config/mail.php`, set the SMTP `timeout` to 10 seconds.
 1.3 [ ] Check that CI still passes with the new service: `docker compose run` also starts Mailpit there. The tests use the `array` mailer and never send to it.
 
 ## 2. Codes
