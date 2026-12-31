@@ -16,10 +16,10 @@ Owner: Tasneem
 
 Owner: Tasneem
 
-2.1 [ ] Add the migration `create_verification_codes_table`: `user_id` (deleted with the account), `purpose`, `code_hash`, `attempts` (starts at 0), `expires_at` and the timestamps, with a unique index on `user_id` and `purpose`. Don't run it on the shared database yet (group 4).
-2.2 [ ] Add the model `VerificationCode`, with `code_hash` hidden.
-2.3 [ ] Add the email `VerifyEmailCode`: an Arabic, right-to-left Blade view and a plain-text version. It shows the code left to right, says that it lasts 10 minutes, and ends with "يمكن تجاهل هذه الرسالة إن لم يُطلب إنشاء حساب." Its texts go in `backend/lang/ar/emails.php`. The subject has no code in it.
-2.4 [ ] Add `backend/app/Services/EmailVerification.php`, the one place that sends and checks codes:
+2.1 [x] Add the migration `create_verification_codes_table`: `user_id` (deleted with the account), `purpose`, `code_hash`, `attempts` (starts at 0), `expires_at` and the timestamps, with a unique index on `user_id` and `purpose`. Don't run it on the shared database yet (group 4).
+2.2 [x] Add the model `VerificationCode`, with `code_hash` hidden.
+2.3 [x] Add the email `VerifyEmailCode`: an Arabic, right-to-left Blade view and a plain-text version. It shows the code left to right, says that it lasts 10 minutes, and ends with "يمكن تجاهل هذه الرسالة إن لم يُطلب إنشاء حساب." Its texts go in `backend/lang/ar/emails.php`. The subject has no code in it.
+2.4 [x] Add `backend/app/Services/EmailVerification.php`, the one place that sends and checks codes:
   - `send`: applies the limits in Decision 7, replaces the row, and sends the email. If sending fails, it logs the error without the code and gives the attempt back (Decision 9)
   - `verify`: in one transaction that locks the row, checks the expiry and the 5 attempts, counts a wrong attempt, or sets `email_verified_at` and deletes the row
 
