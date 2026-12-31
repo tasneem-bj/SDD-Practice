@@ -116,6 +116,26 @@ This has been checked on the emulator and simulator, not yet on a real phone.
 
 Plain HTTP is allowed only for development: in Android debug builds, and for local addresses on iOS. The API is described in [backend/openapi.yaml](backend/openapi.yaml).
 
+### API log-in
+
+Parents log in with a Sanctum token, one per device:
+
+| Endpoint | Sends | Returns |
+|---|---|---|
+| `POST /api/v1/register` | `name`, `email`, `password` | `201` with the account, and no token |
+| `POST /api/v1/login` | `email`, `password`, `device_id` | `200` with a `token` and the account |
+| `POST /api/v1/logout` | The token | `204` |
+
+- Endpoints that need a log-in expect the token in the header `Authorization: Bearer <token>`.
+- `device_id` is a random UUID that the app creates once and keeps. Logging in again with the same one ends that device's older token.
+
+```sh
+curl -i http://localhost:8000/api/v1/login -H 'Content-Type: application/json' \
+  -d '{"email":"mona@example.com","password":"test-password","device_id":"11111111-1111-4111-8111-111111111111"}'
+```
+
+The fields, errors and limits are in [backend/openapi.yaml](backend/openapi.yaml). The dev database is shared, so test with made-up `@example.com` addresses only.
+
 ### Arabic and RTL
 
 The app and the dashboard are in Arabic only and always run right to left, whatever the phone's language is. For every new screen:

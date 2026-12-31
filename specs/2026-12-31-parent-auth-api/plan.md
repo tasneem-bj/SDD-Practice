@@ -73,8 +73,8 @@ Owner: Tasneem
 
 Owner: Tasneem (5.1–5.4), Montaha (5.5)
 
-5.1 [ ] Add the three endpoints, their errors and the bearer token scheme to `backend/openapi.yaml`.
-5.2 [ ] Add a short *API log-in* section to the root `README.md`: the three endpoints, the `Authorization` header, what `device_id` is, and a `curl` example.
-5.3 [ ] Check that no `.env` file, token or real email address is tracked by git.
+5.1 [x] Add the three endpoints, their errors and the bearer token scheme to `backend/openapi.yaml`.
+5.2 [x] Add a short *API log-in* section to the root `README.md`: the three endpoints, the `Authorization` header, what `device_id` is, and a `curl` example.
+5.3 [x] Check that no `.env` file, token or real email address is tracked by git.
 5.4 [ ] Go through [validation.md](validation.md) on macOS and tick its items.
 5.5 [ ] On Windows, run `docker compose run --rm backend composer install`, then check the **(both)** items in [validation.md](validation.md).
