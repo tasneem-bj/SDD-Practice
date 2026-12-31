@@ -37,15 +37,15 @@ Owner: Tasneem
 
 Owner: Tasneem
 
-3.1 [ ] Add `backend/app/Http/Requests/LoginRequest.php` with the field rules and the lowercase email.
-3.2 [ ] Add `backend/app/Http/Controllers/Auth/LoginController.php` and the route `POST /login`. In this order:
+3.1 [x] Add `backend/app/Http/Requests/LoginRequest.php` with the field rules and the lowercase email.
+3.2 [x] Add `backend/app/Http/Controllers/Auth/LoginController.php` and the route `POST /login`. In this order:
   1. refuse with `429` after 5 failed attempts for this email and IP address
   2. check the password, computing a hash even when the email is unknown; if it fails, count the attempt and answer `401`
   3. call `ensureCanLogIn($user)`, empty for now, with a comment pointing to 1.3 and 1.8
   4. clear the failed attempts
   5. in one transaction, delete the tokens named `device_id` and create the new one
-3.3 [ ] Add `backend/app/Http/Controllers/Auth/LogoutController.php` and the route `POST /logout` behind `auth:sanctum`. It deletes only the token used in the request.
-3.4 [ ] Add `backend/tests/Feature/Auth/LoginTest.php`. It checks that:
+3.3 [x] Add `backend/app/Http/Controllers/Auth/LogoutController.php` and the route `POST /logout` behind `auth:sanctum`. It deletes only the token used in the request.
+3.4 [x] Add `backend/tests/Feature/Auth/LoginTest.php`. It checks that:
   - a valid log-in returns `200` with a token and the account, and the token works on `/logout`
   - capitals in the email don't matter
   - a wrong password and an unknown email return the same `401` body
@@ -54,13 +54,13 @@ Owner: Tasneem
   - log-ins with two different `device_id` values keep both tokens
   - the 6th attempt after 5 failures returns `429`, works again after a minute, and a successful log-in clears the count
   - an unverified account can log in (1.3 changes this test)
-3.5 [ ] Add `backend/tests/Feature/Auth/LogoutTest.php`. It checks that:
+3.5 [x] Add `backend/tests/Feature/Auth/LogoutTest.php`. It checks that:
   - log-out returns `204`, and the same token then returns `401`
   - the parent's other devices stay logged in
   - a request with no token returns `401` with the `unauthenticated` body, also without an `Accept` header
 
   Between two requests in one test, call `$this->app['auth']->forgetGuards()`. Otherwise Laravel remembers the user from the first request, and a deleted token seems to work.
-3.6 [ ] Run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`. Both must pass.
+3.6 [x] Run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`. Both must pass.
 
 ## 4. Shared database
 
