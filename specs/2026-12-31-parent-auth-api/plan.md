@@ -66,8 +66,8 @@ Owner: Tasneem
 
 Owner: Tasneem
 
-4.1 [ ] Tell Montaha that a migration is coming. Then run `docker compose run --rm backend php artisan migrate:status`. Only `create_personal_access_tokens_table` may be pending, and no unknown migration may be listed.
-4.2 [ ] Run `docker compose run --rm backend php artisan migrate`.
+4.1 [x] Tell Montaha that a migration is coming. Then run `docker compose run --rm backend php artisan migrate:status`. Only `create_personal_access_tokens_table` may be pending, and no unknown migration may be listed.
+4.2 [x] Run `docker compose run --rm backend php artisan migrate`.
 
 ## 5. Docs and wrap-up
 
