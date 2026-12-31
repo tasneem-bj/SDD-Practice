@@ -8,7 +8,7 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 - [x] The `backend` log shows Pint and the Pest tests running, and `DatabaseTest` ("runs on in-memory SQLite") passing. *Passed 2026-12-30 (#14).*
 - [x] The `mobile` log shows the Flutter version in `.fvmrc`, and the format check, the analyzer and the tests running. *Passed 2026-12-30 (#14).*
 - [x] The `recommender` log shows `ruff check`, `ruff format --check` and `pytest` running. *Passed 2026-12-30 (#14).*
-- [ ] Pushing a new commit to the pull request starts a new run.
+- [x] Pushing a new commit to the pull request starts a new run. *Passed 2026-12-30 (#14).*
 
 ## Failing checks block the merge
 
