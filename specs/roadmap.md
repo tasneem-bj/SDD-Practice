@@ -22,7 +22,7 @@ Order: **Foundation → Accounts & admin → Child profile → Vaccines → Nutr
 
 | # | Phase | Outcome | Owner |
 |---|---|---|---|
-| 1.1 | Parent registration & login (API) with Sanctum | Register, log-in and log-out endpoints with Sanctum token auth (one token per device), with tests. Log-in checks the account's status, so it can refuse unverified accounts (added in 1.3) and deactivated accounts (added in 1.8) with a clear message | Tasneem |
+| 1.1 | Parent registration & login (API) with Sanctum ✅ | Register, log-in and log-out endpoints with Sanctum token auth (one token per device), with tests. Log-in checks the account's status, so it can refuse unverified accounts (added in 1.3) and deactivated accounts (added in 1.8) with a clear message | Tasneem |
 | 1.2 | Parent auth screens (mobile) | Sign up, log in, log out in Flutter through the Laravel API; API calls carry the Sanctum token. The sign-up screen shows the 8-character password minimum before the parent submits the form | TBD |
 | 1.3 | Email verification | Laravel sends a 6-digit code to the parent's email (SMTP); the account is verified when the code is entered. Log-in is refused for an unverified account, with a clear message | TBD |
 | 1.4 | Password reset | Parent resets a forgotten password with a 6-digit code that Laravel sends by email. The new password follows the sign-up rule (at least 8 characters, at most 72 bytes), and the screen shows the minimum | TBD |

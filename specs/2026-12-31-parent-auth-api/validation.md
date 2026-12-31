@@ -4,9 +4,9 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 
 ## Tests and lint
 
-- [ ] **(both)** `docker compose run --rm backend php artisan test` passes, including `RegisterTest`, `LoginTest` and `LogoutTest`. *macOS: passed 2026-12-31.*
+- [x] **(both)** `docker compose run --rm backend php artisan test` passes, including `RegisterTest`, `LoginTest` and `LogoutTest`. *macOS: passed 2026-12-31. Windows: passed, reported by Tasneem 2026-12-31.*
 - [x] `docker compose run --rm backend ./vendor/bin/pint --test` reports no issues. *Passed 2026-12-31.*
-- [ ] The pull request's three checks, `backend`, `mobile` and `recommender`, pass.
+- [x] The pull request's three checks, `backend`, `mobile` and `recommender`, pass. *Passed 2026-12-31 (#19).*
 
 ## Database
 
@@ -33,13 +33,13 @@ curl -i $API/login -H 'Content-Type: application/json' \
 curl -i -X POST $API/logout -H 'Authorization: Bearer <token>'
 ```
 
-- [ ] **(both)** Register returns `201` with `id`, `name` and `email`, and no token or password. *macOS: passed 2026-12-31.*
+- [x] **(both)** Register returns `201` with `id`, `name` and `email`, and no token or password. *macOS: passed 2026-12-31. Windows: passed, reported by Tasneem 2026-12-31.*
 - [x] Registering the same email again, in capitals, returns `422` with an Arabic message under `errors.email`. *Passed 2026-12-31.*
 - [x] Registering with a password of 37 Arabic letters returns `422`, and `errors.password` says "كلمة المرور طويلة جدًا. الحد الأقصى 72 حرفًا إنجليزيًا أو 36 حرفًا عربيًا." (`curl` shows Arabic as `\u…` codes; add `| docker compose run --rm -T backend php -r 'echo json_encode(json_decode(stream_get_contents(STDIN)), JSON_UNESCAPED_UNICODE);'` and use `-s` instead of `-i` to read it.) *Passed 2026-12-31.*
-- [ ] **(both)** Log-in returns `200` with a `token` and the account. *macOS: passed 2026-12-31.*
+- [x] **(both)** Log-in returns `200` with a `token` and the account. *macOS: passed 2026-12-31. Windows: passed, reported by Tasneem 2026-12-31.*
 - [x] Log-in with a wrong password, and with an email that has no account, both return `401` with the same body, `invalid_credentials`. *Passed 2026-12-31.*
 - [x] After a second log-in with the same `device_id`, the first token returns `401` on log-out, and the second returns `204`. *Passed 2026-12-31.*
-- [ ] **(both)** Using a token again after log-out returns `401` with `unauthenticated`, as JSON. *macOS: passed 2026-12-31.*
+- [x] **(both)** Using a token again after log-out returns `401` with `unauthenticated`, as JSON. *macOS: passed 2026-12-31. Windows: passed, reported by Tasneem 2026-12-31.*
 - [x] After 5 wrong passwords in a minute, the 6th attempt returns `429` with `too_many_attempts` and the seconds left. After that time, the right password works. *Passed 2026-12-31.*
 - [x] `curl -i http://localhost:8000/api/v1/health` still returns `200` with `{"status":"ok","database":"ok"}`. *Passed 2026-12-31.*
 
@@ -56,5 +56,5 @@ curl -i -X POST $API/logout -H 'Authorization: Bearer <token>'
 
 ## Docs
 
-- [ ] `backend/openapi.yaml` describes the three endpoints with the statuses in requirements.md, and opens without errors in an OpenAPI viewer such as the Swagger Editor. *The Redocly validator reports it valid, 2026-12-31. Opening it in a viewer is still to do.*
+- [x] `backend/openapi.yaml` describes the three endpoints with the statuses in requirements.md, and opens without errors in an OpenAPI viewer such as the Swagger Editor. *The Redocly validator reports it valid, 2026-12-31. Opened in the Swagger Editor without errors, reported by Tasneem 2026-12-31.*
 - [x] The README has the *API log-in* section described in plan.md, 5.2. *Passed 2026-12-31.*

@@ -4,12 +4,13 @@ All notable changes to this project, newest first.
 
 ## 2026-12-31
 
-- Parents can register, log in and log out through the API: `POST /api/v1/register`, `/login` and `/logout`, with Laravel Sanctum tokens. Each phone has one token, which lasts until log-out. The app's screens for this come in phase 1.2 (phase 1.1)
-- The shared database has a new table for the tokens, `personal_access_tokens`. After pulling, run `composer install`, because Sanctum is a new package (phase 1.1)
-- Passwords need at least 8 characters. One over 72 bytes (72 English or 36 Arabic letters) is refused with a clear message, because the rest of it would be ignored without warning (phase 1.1)
-- Guessing passwords is limited: 5 failed log-ins per minute for each email and IP address. Log-in gives the same answer for a wrong password and an unknown email (phase 1.1)
-- Every API error is JSON with an Arabic message, and log-in errors also have a fixed `code` for the app to check. Field names in validation messages are in Arabic too (phase 1.1)
-- The roadmap says that the sign-up (1.2) and new-password (1.4) screens show the 8-character minimum, and that Tasneem owns phase 1.1 (replan)
+- Parents can register, log in and log out through the API: `POST /api/v1/register`, `/login` and `/logout`, with Laravel Sanctum tokens. Each phone has one token, which lasts until log-out. The app's screens for this come in phase 1.2 (phase 1.1, #19)
+- The shared database has a new table for the tokens, `personal_access_tokens`. After pulling, run `composer install`, because Sanctum is a new package (phase 1.1, #19)
+- Passwords need at least 8 characters. One over 72 bytes (72 English or 36 Arabic letters) is refused with a clear message, because the rest of it would be ignored without warning (phase 1.1, #19)
+- Guessing passwords is limited: 5 failed log-ins per minute for each email and IP address. Log-in gives the same answer for a wrong password and an unknown email (phase 1.1, #19)
+- Every API error is JSON with an Arabic message, and log-in errors also have a fixed `code` for the app to check. Field names in validation messages are in Arabic too (phase 1.1, #19)
+- The roadmap says that the sign-up (1.2) and new-password (1.4) screens show the 8-character minimum, and that Tasneem owns phase 1.1 (replan, #19)
+- Phase 1.1 passed validation on macOS and Windows (phase 1.1, #19)
 
 ## 2026-12-30
 
