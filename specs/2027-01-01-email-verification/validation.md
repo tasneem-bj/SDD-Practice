@@ -10,7 +10,7 @@ Run the backend commands from the repo root, and the `fvm` commands from `mobile
 - [ ] **(both)** `fvm flutter test` passes, including the tests listed in plan.md, 5.3, 6.2 and 6.5. *macOS: passed 2027-01-01.*
 - [x] `docker compose run --rm backend ./vendor/bin/pint --test` passes. *Passed 2027-01-01.*
 - [x] `fvm flutter analyze` reports no issues, and `fvm dart format --output=none --set-exit-if-changed lib test` exits without changes. *Passed 2027-01-01.*
-- [ ] The pull request's three checks, `backend`, `mobile` and `recommender`, pass.
+- [x] The pull request's three checks, `backend`, `mobile` and `recommender`, pass. *Passed 2027-01-01 (#21).*
 - [x] `docker compose run --rm backend php artisan migrate:status` lists `create_verification_codes_table` as `Ran`. *Passed 2027-01-01.*
 
 ## Setup for the manual checks
