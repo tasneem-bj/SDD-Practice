@@ -12,10 +12,10 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 
 ## Failing checks block the merge
 
-- [ ] On the temporary pull request from `chore/ci-red-test`, all three jobs fail, and `gh pr view --json mergeStateStatus` returns `BLOCKED`.
-- [ ] That pull request is closed without merging, and its branch is deleted.
-- [ ] `gh api repos/tasneem-bj/SDD-Practice/branches/main --jq '.protected, .protection.required_status_checks.contexts'` shows `true` and the three checks.
-- [ ] Tasneem confirms in the repo settings that *Do not allow bypassing the above settings* is on.
+- [x] On the temporary pull request from `chore/ci-red-test`, all three jobs fail, and `gh pr view --json mergeStateStatus` returns `BLOCKED`. *Passed 2026-12-30 (#15).*
+- [x] That pull request is closed without merging, and its branch is deleted. *Passed 2026-12-30.*
+- [x] `gh api repos/tasneem-bj/SDD-Practice/branches/main --jq '.protected, .protection.required_status_checks.contexts'` shows `true` and the three checks. *Passed 2026-12-30.*
+- [ ] Tasneem confirms in the repo settings that *Do not allow bypassing the above settings* is on. *The GitHub API already reports `enforcement_level: everyone`; still to confirm in the settings.*
 
 ## Local lint
 

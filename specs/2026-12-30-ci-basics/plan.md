@@ -42,11 +42,11 @@ Owner: Montaha (3.1), Both (3.2), Tasneem (3.3–3.4, as the repo owner)
 3.1 [x] Check what going public would show: scan every branch's history with a secret scanner (for example `gitleaks`, run with Docker), and read through the pull requests, their comments and the issues for passwords, the Supabase host or project ref, and API keys. If anything turns up, stop: change that credential first, then agree on what to do about the history. Done on 2026-12-30, just after the repo went public instead of before: gitleaks 8.30.1 on all 52 commits (every branch and pull request) and on the pull request text found nothing, and neither did a search for the real `backend/.env` values from Montaha's machine. There were no comments or separate issues.
 3.2 [x] Both developers agree to go public, knowing that their names and commit email addresses become visible. To hide the address in future commits, turn on *Keep my email addresses private* in the GitHub email settings and use the `noreply` address in `git config user.email`. Old commits keep the old address. Done on 2026-12-30: Tasneem agreed, as reported by Montaha.
 3.3 [x] Make the repo public: Settings → General → Danger Zone → Change visibility. Done on 2026-12-30.
-3.4 [ ] Protect `main`: Settings → Branches → Add classic branch protection rule, for `main`: (Tasneem approved this on 2026-12-30 and will add it. The three CI jobs have passed, so the checks can be selected.)
+3.4 [x] Protect `main`: Settings → Branches → Add classic branch protection rule, for `main`: (Approved and added by Tasneem, 2026-12-30.)
   - Require a pull request before merging, with *Require approvals* off
   - Require status checks to pass: `backend`, `mobile` and `recommender`
   - Do not allow bypassing the above settings
-3.5 [ ] Owner: Montaha. Prove that it blocks: from this branch, make a temporary branch `chore/ci-red-test` with one failing test in each project, and open a pull request to `main`. All three jobs must fail and GitHub must refuse the merge. Close the pull request without merging and delete the branch.
+3.5 [x] Owner: Montaha. Prove that it blocks: from this branch, make a temporary branch `chore/ci-red-test` with one failing test in each project, and open a pull request to `main`. All three jobs must fail and GitHub must refuse the merge. Close the pull request without merging and delete the branch. Done on 2026-12-30 with #15: all three jobs failed and the merge was `BLOCKED`.
 
 ## 4. Docs and wrap-up
 
