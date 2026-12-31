@@ -22,6 +22,7 @@ All notable changes to this project, newest first.
 - The app waits 15 seconds for the health check instead of 5, because connecting to Supabase alone can take several seconds (phase 0.5, #17)
 - The README has the rules for Arabic texts and RTL layouts, which every new screen follows (phase 0.5, #17)
 - Phase 0.5 passed validation on macOS (iOS simulator) and Windows (Android emulator), which completes Stage 0 (phase 0.5)
+- The Flutter app will use Riverpod (`flutter_riverpod`) for state shared between screens and for data from the API; `setState` stays fine inside a single widget. Only the specs change for now: the package is added in phase 1.2 (replan)
 
 ## 2026-12-29
 
