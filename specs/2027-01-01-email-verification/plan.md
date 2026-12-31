@@ -27,11 +27,11 @@ Owner: Tasneem
 
 Owner: Tasneem
 
-3.1 [ ] Add `POST /email/verify` and `POST /email/resend`, with their form requests (email in lowercase, `code` exactly 6 digits), controllers and routes. Give each its own limit of 10 requests per minute for each IP address.
-3.2 [ ] `RegisterController`: send a code after creating the account. The answer stays the same.
-3.3 [ ] `LoginController::ensureCanLogIn`: for an unverified account, send a code and answer `403` `email_unverified`. Update its comment, which announces this phase.
-3.4 [ ] Add the texts to `backend/lang/ar/auth.php`, and the Arabic name of `code` to `attributes` in `backend/lang/ar/validation.php`.
-3.5 [ ] Add `backend/tests/Feature/Auth/EmailVerificationTest.php`, with `Mail::fake()`. It checks that:
+3.1 [x] Add `POST /email/verify` and `POST /email/resend`, with their form requests (email in lowercase, `code` exactly 6 digits), controllers and routes. Give each its own limit of 10 requests per minute for each IP address.
+3.2 [x] `RegisterController`: send a code after creating the account. The answer stays the same.
+3.3 [x] `LoginController::ensureCanLogIn`: for an unverified account, send a code and answer `403` `email_unverified`. Update its comment, which announces this phase.
+3.4 [x] Add the texts to `backend/lang/ar/auth.php`, and the Arabic name of `code` to `attributes` in `backend/lang/ar/validation.php`.
+3.5 [x] Add `backend/tests/Feature/Auth/EmailVerificationTest.php`, with `Mail::fake()`. It checks that:
   - register sends one email with a 6-digit code, and the table holds only its hash
   - the right code returns `204`, verifies the account and deletes the row; the same code then returns `invalid_code`
   - the email's capitals don't matter, and a code that starts with 0 works
@@ -43,9 +43,9 @@ Owner: Tasneem
   - the 11th request in a minute from one IP address returns `429`, on both endpoints
   - when sending fails: register still returns `201`, resend returns `503`, the next try isn't limited, and the code isn't in the log
   - a missing or malformed field returns `422` with an Arabic message
-3.6 [ ] Update `backend/tests/Feature/Auth/LoginTest.php`: replace the test that lets an unverified account log in. It now checks that the right password returns `403` `email_unverified`, creates no token and sends a code; that it sends none within a minute of the last one; and that a wrong password still returns `401` and sends nothing.
-3.7 [ ] Add the endpoints and the new errors to `backend/openapi.yaml`.
-3.8 [ ] Run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`. Both must pass.
+3.6 [x] Update `backend/tests/Feature/Auth/LoginTest.php`: replace the test that lets an unverified account log in. It now checks that the right password returns `403` `email_unverified`, creates no token and sends a code; that it sends none within a minute of the last one; and that a wrong password still returns `401` and sends nothing.
+3.7 [x] Add the endpoints and the new errors to `backend/openapi.yaml`.
+3.8 [x] Run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`. Both must pass.
 
 ## 4. Shared database
 

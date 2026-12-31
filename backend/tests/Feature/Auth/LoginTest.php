@@ -1,6 +1,8 @@
 <?php
 
+use App\Mail\VerifyEmailCode;
 use App\Models\User;
+use Illuminate\Support\Facades\Mail;
 use Laravel\Sanctum\PersonalAccessToken;
 
 const PHONE = '11111111-1111-4111-8111-111111111111';
@@ -141,9 +143,33 @@ it('clears the failed attempts after a successful log-in', function () {
     }
 });
 
-// Phase 1.3 changes this: unverified accounts are then refused.
-it('lets an unverified account log in for now', function () {
+it('refuses an unverified account and emails a code, once a minute at most', function () {
+    Mail::fake();
     $this->user->forceFill(['email_verified_at' => null])->save();
 
-    ($this->logIn)()->assertOk();
+    foreach (range(1, 2) as $i) {
+        ($this->logIn)()->assertForbidden()->assertExactJson([
+            'code' => 'email_unverified',
+            'message' => 'يرجى تأكيد البريد الإلكتروني قبل تسجيل الدخول.',
+        ]);
+        Mail::assertSentCount(1);
+    }
+
+    $this->travel(61)->seconds();
+    ($this->logIn)()->assertForbidden();
+
+    Mail::assertSent(VerifyEmailCode::class, 2);
+    Mail::assertSent(fn (VerifyEmailCode $mail) => $mail->hasTo('mona@example.com'));
+    expect(PersonalAccessToken::count())->toBe(0);
+});
+
+it('does not show that an account is unverified when the password is wrong', function () {
+    Mail::fake();
+    $this->user->forceFill(['email_verified_at' => null])->save();
+
+    ($this->logIn)(['password' => 'wrong-password'])
+        ->assertUnauthorized()
+        ->assertJsonPath('code', 'invalid_credentials');
+
+    Mail::assertNothingSent();
 });

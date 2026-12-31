@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Services\EmailVerification;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +17,8 @@ use Laravel\Sanctum\PersonalAccessToken;
 class LoginController extends Controller
 {
     private const MAX_FAILED_ATTEMPTS = 5;
+
+    public function __construct(private readonly EmailVerification $verification) {}
 
     /**
      * Log a parent in on one device and return its token.
@@ -69,12 +72,21 @@ class LoginController extends Controller
 
     /**
      * The one place that refuses a log-in because of the account's status, with
-     * 403 and its own code. It refuses nobody yet: phase 1.3 adds unverified
-     * accounts, and phase 1.8 deactivated ones.
+     * 403 and its own code. Phase 1.8 adds deactivated accounts.
+     *
+     * An unverified account gets a new code by email, for the code screen that
+     * the app then opens.
      */
     private function ensureCanLogIn(User $user): void
     {
-        //
+        if (! $user->hasVerifiedEmail()) {
+            $this->verification->sendIfAllowed($user);
+
+            abort(response()->json([
+                'code' => 'email_unverified',
+                'message' => __('auth.email_unverified'),
+            ], 403));
+        }
     }
 
     /**
