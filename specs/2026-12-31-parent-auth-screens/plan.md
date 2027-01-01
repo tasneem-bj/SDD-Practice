@@ -54,14 +54,14 @@ Owner: Montaha
 
 Owner: Montaha
 
-4.1 [ ] Add the texts to `lib/l10n/app_ar.arb`, in neutral wording (Decision 14), then run `fvm flutter pub get`.
-4.2 [ ] Add `lib/screens/splash_screen.dart`, and an `AuthGate` in `lib/main.dart` that shows the splash, log-in or the logged-in screen from the state. When the state changes, close any screen opened on top. Wrap the app in `ProviderScope`.
-4.3 [ ] Add `lib/screens/login_screen.dart`.
-4.4 [ ] Add `lib/screens/sign_up_screen.dart`.
-4.5 [ ] Add `lib/screens/logged_in_screen.dart`, with a comment saying that 2.5 replaces it.
-4.6 [ ] Set autofill hints on the email and password fields, so the phone's password manager can fill and save them.
-4.7 [ ] Remove `lib/screens/health_screen.dart`, `lib/api/health_api.dart`, `test/api/health_api_test.dart`, `test/widget_test.dart` and the health texts. Point `test/localization_test.dart` at the log-in screen.
-4.8 [ ] Add widget tests in `test/screens/`. They check that:
+4.1 [x] Add the texts to `lib/l10n/app_ar.arb`, in neutral wording (Decision 14), then run `fvm flutter pub get`.
+4.2 [x] Add `lib/screens/splash_screen.dart`, and an `AuthGate` in `lib/main.dart` that shows the splash, log-in or the logged-in screen from the state. When the state changes, close any screen opened on top. Wrap the app in `ProviderScope`.
+4.3 [x] Add `lib/screens/login_screen.dart`.
+4.4 [x] Add `lib/screens/sign_up_screen.dart`.
+4.5 [x] Add `lib/screens/logged_in_screen.dart`, with a comment saying that 2.5 replaces it.
+4.6 [x] Set autofill hints on the email and password fields, so the phone's password manager can fill and save them.
+4.7 [x] Remove `lib/screens/health_screen.dart`, `lib/api/health_api.dart`, `test/api/health_api_test.dart`, `test/widget_test.dart` and the health texts. Point `test/localization_test.dart` at the log-in screen.
+4.8 [x] Add widget tests in `test/screens/`. They check that:
   - the app opens log-in with no saved token, and the logged-in screen with one
   - the 8-character minimum is visible before typing anything
   - invalid fields show their messages and send nothing: an empty name, `mona@mail`, a 7-character password, 37 Arabic letters
@@ -72,7 +72,7 @@ Owner: Montaha
   - log-out returns to log-in, also with no connection
   - the show/hide button works
   - no screen overflows at 320×568, or at 390×844 with text at 200%
-4.9 [ ] Run `fvm dart format lib test`, `fvm flutter analyze` and `fvm flutter test`. All must pass.
+4.9 [x] Run `fvm dart format lib test`, `fvm flutter analyze` and `fvm flutter test`. All must pass.
 
 ## 5. iOS project
 

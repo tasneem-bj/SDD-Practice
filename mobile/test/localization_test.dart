@@ -1,33 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:mobile/api/health_api.dart';
-import 'package:mobile/main.dart';
-import 'package:mobile/screens/health_screen.dart';
+import 'package:mobile/screens/login_screen.dart';
 
-import 'support/fake_adapter.dart';
+import 'support/fake_api.dart';
+import 'support/pump_app.dart' as app;
 
 void main() {
   /// Starts the app and returns a context inside its first screen.
   Future<BuildContext> pumpApp(WidgetTester tester) async {
-    final dio = fakeDio(
-      (_) async => jsonBody('{"status":"ok","database":"ok"}', 200),
-    );
-    await tester.pumpWidget(MyApp(api: HealthApi(dio)));
-    await tester.pumpAndSettle();
+    await app.pumpApp(tester, FakeApi());
     return tester.element(find.byType(Scaffold));
   }
 
   void expectArabic(BuildContext context) {
     expect(Localizations.localeOf(context), const Locale('ar'));
     expect(Directionality.of(context), TextDirection.rtl);
-    expect(find.text('فحص الخادم'), findsOneWidget);
+    expect(find.text('تسجيل الدخول'), findsOneWidget);
   }
 
   testWidgets('the app is in Arabic and RTL', (tester) async {
     final context = await pumpApp(tester);
 
-    expect(find.byType(HealthScreen), findsOneWidget);
+    expect(find.byType(LoginScreen), findsOneWidget);
     expectArabic(context);
   });
 

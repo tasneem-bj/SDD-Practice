@@ -1,0 +1,75 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile/screens/sign_up_screen.dart';
+import 'package:mobile/widgets/message_box.dart';
+
+import '../support/fake_api.dart';
+import '../support/pump_app.dart';
+
+// An overflow is an exception, which fails the test.
+void main() {
+  // The test font is much wider than the real one.
+  setUpAll(() async {
+    final loader = FontLoader('Tajawal');
+    for (final weight in ['Regular', 'Medium', 'Bold', 'ExtraBold']) {
+      loader.addFont(rootBundle.load('assets/fonts/Tajawal-$weight.ttf'));
+    }
+    await loader.load();
+  });
+
+  for (final (name, size, textScale) in [
+    ('320x568', const Size(320, 568), 1.0),
+    ('390x844 with text at 200%', const Size(390, 844), 2.0),
+  ]) {
+    void setScreen(WidgetTester tester) {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = size;
+      tester.platformDispatcher.textScaleFactorTestValue = textScale;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    }
+
+    testWidgets('$name: the splash fits', (tester) async {
+      setScreen(tester);
+      await tester.pumpWidget(appOn(FakeApi()));
+      await tester.pump(const Duration(milliseconds: 1));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('$name: log-in and sign-up fit, also with errors', (
+      tester,
+    ) async {
+      setScreen(tester);
+      final api = FakeApi()
+        ..login = noConnection
+        ..register = noConnection;
+      await pumpApp(tester, api);
+      await submitForm(tester);
+      await fill(tester, {
+        'البريد الإلكتروني': 'test@example.com',
+        'كلمة المرور': 'test-password',
+      });
+      await submitForm(tester);
+      // The box is above the button, so it has to scroll into view.
+      expect(find.byType(ErrorBox).hitTestable(), findsOneWidget);
+
+      await openSignUp(tester);
+      expect(find.byType(SignUpScreen), findsOneWidget);
+      await submitForm(tester);
+      await fill(tester, {
+        'الاسم': 'Test Parent',
+        'البريد الإلكتروني': 'test@example.com',
+        'كلمة المرور': 'test-password',
+      });
+      await submitForm(tester);
+      expect(find.byType(ErrorBox).hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('$name: the logged-in screen fits', (tester) async {
+      setScreen(tester);
+      await pumpApp(tester, FakeApi(loggedIn: true));
+      expect(find.text('تسجيل الخروج'), findsOneWidget);
+    });
+  }
+}

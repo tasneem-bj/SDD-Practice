@@ -1,13 +1,38 @@
 {
   "@@locale": "ar",
   "appTitle": "متابعة صحة الطفل",
-  "healthTitle": "فحص الخادم",
-  "healthChecking": "جارٍ فحص الخادم…",
-  "healthConnected": "تم الاتصال بالخادم",
-  "healthDatabaseOk": "قاعدة البيانات تعمل",
-  "healthDatabaseUnavailable": "الخادم يعمل، لكن قاعدة البيانات غير متاحة",
-  "healthUnreachable": "تعذّر الاتصال بالخادم",
-  "retry": "إعادة المحاولة",
+  "appName": "نُمو",
+  "appTagline": "متابعة صحة طفلك",
+  "nameLabel": "الاسم",
+  "nameHint": "الاسم الكامل",
+  "emailLabel": "البريد الإلكتروني",
+  "passwordLabel": "كلمة المرور",
+  "passwordMinimum": "8 أحرف على الأقل",
   "showPassword": "إظهار كلمة المرور",
-  "hidePassword": "إخفاء كلمة المرور"
+  "hidePassword": "إخفاء كلمة المرور",
+  "nameRequired": "الاسم مطلوب",
+  "nameTooLong": "الاسم طويل جدًا. الحد الأقصى 255 حرفًا.",
+  "emailRequired": "البريد الإلكتروني مطلوب",
+  "emailInvalid": "البريد الإلكتروني غير صحيح",
+  "passwordRequired": "كلمة المرور مطلوبة",
+  "passwordTooShort": "كلمة المرور قصيرة جدًا. الحد الأدنى 8 أحرف.",
+  "passwordTooLong": "كلمة المرور طويلة جدًا. الحد الأقصى 72 حرفًا إنجليزيًا أو 36 حرفًا عربيًا.",
+  "loginTitle": "تسجيل الدخول",
+  "loginButton": "دخول",
+  "loginNoAccount": "ليس لديك حساب؟",
+  "signUpTitle": "إنشاء حساب",
+  "signUpButton": "إنشاء",
+  "signUpHaveAccount": "لديك حساب؟",
+  "accountCreated": "تم إنشاء حسابك. يمكنك الآن تسجيل الدخول.",
+  "greeting": "أهلاً، {name}",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logOut": "تسجيل الخروج",
+  "errorNoConnection": "تعذّر الاتصال بالخادم. يرجى التحقق من الإنترنت والمحاولة مرة أخرى.",
+  "errorUnknown": "حدث خطأ. يرجى المحاولة مرة أخرى."
 }
