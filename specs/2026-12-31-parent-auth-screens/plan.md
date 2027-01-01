@@ -78,7 +78,7 @@ Owner: Montaha
 
 Owner: Tasneem
 
-5.1 [ ] On macOS, run `fvm flutter pub get` and `fvm flutter run` on the iOS simulator. `flutter_secure_storage` and `shared_preferences` are the app's first native plugins, so the first build may change files under `mobile/ios/`. Windows can't generate these: commit them to this branch.
+5.1 [x] On macOS, run `fvm flutter pub get` and `fvm flutter run` on the iOS simulator. `flutter_secure_storage` and `shared_preferences` are the app's first native plugins, so the first build may change files under `mobile/ios/`. Windows can't generate these: commit them to this branch. Done 2026-12-31: the build changed no tracked file, so there was nothing to commit.
 
 ## 6. Docs and wrap-up
 
@@ -90,4 +90,4 @@ Owner: Montaha (6.1–6.3), Tasneem (6.4)
   - add where the theme and shared widgets are, for new screens
 6.2 [x] Check that no `.env` file, token or real email address is tracked by git.
 6.3 [x] Go through [validation.md](validation.md) on Windows with the Android emulator and tick its items.
-6.4 [ ] Check the **(both)** items on macOS with the iOS simulator.
+6.4 [x] Check the **(both)** items on macOS with the iOS simulator. Done 2026-12-31; one remark, on the splash, is in validation.md.
