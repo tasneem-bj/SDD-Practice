@@ -4,6 +4,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'api/health_api.dart';
 import 'l10n/app_localizations.dart';
 import 'screens/health_screen.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(MyApp(api: HealthApi.create()));
@@ -25,6 +26,7 @@ class MyApp extends StatelessWidget {
       locale: const Locale('ar'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      theme: AppTheme.light,
       home: HealthScreen(api: api),
     );
   }

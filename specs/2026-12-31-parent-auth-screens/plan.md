@@ -8,10 +8,10 @@ The groups are done in order, except that 1 and 2 don't depend on each other. Ru
 
 Owner: Montaha
 
-1.1 [ ] Add the packages: `fvm flutter pub add flutter_riverpod flutter_secure_storage shared_preferences uuid flutter_svg`. Commit `pubspec.yaml` and `pubspec.lock` together.
-1.2 [ ] Add Tajawal (400, 500, 700, 800) and its `OFL.txt` license from the Google Fonts repository under `assets/fonts/`, and the logo from the Stitch HTML as `assets/images/logo.svg`. Declare both in `pubspec.yaml`.
-1.3 [ ] Add `lib/theme/app_theme.dart` with the colors, text styles, spacing and corner radius from the Stitch designs, and use it in `MyApp`. Screens take colors from the theme, never as hex values.
-1.4 [ ] Add the shared widgets in `lib/widgets/`, with widget tests:
+1.1 [x] Add the packages: `fvm flutter pub add flutter_riverpod flutter_secure_storage shared_preferences uuid flutter_svg`. Commit `pubspec.yaml` and `pubspec.lock` together.
+1.2 [x] Add Tajawal (400, 500, 700, 800) and its `OFL.txt` license from the Google Fonts repository under `assets/fonts/`, and the logo from the Stitch HTML as `assets/images/logo.svg`. Declare both in `pubspec.yaml`.
+1.3 [x] Add `lib/theme/app_theme.dart` with the colors, text styles, spacing and corner radius from the Stitch designs, and use it in `MyApp`. Screens take colors from the theme, never as hex values.
+1.4 [x] Add the shared widgets in `lib/widgets/`, with widget tests:
   - `AppTextField`: label, start icon, help text and error state
   - `PasswordField`: the same, with a show/hide button that has an Arabic label for screen readers
   - `PrimaryButton`: while a request runs, it shows progress and ignores taps

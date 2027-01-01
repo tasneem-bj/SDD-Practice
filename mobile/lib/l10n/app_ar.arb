@@ -7,5 +7,7 @@
   "healthDatabaseOk": "قاعدة البيانات تعمل",
   "healthDatabaseUnavailable": "الخادم يعمل، لكن قاعدة البيانات غير متاحة",
   "healthUnreachable": "تعذّر الاتصال بالخادم",
-  "retry": "إعادة المحاولة"
+  "retry": "إعادة المحاولة",
+  "showPassword": "إظهار كلمة المرور",
+  "hidePassword": "إخفاء كلمة المرور"
 }
