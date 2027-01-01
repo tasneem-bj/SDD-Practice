@@ -2,13 +2,13 @@
 
 See [requirements.md](requirements.md) for scope and decisions, and [validation.md](validation.md) for merge criteria.
 
-The groups are done in order, except that 1 and 2 don't depend on each other. Run the `fvm` commands from `mobile/`.
+The groups are done in order, except that 1 and 2 don't depend on each other. Run the `fvm` commands from `mobile/`, and the `docker compose` commands from the repo root.
 
 ## 1. Theme and shared widgets
 
 Owner: Montaha
 
-1.1 [ ] Add the packages: `fvm flutter pub add flutter_riverpod flutter_secure_storage uuid flutter_svg`. Commit `pubspec.yaml` and `pubspec.lock` together.
+1.1 [ ] Add the packages: `fvm flutter pub add flutter_riverpod flutter_secure_storage shared_preferences uuid flutter_svg`. Commit `pubspec.yaml` and `pubspec.lock` together.
 1.2 [ ] Add Tajawal (400, 500, 700, 800) and its `OFL.txt` license from the Google Fonts repository under `assets/fonts/`, and the logo from the Stitch HTML as `assets/images/logo.svg`. Declare both in `pubspec.yaml`.
 1.3 [ ] Add `lib/theme/app_theme.dart` with the colors, text styles, spacing and corner radius from the Stitch designs, and use it in `MyApp`. Screens take colors from the theme, never as hex values.
 1.4 [ ] Add the shared widgets in `lib/widgets/`, with widget tests:
@@ -24,7 +24,7 @@ Owner: Montaha
 
 Owner: Montaha
 
-2.1 [ ] Add `lib/auth/session_store.dart`: reads, saves and clears the token and the parent's `id`, `name` and `email`, and returns the `device_id`, creating it the first time. Clearing keeps the `device_id`. Storage that can't be read is cleared and counts as logged out. Use `first_unlock_this_device` on iOS.
+2.1 [ ] Add `lib/auth/session_store.dart`: reads, saves and clears the token and the parent's `id`, `name` and `email`, and returns the `device_id`, creating it the first time. Clearing keeps the `device_id`. Storage that can't be read is cleared and counts as logged out. Use `first_unlock_this_device` on iOS. On the first launch after an install (no flag in `shared_preferences`), it clears the saved session before reading it, then saves the flag (Decision 6).
 2.2 [ ] Set `android:allowBackup="false"` in `android/app/src/main/AndroidManifest.xml`.
 2.3 [ ] Add `lib/api/api_client.dart`: one Dio with the base URL, `Accept: application/json` and the 15-second timeouts from `HealthApi`. An interceptor adds the token, and reports a `401` `unauthenticated` together with the token that was used. Don't add a request logger: it would print passwords and tokens.
 2.4 [ ] Add `lib/api/api_error.dart`: turns a failed request into field errors, a message from the API, "no connection" or "unknown", as in the table in requirements.md.
@@ -34,7 +34,10 @@ Owner: Montaha
   - each row of the error table gives the right result, including a body that isn't JSON
   - the `device_id` is a valid UUID, stays the same on the next read, and survives clearing
   - unreadable storage gives a logged-out app
+  - with a saved token and no first-launch flag, the token is deleted, the app is logged out and the `device_id` stays. With the flag, the token is kept
+  - if that deletion fails, the app is logged out and the flag isn't saved, so the next launch tries again
   - the client times out after 15 seconds
+2.7 [ ] Make the "too many attempts" message neutral (Decision 14): change `throttle` in `backend/lang/ar/auth.php`, the expected text in `backend/tests/Feature/Auth/LoginTest.php` and `RegisterTest.php`, and the example in `backend/openapi.yaml`. Then run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`.
 
 ## 3. Log-in state
 
@@ -51,7 +54,7 @@ Owner: Montaha
 
 Owner: Montaha
 
-4.1 [ ] Add the texts to `lib/l10n/app_ar.arb`, then run `fvm flutter pub get`.
+4.1 [ ] Add the texts to `lib/l10n/app_ar.arb`, in neutral wording (Decision 14), then run `fvm flutter pub get`.
 4.2 [ ] Add `lib/screens/splash_screen.dart`, and an `AuthGate` in `lib/main.dart` that shows the splash, log-in or the logged-in screen from the state. When the state changes, close any screen opened on top. Wrap the app in `ProviderScope`.
 4.3 [ ] Add `lib/screens/login_screen.dart`.
 4.4 [ ] Add `lib/screens/sign_up_screen.dart`.
@@ -75,7 +78,7 @@ Owner: Montaha
 
 Owner: Tasneem
 
-5.1 [ ] On macOS, run `fvm flutter pub get` and `fvm flutter run` on the iOS simulator. `flutter_secure_storage` is the app's first native plugin, so the first build may change files under `mobile/ios/`. Windows can't generate these: commit them to this branch.
+5.1 [ ] On macOS, run `fvm flutter pub get` and `fvm flutter run` on the iOS simulator. `flutter_secure_storage` and `shared_preferences` are the app's first native plugins, so the first build may change files under `mobile/ios/`. Windows can't generate these: commit them to this branch.
 
 ## 6. Docs and wrap-up
 

@@ -7,6 +7,7 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 Run from `mobile/`, after `fvm flutter pub get`.
 
 - [ ] **(both)** `fvm flutter test` passes, including the tests listed in plan.md, 2.6, 3.2 and 4.8.
+- [ ] `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test` pass, from the repo root.
 - [ ] `fvm flutter analyze` reports no issues.
 - [ ] `fvm dart format --output=none --set-exit-if-changed lib test` exits without changes.
 - [ ] The pull request's three checks, `backend`, `mobile` and `recommender`, pass.
@@ -31,11 +32,12 @@ Start the backend with `docker compose up backend`, then run `fvm flutter run` f
 - [ ] After log-out, the backend's terminal shows a `/api/v1/logout` request.
 - [ ] **(both)** Logging in with the account just created works.
 - [ ] **(both)** A wrong password shows "البريد أو كلمة المرور غير صحيحة" in the red box, and the email stays filled in.
-- [ ] After 5 wrong passwords in a minute, the next attempt shows the message with the seconds left.
+- [ ] After 5 wrong passwords in a minute, the next attempt shows "محاولات كثيرة. يمكن المحاولة مرة أخرى بعد … ثانية." with the seconds left.
+- [ ] **(both)** While logged in, delete the app from the emulator or simulator, then run `fvm flutter run` again: the app opens log-in, and logging in works. On iOS this proves that the token left in the Keychain is cleared.
 
 ## Without a server
 
-- [ ] With the backend stopped (`docker compose stop backend`), log-in shows "تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى." within about 15 seconds, and the button works again.
+- [ ] With the backend stopped (`docker compose stop backend`), log-in shows "تعذّر الاتصال بالخادم. يرجى التحقق من الإنترنت والمحاولة مرة أخرى." within about 15 seconds, and the button works again.
 - [ ] **(both)** While logged in, with the backend stopped, "تسجيل الخروج" returns to log-in at once. With the backend started again, logging in works.
 
 ## Look
@@ -44,11 +46,12 @@ Start the backend with `docker compose up backend`, then run `fvm flutter run` f
 - [ ] **(both)** Everything is in Arabic and right to left, also with the phone set to English. The email is typed left to right.
 - [ ] **(both)** With the keyboard open, the focused field is visible and the form scrolls to the button.
 - [ ] There is no "نسيت كلمة المرور؟" link, and no health-check screen.
+- [ ] Every text in `mobile/lib/l10n/app_ar.arb` is neutral, with no command or ending that is only feminine or only masculine. The splash shows "متابعة صحة طفلك" and the name hint "مثال: منى العتيبي".
 - [ ] No text is written directly in a screen or widget: `LC_ALL=C.UTF-8 grep -rnP '[\x{0600}-\x{06FF}]' mobile/lib --include='*.dart' --exclude='app_localizations*'` (Git Bash) finds nothing outside comments.
 
 ## Secrets and privacy
 
-- [ ] The token and `device_id` are written only by `session_store.dart`, through `flutter_secure_storage`, and the password is never saved.
+- [ ] The token and `device_id` are written only by `session_store.dart`, through `flutter_secure_storage`. `shared_preferences` holds only the first-launch flag, and the password is never saved.
 - [ ] The `fvm flutter run` output shows no password and no token during sign-up, log-in and log-out.
 - [ ] `android:allowBackup="false"` is set in `AndroidManifest.xml`.
 - [ ] No `.env` file is tracked: `git ls-files | grep -E '(^|/)\.env$'` returns nothing.
