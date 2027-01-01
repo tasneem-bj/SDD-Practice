@@ -24,12 +24,12 @@ Owner: Montaha
 
 Owner: Montaha
 
-2.1 [ ] Add `lib/auth/session_store.dart`: reads, saves and clears the token and the parent's `id`, `name` and `email`, and returns the `device_id`, creating it the first time. Clearing keeps the `device_id`. Storage that can't be read is cleared and counts as logged out. Use `first_unlock_this_device` on iOS. On the first launch after an install (no flag in `shared_preferences`), it clears the saved session before reading it, then saves the flag (Decision 6).
-2.2 [ ] Set `android:allowBackup="false"` in `android/app/src/main/AndroidManifest.xml`.
-2.3 [ ] Add `lib/api/api_client.dart`: one Dio with the base URL, `Accept: application/json` and the 15-second timeouts from `HealthApi`. An interceptor adds the token, and reports a `401` `unauthenticated` together with the token that was used. Don't add a request logger: it would print passwords and tokens.
-2.4 [ ] Add `lib/api/api_error.dart`: turns a failed request into field errors, a message from the API, "no connection" or "unknown", as in the table in requirements.md.
-2.5 [ ] Add `lib/api/auth_api.dart` with `register`, `login` and `logout`.
-2.6 [ ] Add tests in `test/api/` and `test/auth/`, with `FakeAdapter`. They check that:
+2.1 [x] Add `lib/auth/session_store.dart`: reads, saves and clears the token and the parent's `id`, `name` and `email`, and returns the `device_id`, creating it the first time. Clearing keeps the `device_id`. Storage that can't be read is cleared and counts as logged out. Use `first_unlock_this_device` on iOS. On the first launch after an install (no flag in `shared_preferences`), it clears the saved session before reading it, then saves the flag (Decision 6).
+2.2 [x] Set `android:allowBackup="false"` in `android/app/src/main/AndroidManifest.xml`.
+2.3 [x] Add `lib/api/api_client.dart`: one Dio with the base URL, `Accept: application/json` and the 15-second timeouts from `HealthApi`. An interceptor adds the token, and reports a `401` `unauthenticated` together with the token that was used. Don't add a request logger: it would print passwords and tokens.
+2.4 [x] Add `lib/api/api_error.dart`: turns a failed request into field errors, a message from the API, "no connection" or "unknown", as in the table in requirements.md.
+2.5 [x] Add `lib/api/auth_api.dart` with `register`, `login` and `logout`.
+2.6 [x] Add tests in `test/api/` and `test/auth/`, with `FakeAdapter`. They check that:
   - each call sends the right path and body, and the token goes only on requests made while logged in
   - each row of the error table gives the right result, including a body that isn't JSON
   - the `device_id` is a valid UUID, stays the same on the next read, and survives clearing
@@ -37,7 +37,7 @@ Owner: Montaha
   - with a saved token and no first-launch flag, the token is deleted, the app is logged out and the `device_id` stays. With the flag, the token is kept
   - if that deletion fails, the app is logged out and the flag isn't saved, so the next launch tries again
   - the client times out after 15 seconds
-2.7 [ ] Make the "too many attempts" message neutral (Decision 14): change `throttle` in `backend/lang/ar/auth.php`, the expected text in `backend/tests/Feature/Auth/LoginTest.php` and `RegisterTest.php`, and the example in `backend/openapi.yaml`. Then run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`.
+2.7 [x] Make the "too many attempts" message neutral (Decision 14): change `throttle` in `backend/lang/ar/auth.php`, the expected text in `backend/tests/Feature/Auth/LoginTest.php` and `RegisterTest.php`, and the example in `backend/openapi.yaml`. Then run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`.
 
 ## 3. Log-in state
 
