@@ -84,10 +84,10 @@ Owner: Tasneem
 
 Owner: Montaha (6.1–6.3), Tasneem (6.4)
 
-6.1 [ ] Update the root `README.md`:
+6.1 [x] Update the root `README.md`:
   - *Pointing the app at the API* says that the first screen shows whether the API was reached. Replace this with the `curl` health check
   - in *API log-in*, add where the app keeps the token and `device_id`
   - add where the theme and shared widgets are, for new screens
-6.2 [ ] Check that no `.env` file, token or real email address is tracked by git.
+6.2 [x] Check that no `.env` file, token or real email address is tracked by git.
 6.3 [ ] Go through [validation.md](validation.md) on Windows with the Android emulator and tick its items.
 6.4 [ ] Check the **(both)** items on macOS with the iOS simulator.
