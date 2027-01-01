@@ -1,0 +1,61 @@
+# Validation: Phase 1.2 Parent auth screens (mobile)
+
+The phase can be merged when every item below is true on a fresh clone of the `feature/1.2-parent-auth-screens` branch. Items marked **(both)** are checked on the Android emulator (Windows) and the iOS simulator (macOS). The others are checked once.
+
+## Tests and lint
+
+Run from `mobile/`, after `fvm flutter pub get`.
+
+- [ ] **(both)** `fvm flutter test` passes, including the tests listed in plan.md, 2.6, 3.2 and 4.8.
+- [ ] `fvm flutter analyze` reports no issues.
+- [ ] `fvm dart format --output=none --set-exit-if-changed lib test` exits without changes.
+- [ ] The pull request's three checks, `backend`, `mobile` and `recommender`, pass.
+
+## Setup for the manual checks
+
+Start the backend with `docker compose up backend`, then run `fvm flutter run` from `mobile/`. The database is shared, so use a made-up address that has no account yet, such as `montaha-test-12@example.com`, and a test password that you use nowhere else.
+
+## Sign-up
+
+- [ ] **(both)** With no saved log-in, the app shows the splash and then the log-in screen. "إنشاء حساب" opens sign-up.
+- [ ] **(both)** "8 أحرف على الأقل" is visible under the password before typing anything.
+- [ ] Sending an empty form shows a message under each of the three fields, and the backend's terminal shows no request.
+- [ ] `mona@mail` shows "البريد الإلكتروني غير صحيح", and a 7-character password is refused under its field.
+- [ ] **(both)** A valid sign-up opens the logged-in screen with the parent's name and email, without asking for the password again.
+- [ ] Signing up with the same email again shows the API's Arabic message under the email.
+
+## Log-in and log-out
+
+- [ ] **(both)** After closing the app completely and opening it again, the parent is still logged in.
+- [ ] **(both)** "تسجيل الخروج" returns to log-in, and it is still log-in after reopening the app.
+- [ ] After log-out, the backend's terminal shows a `/api/v1/logout` request.
+- [ ] **(both)** Logging in with the account just created works.
+- [ ] **(both)** A wrong password shows "البريد أو كلمة المرور غير صحيحة" in the red box, and the email stays filled in.
+- [ ] After 5 wrong passwords in a minute, the next attempt shows the message with the seconds left.
+
+## Without a server
+
+- [ ] With the backend stopped (`docker compose stop backend`), log-in shows "تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى." within about 15 seconds, and the button works again.
+- [ ] **(both)** While logged in, with the backend stopped, "تسجيل الخروج" returns to log-in at once. With the backend started again, logging in works.
+
+## Look
+
+- [ ] **(both)** Splash, log-in, sign-up and the red error box match their Stitch screens in requirements.md in colors, font, spacing and layout, except for the differences in Decision 12.
+- [ ] **(both)** Everything is in Arabic and right to left, also with the phone set to English. The email is typed left to right.
+- [ ] **(both)** With the keyboard open, the focused field is visible and the form scrolls to the button.
+- [ ] There is no "نسيت كلمة المرور؟" link, and no health-check screen.
+- [ ] No text is written directly in a screen or widget: `LC_ALL=C.UTF-8 grep -rnP '[\x{0600}-\x{06FF}]' mobile/lib --include='*.dart' --exclude='app_localizations*'` (Git Bash) finds nothing outside comments.
+
+## Secrets and privacy
+
+- [ ] The token and `device_id` are written only by `session_store.dart`, through `flutter_secure_storage`, and the password is never saved.
+- [ ] The `fvm flutter run` output shows no password and no token during sign-up, log-in and log-out.
+- [ ] `android:allowBackup="false"` is set in `AndroidManifest.xml`.
+- [ ] No `.env` file is tracked: `git ls-files | grep -E '(^|/)\.env$'` returns nothing.
+- [ ] No token or real email address appears in the changes: read `git diff main...HEAD`.
+
+## Docs
+
+- [ ] The README no longer says that the first screen checks the API, and has the changes in plan.md, 6.1.
+- [ ] The font's license, `OFL.txt`, is in `mobile/assets/fonts/`.
+- [ ] After the first iOS build, `git status` on macOS shows no uncommitted change under `mobile/ios/`.
