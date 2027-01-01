@@ -89,5 +89,5 @@ Owner: Montaha (6.1–6.3), Tasneem (6.4)
   - in *API log-in*, add where the app keeps the token and `device_id`
   - add where the theme and shared widgets are, for new screens
 6.2 [x] Check that no `.env` file, token or real email address is tracked by git.
-6.3 [ ] Go through [validation.md](validation.md) on Windows with the Android emulator and tick its items.
+6.3 [x] Go through [validation.md](validation.md) on Windows with the Android emulator and tick its items.
 6.4 [ ] Check the **(both)** items on macOS with the iOS simulator.
