@@ -2,6 +2,18 @@
 
 All notable changes to this project, newest first.
 
+## 2027-01-01
+
+- New accounts must confirm their email. After sign-up, Laravel emails a 6-digit code, and the app opens a screen to enter it. After the right code, the app logs in by itself (phase 1.3, #21)
+- Log-in is refused for an unverified account, with the right password too. Laravel then emails a new code, and the app opens the code screen. Older test accounts also need a code at their next log-in; phones already logged in stay logged in (phase 1.3, #21)
+- The API has two new endpoints, `POST /api/v1/email/verify` and `/email/resend`. Neither shows whether an unknown email has an account (phase 1.3, #21)
+- A code lasts 10 minutes, stops working at the 5th wrong attempt, and is stored only as a hash. Each email address gets at most one code per minute and 5 per hour (phase 1.3, #21)
+- During development, emails go to Mailpit, a local inbox at http://localhost:8025 that starts with the backend. Nothing reaches a real address (phase 1.3, #21)
+- After pulling, copy `CACHE_STORE=file` and the `MAIL_*` values from `backend/.env.example` into `backend/.env`, then run `docker compose up -d backend`. The cache is now in files during development, because counting the limits in the shared database made sign-up slow (phase 1.3, #21)
+- The shared database has a new table for the codes, `verification_codes`. It is already migrated (phase 1.3, #21)
+- The app has a shared 6-digit code field that accepts pasted codes and Arabic digits. Password reset (1.4) will use it too (phase 1.3, #21)
+- Phase 1.3 passed validation on macOS (iOS simulator) and Windows (Android emulator) (phase 1.3, #21)
+
 ## 2026-12-31
 
 - Parents can register, log in and log out through the API: `POST /api/v1/register`, `/login` and `/logout`, with Laravel Sanctum tokens. Each phone has one token, which lasts until log-out. The app's screens for this come in phase 1.2 (phase 1.1, #19)
