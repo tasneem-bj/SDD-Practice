@@ -13,6 +13,7 @@ All notable changes to this project, newest first.
 - The shared database has a new table for the codes, `verification_codes`. It is already migrated (phase 1.3, #21)
 - The app has a shared 6-digit code field that accepts pasted codes and Arabic digits. Password reset (1.4) will use it too (phase 1.3, #21)
 - Phase 1.3 passed validation on macOS (iOS simulator) and Windows (Android emulator) (phase 1.3, #21)
+- The roadmap says that Tasneem owns phase 1.3 (replan)
 
 ## 2026-12-31
 
