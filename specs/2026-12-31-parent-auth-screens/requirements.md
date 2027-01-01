@@ -107,7 +107,7 @@ Two related screens are not built here: `تسجيل الدخول (حالة ال�
     |---|---|---|
     | No password minimum | "8 أحرف على الأقل" under the field | Roadmap outcome |
     | "نسيت كلمة المرور؟" link | Hidden | It would lead nowhere before 1.4 |
-    | Name hint "أدخلي اسمك" | "مثال: منى العتيبي" | Neutral wording (Decision 14) |
+    | Name hint "أدخلي اسمك" | "الاسم الكامل" | Neutral wording (Decision 14) |
     | Splash line "تابع صحة طفلك" | "متابعة صحة طفلك" | Neutral wording (Decision 14) |
     | "البريد الإلكتروني غير صحيح" for any email problem | The same text for a bad address, and "البريد الإلكتروني مطلوب" when empty | An empty field isn't a wrong address |
 
@@ -116,7 +116,7 @@ Two related screens are not built here: `تسجيل الدخول (حالة ال�
 
     | Where | Before | Now |
     |---|---|---|
-    | Sign-up design, name hint | "أدخلي اسمك" (feminine) | "مثال: منى العتيبي" |
+    | Sign-up design, name hint | "أدخلي اسمك" (feminine) | "الاسم الكامل" |
     | Splash design, line under the name | "تابع صحة طفلك" (masculine) | "متابعة صحة طفلك" |
     | API message for too many attempts (`429`), from phase 1.1 | "محاولات كثيرة. حاول مرة أخرى بعد 60 ثانية." (masculine) | "محاولات كثيرة. يمكن المحاولة مرة أخرى بعد 60 ثانية." |
 

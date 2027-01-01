@@ -46,7 +46,7 @@ Start the backend with `docker compose up backend`, then run `fvm flutter run` f
 - [ ] **(both)** Everything is in Arabic and right to left, also with the phone set to English. The email is typed left to right.
 - [ ] **(both)** With the keyboard open, the focused field is visible and the form scrolls to the button.
 - [ ] There is no "نسيت كلمة المرور؟" link, and no health-check screen.
-- [ ] Every text in `mobile/lib/l10n/app_ar.arb` is neutral, with no command or ending that is only feminine or only masculine. The splash shows "متابعة صحة طفلك" and the name hint "مثال: منى العتيبي".
+- [ ] Every text in `mobile/lib/l10n/app_ar.arb` is neutral, with no command or ending that is only feminine or only masculine. The splash shows "متابعة صحة طفلك" and the name hint "الاسم الكامل".
 - [ ] No text is written directly in a screen or widget: `LC_ALL=C.UTF-8 grep -rnP '[\x{0600}-\x{06FF}]' mobile/lib --include='*.dart' --exclude='app_localizations*'` (Git Bash) finds nothing outside comments.
 
 ## Secrets and privacy
