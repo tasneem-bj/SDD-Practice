@@ -12,7 +12,7 @@ Run from `mobile/`, after `fvm flutter pub get`.
 - [x] `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test` pass, from the repo root.
 - [x] `fvm flutter analyze` reports no issues.
 - [x] `fvm dart format --output=none --set-exit-if-changed lib test` exits without changes.
-- [ ] The pull request's three checks, `backend`, `mobile` and `recommender`, pass.
+- [x] The pull request's three checks, `backend`, `mobile` and `recommender`, pass. *Passed 2026-12-31 (#20).*
 
 ## Setup for the manual checks
 

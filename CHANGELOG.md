@@ -11,6 +11,15 @@ All notable changes to this project, newest first.
 - Every API error is JSON with an Arabic message, and log-in errors also have a fixed `code` for the app to check. Field names in validation messages are in Arabic too (phase 1.1, #19)
 - The roadmap says that the sign-up (1.2) and new-password (1.4) screens show the 8-character minimum, and that Tasneem owns phase 1.1 (replan, #19)
 - Phase 1.1 passed validation on macOS and Windows (phase 1.1, #19)
+- Parents can sign up, log in and log out in the app. After sign-up, the app logs in by itself. A temporary screen shows the parent's name and a log-out button until the home screen comes in 2.5 (phase 1.2, #20)
+- The sign-up screen shows the 8-character password minimum before the parent submits the form, and both screens check the fields before calling the API (phase 1.2, #20)
+- The app stays logged in after it is closed. The token, the parent's name and email, and the `device_id` are in the phone's secure storage, and the password is never saved. A reinstalled app starts logged out, also on iOS (phase 1.2, #20)
+- Log-out always works on the phone, even without internet. If the server refuses the token, the app goes back to log-in (phase 1.2, #20)
+- New app screens reuse the colors, text styles and widgets of the Stitch designs, in `mobile/lib/theme/` and `mobile/lib/widgets/`. The Tajawal font ships inside the app. The temporary health-check screen is gone (phase 1.2, #20)
+- The app's texts use neutral wording, for mothers and fathers, even where a Stitch design differs. The API's message for too many log-in attempts changed too (phase 1.2, #20)
+- Debug builds wait 30 seconds for the API, because Docker on Windows reads Laravel's files slowly. Release builds wait 15 seconds (phase 1.2, #20)
+- After pulling, run `fvm flutter pub get`: the app has new packages, including Riverpod and secure storage (phase 1.2, #20)
+- Phase 1.2 passed validation on macOS (iOS simulator) and Windows (Android emulator) (phase 1.2, #20)
 
 ## 2026-12-30
 
