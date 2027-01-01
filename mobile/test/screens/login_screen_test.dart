@@ -30,6 +30,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(LoginScreen), findsOneWidget);
     expect(find.text('نسيت كلمة المرور؟'), findsNothing);
+    expect(find.text('name@example.com'), findsOneWidget);
   });
 
   testWidgets('opens the logged-in screen with a saved log-in', (tester) async {

@@ -90,7 +90,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen>
               controller: _email,
               label: texts.emailLabel,
               icon: Icons.mail_outline,
-              hint: 'mona@mail.com',
+              hint: 'name@example.com',
               errorText: fieldError('email'),
               leftToRight: true,
               keyboardType: TextInputType.emailAddress,

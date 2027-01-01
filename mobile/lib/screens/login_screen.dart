@@ -93,7 +93,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
               controller: _email,
               label: texts.emailLabel,
               icon: Icons.mail_outline,
-              hint: 'mona@mail.com',
+              hint: 'name@example.com',
               errorText: fieldError('email'),
               leftToRight: true,
               keyboardType: TextInputType.emailAddress,

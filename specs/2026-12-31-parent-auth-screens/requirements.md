@@ -109,6 +109,7 @@ Two related screens are not built here: `تسجيل الدخول (حالة ال�
     | "نسيت كلمة المرور؟" link | Hidden | It would lead nowhere before 1.4 |
     | Name hint "أدخلي اسمك" | "الاسم الكامل" | Neutral wording (Decision 14) |
     | Splash line "تابع صحة طفلك" | "متابعة صحة طفلك" | Neutral wording (Decision 14) |
+    | Email hint "mona@mail.com" on log-in | "name@example.com" on log-in and sign-up | No example name, and `example.com` belongs to nobody |
     | "البريد الإلكتروني غير صحيح" for any email problem | The same text for a bad address, and "البريد الإلكتروني مطلوب" when empty | An empty field isn't a wrong address |
 
 13. **App name:** the splash design calls the app "نُمو". Decision: **the splash shows this name as designed. The app's title and its name on the phone don't change in this phase.**

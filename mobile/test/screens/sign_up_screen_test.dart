@@ -32,6 +32,7 @@ void main() {
 
     expect(find.text('8 أحرف على الأقل'), findsOneWidget);
     expect(find.text('الاسم الكامل'), findsOneWidget);
+    expect(find.text('name@example.com'), findsOneWidget);
   });
 
   testWidgets('the link goes back to log-in', (tester) async {
