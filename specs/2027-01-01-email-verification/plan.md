@@ -95,4 +95,4 @@ Owner: Tasneem (7.1–7.3), Montaha (7.4)
 7.1 [x] Update the root `README.md`: Mailpit and its address in *Daily commands*; the `MAIL_*` and `CACHE_STORE` values to copy into an existing `backend/.env`, under *After pulling changes*; the new endpoints, and where to find the code, in *API log-in*.
 7.2 [x] Check that no `.env` file, token, code or real email address is tracked by git.
 7.3 [x] Go through [validation.md](validation.md) on macOS with the iOS simulator and tick its items.
-7.4 [ ] On Windows, copy the new `MAIL_*` and `CACHE_STORE` values into `backend/.env`, then check the **(both)** items with the Android emulator.
+7.4 [x] On Windows, copy the new `MAIL_*` and `CACHE_STORE` values into `backend/.env`, then check the **(both)** items with the Android emulator.

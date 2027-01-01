@@ -6,8 +6,8 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 
 Run the backend commands from the repo root, and the `fvm` commands from `mobile/`.
 
-- [ ] **(both)** `docker compose run --rm backend php artisan test` passes, including the tests listed in plan.md, 3.5 and 3.6. *macOS: passed 2027-01-01.*
-- [ ] **(both)** `fvm flutter test` passes, including the tests listed in plan.md, 5.3, 6.2 and 6.5. *macOS: passed 2027-01-01.*
+- [x] **(both)** `docker compose run --rm backend php artisan test` passes, including the tests listed in plan.md, 3.5 and 3.6. *macOS: passed 2027-01-01. Windows: passed 2027-01-01.*
+- [x] **(both)** `fvm flutter test` passes, including the tests listed in plan.md, 5.3, 6.2 and 6.5. *macOS: passed 2027-01-01. Windows: passed 2027-01-01.*
 - [x] `docker compose run --rm backend ./vendor/bin/pint --test` passes. *Passed 2027-01-01.*
 - [x] `fvm flutter analyze` reports no issues, and `fvm dart format --output=none --set-exit-if-changed lib test` exits without changes. *Passed 2027-01-01.*
 - [x] The pull request's three checks, `backend`, `mobile` and `recommender`, pass. *Passed 2027-01-01 (#21).*
@@ -19,13 +19,13 @@ Copy the `MAIL_*` and `CACHE_STORE` values from `backend/.env.example` into `bac
 
 ## Main flows
 
-- [ ] **(both)** `docker compose up backend` also starts Mailpit, and http://localhost:8025 opens. *macOS: passed 2027-01-01.*
-- [ ] **(both)** Sign-up opens the code screen, which shows the parent's email. One email with a 6-digit code arrives in Mailpit. *macOS: passed 2027-01-01.*
-- [ ] **(both)** Entering that code opens the logged-in screen, without asking for the password again. *macOS: passed 2027-01-01.*
-- [ ] **(both)** A wrong code shows "الرمز غير صحيح." in the red box and empties the boxes. The right code then works. *macOS: passed 2027-01-01.*
-- [ ] **(both)** "إعادة الإرسال" is off during the 01:00 countdown. After it, a tap shows "أرسلنا رمزًا جديدًا إلى بريدك." and a second email arrives. The first code no longer works, and the second does. *macOS: passed 2027-01-01.*
-- [ ] **(both)** Sign up, close the app before entering the code, and wait a minute. Logging in with the right password opens the code screen and a new email arrives. Its code logs the parent in. *macOS: passed 2027-01-01.*
-- [ ] **(both)** Copying a code and pasting it fills the six boxes. *macOS: passed 2027-01-01.*
+- [x] **(both)** `docker compose up backend` also starts Mailpit, and http://localhost:8025 opens. *macOS: passed 2027-01-01. Windows: passed 2027-01-01.*
+- [x] **(both)** Sign-up opens the code screen, which shows the parent's email. One email with a 6-digit code arrives in Mailpit. *macOS: passed 2027-01-01. Windows: passed 2027-01-01. The first sign-up after a backend restart took 35 seconds, longer than the app waits (30 in debug builds); later ones took about 17.*
+- [x] **(both)** Entering that code opens the logged-in screen, without asking for the password again. *macOS: passed 2027-01-01. Windows: passed 2027-01-01.*
+- [x] **(both)** A wrong code shows "الرمز غير صحيح." in the red box and empties the boxes. The right code then works. *macOS: passed 2027-01-01. Windows: passed 2027-01-01.*
+- [x] **(both)** "إعادة الإرسال" is off during the 01:00 countdown. After it, a tap shows "أرسلنا رمزًا جديدًا إلى بريدك." and a second email arrives. The first code no longer works, and the second does. *macOS: passed 2027-01-01. Windows: passed 2027-01-01.*
+- [x] **(both)** Sign up, close the app before entering the code, and wait a minute. Logging in with the right password opens the code screen and a new email arrives. Its code logs the parent in. *macOS: passed 2027-01-01. Windows: passed 2027-01-01.*
+- [x] **(both)** Copying a code and pasting it fills the six boxes. *macOS: passed 2027-01-01. Windows: passed 2027-01-01.*
 - [x] The back arrow on the code screen opens log-in, with the email filled in. *Passed 2027-01-01.*
 - [x] Logging in to an unverified account with a wrong password shows "البريد أو كلمة المرور غير صحيحة", and no email arrives. *Passed 2027-01-01.*
 
@@ -42,8 +42,8 @@ Checked with `curl`, or in the app where the text shows there.
 
 ## Look
 
-- [ ] **(both)** The code screen and its red box match the Stitch screens in requirements.md in colors, font, spacing and layout, except for the differences in Decision 14. *macOS: passed 2027-01-01.*
-- [ ] **(both)** The number keyboard opens, the boxes fill from left to right, and the button can be reached with the keyboard open. *macOS: passed 2027-01-01.*
+- [x] **(both)** The code screen and its red box match the Stitch screens in requirements.md in colors, font, spacing and layout, except for the differences in Decision 14. *macOS: passed 2027-01-01. Windows: passed 2027-01-01. The red box is the shared one from 1.2, with text at 15 px; this design has 14.*
+- [x] **(both)** The number keyboard opens, the boxes fill from left to right, and the button can be reached with the keyboard open. *macOS: passed 2027-01-01. Windows: passed 2027-01-01.*
 - [x] The email is in Arabic and right to left, its code reads left to right, and its subject has no code in it. *Passed 2027-01-01.*
 - [x] Every new text in `mobile/lib/l10n/app_ar.arb` and `backend/lang/ar/` is neutral, with no command or ending that is only feminine or only masculine. *Passed 2027-01-01.*
 
