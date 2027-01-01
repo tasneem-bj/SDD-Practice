@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/main.dart';
-import 'package:mobile/screens/verify_email_screen.dart';
+import 'package:mobile/screens/resend_countdown.dart';
 import 'package:mobile/widgets/code_field.dart';
 import 'package:mobile/widgets/app_text_field.dart';
 import 'package:mobile/widgets/primary_button.dart';
@@ -32,6 +32,13 @@ Future<void> pumpApp(WidgetTester tester, FakeApi api) async {
 Future<void> openSignUp(WidgetTester tester) async {
   await tester.ensureVisible(find.text('إنشاء حساب'));
   await tester.tap(find.text('إنشاء حساب'));
+  await tester.pumpAndSettle();
+}
+
+/// From log-in, with the email that is typed there.
+Future<void> openPasswordReset(WidgetTester tester) async {
+  await tester.ensureVisible(find.text('نسيت كلمة المرور؟'));
+  await tester.tap(find.text('نسيت كلمة المرور؟'));
   await tester.pumpAndSettle();
 }
 

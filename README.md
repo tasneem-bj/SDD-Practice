@@ -126,10 +126,14 @@ Parents log in with a Sanctum token, one per device:
 | `POST /api/v1/register` | `name`, `email`, `password` | `201` with the account, and no token. Emails a 6-digit code |
 | `POST /api/v1/email/verify` | `email`, `code` | `204`: the account is verified and can log in |
 | `POST /api/v1/email/resend` | `email` | `204`: emails a new code, once a minute at most |
+| `POST /api/v1/password/forgot` | `email` | `204`: emails a code for a new password, once a minute at most |
+| `POST /api/v1/password/check-code` | `email`, `code` | `204`: the code is right, and still works |
+| `POST /api/v1/password/reset` | `email`, `code`, `password` | `204`: the password is changed and the code is used up |
 | `POST /api/v1/login` | `email`, `password`, `device_id` | `200` with a `token` and the account |
 | `POST /api/v1/logout` | The token | `204` |
 
 - **An account must be verified before it can log in.** In development, find its code in Mailpit, at http://localhost:8025. Mailpit shows only the emails sent by your own backend. Logging in to an unverified account answers `403` and emails a new code.
+- **Resetting a password ends all the account's tokens**, so every phone has to log in again. It also verifies the account. Its code arrives in Mailpit too. The rules of both kinds of code are in `backend/app/Services/VerificationCodes.php`.
 - Endpoints that need a log-in expect the token in the header `Authorization: Bearer <token>`.
 - `device_id` is a random UUID that the app creates once and keeps. Logging in again with the same one ends that device's older token.
 - The app keeps the token, the parent's name and email, and the `device_id` in the phone's secure storage (`mobile/lib/auth/session_store.dart`), never in ordinary settings. A fresh install starts logged out.
@@ -164,6 +168,7 @@ New screens in `mobile/` reuse what the log-in and sign-up screens use:
 
 - **Colors, text styles, spacing and corner radius:** `lib/theme/app_theme.dart`. Never write a color as a hex value in a screen.
 - **Fields, buttons, message boxes, the 6-digit code field and the logo:** `lib/widgets/`.
+- **A page with one short task,** such as entering a code: `StepLayout` in `lib/widgets/step_layout.dart`, with its resend button and its link back to log-in. `lib/screens/resend_countdown.dart` counts down to the next code.
 - **Sending a form:** `lib/screens/form_submission.dart` checks the fields, ignores a second tap and shows the API's errors.
 - **Who is logged in:** `sessionProvider` in `lib/auth/session_controller.dart`.
 - **Texts** use neutral wording, for mothers and fathers (see *UI designs* in [tech-stack.md](specs/tech-stack.md#ui-designs)).

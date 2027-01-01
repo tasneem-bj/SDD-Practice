@@ -2,6 +2,17 @@
 
 All notable changes to this project, newest first.
 
+## 2027-01-02
+
+- Parents can reset a forgotten password. "نسيت كلمة المرور؟" on the log-in screen leads to three short steps: the email, the 6-digit code that Laravel sends, and the new password. The last screen always shows the 8-character minimum (phase 1.4, #23)
+- A reset logs out every phone of the account, so someone who knew the old password loses access. It also confirms the email of an account that wasn't verified yet (phase 1.4, #23)
+- An email with no account gets a clear message on the first step, and no code is sent. Phase 1.8 will refuse deactivated accounts in the same place (phase 1.4, #23)
+- The API has three new endpoints: `POST /api/v1/password/forgot`, `/password/check-code` and `/password/reset`. The code is checked on its own screen and again on save, and only saving uses it up (phase 1.4, #23)
+- Reset codes follow the same rules as email verification codes, which now live in one service, `VerificationCodes`. The one-per-minute and 5-per-hour limits are counted separately for each kind (phase 1.4, #23)
+- New app screens with one short task can reuse `StepLayout` and the resend countdown (phase 1.4, #23)
+- Phase 1.4 passed validation on macOS (iOS simulator) and Windows (Android emulator) (phase 1.4, #23)
+- The roadmap says that Montaha owns phase 1.4, and that 1.8 also refuses password resets for deactivated accounts (replan, #23)
+
 ## 2027-01-01
 
 - New accounts must confirm their email. After sign-up, Laravel emails a 6-digit code, and the app opens a screen to enter it. After the right code, the app logs in by itself (phase 1.3, #21)

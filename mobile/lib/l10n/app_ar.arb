@@ -32,6 +32,18 @@
   "codeResent": "أرسلنا رمزًا جديدًا إلى بريدك.",
   "backToLogin": "العودة إلى تسجيل الدخول",
   "accountVerified": "تم تأكيد حسابك. يمكنك الآن تسجيل الدخول.",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "resetTitle": "استعادة كلمة المرور",
+  "resetEmailIntro": "سنرسل رمزًا إلى بريدك الإلكتروني",
+  "sendCode": "إرسال الرمز",
+  "resetCodeTitle": "رمز التحقق",
+  "resendCodeButton": "إعادة الإرسال",
+  "newPasswordTitle": "كلمة المرور الجديدة",
+  "confirmPasswordLabel": "تأكيد كلمة المرور",
+  "passwordsDiffer": "كلمتا المرور غير متطابقتين",
+  "savePassword": "حفظ",
+  "passwordChanged": "تم تغيير كلمة المرور بنجاح",
+  "passwordChangedNext": "يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة",
   "greeting": "أهلاً، {name}",
   "@greeting": {
     "placeholders": {

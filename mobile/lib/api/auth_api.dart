@@ -4,7 +4,8 @@ import '../auth/session.dart';
 import 'api_client.dart';
 import 'api_error.dart';
 
-/// Sign-up, email verification, log-in and log-out. Every method throws an [ApiError] on failure.
+/// Sign-up, email verification, password reset, log-in and log-out. Every
+/// method throws an [ApiError] on failure.
 class AuthApi {
   AuthApi(this._client);
 
@@ -40,6 +41,40 @@ class AuthApi {
   Future<void> resendCode({required String email}) {
     return _send(() async {
       await _dio.post<Object?>('/api/v1/email/resend', data: {'email': email});
+    });
+  }
+
+  /// Emails a code for a new password, which replaces the older one.
+  Future<void> forgotPassword({required String email}) {
+    return _send(() async {
+      await _dio.post<Object?>(
+        '/api/v1/password/forgot',
+        data: {'email': email},
+      );
+    });
+  }
+
+  /// Checks the code from [forgotPassword]. It still works afterwards.
+  Future<void> checkResetCode({required String email, required String code}) {
+    return _send(() async {
+      await _dio.post<Object?>(
+        '/api/v1/password/check-code',
+        data: {'email': email, 'code': code},
+      );
+    });
+  }
+
+  /// Changes the password and uses up the code. It doesn't log in.
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String password,
+  }) {
+    return _send(() async {
+      await _dio.post<Object?>(
+        '/api/v1/password/reset',
+        data: {'email': email, 'code': code, 'password': password},
+      );
     });
   }
 

@@ -1,9 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile/screens/new_password_screen.dart';
 import 'package:mobile/screens/sign_up_screen.dart';
 import 'package:mobile/screens/verify_email_screen.dart';
 import 'package:mobile/widgets/message_box.dart';
 
+import '../support/fake_adapter.dart';
 import '../support/fake_api.dart';
 import '../support/pump_app.dart';
 
@@ -87,6 +90,49 @@ void main() {
       await enterCode(tester, '123456');
       await submitForm(tester);
       expect(find.byType(ErrorBox).hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('$name: the password reset fits, also with errors', (
+      tester,
+    ) async {
+      setScreen(tester);
+      final api = FakeApi()..forgot = noConnection;
+      await pumpApp(tester, api);
+      await openPasswordReset(tester);
+      await submitForm(tester);
+      expect(find.text('البريد الإلكتروني مطلوب'), findsOneWidget);
+      await fill(tester, {
+        'البريد الإلكتروني': 'a-long-address-for-a-parent@mail.example.com',
+      });
+      await submitForm(tester);
+      expect(find.byType(ErrorBox).hitTestable(), findsOneWidget);
+
+      api
+        ..forgot = ((_) async => jsonBody('', 204))
+        ..checkCode = apiError(400, 'expired_code', 'انتهت صلاحية الرمز.');
+      await submitForm(tester);
+      await enterCode(tester, '123456');
+      await submitForm(tester);
+      expect(find.byType(ErrorBox).hitTestable(), findsOneWidget);
+      expect(find.textContaining('إعادة الإرسال ('), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 61));
+      await submitForm(tester);
+      api.checkCode = (_) async => jsonBody('', 204);
+      await enterCode(tester, '123456');
+      await submitForm(tester);
+      expect(find.byType(NewPasswordScreen), findsOneWidget);
+
+      await submitForm(tester);
+      await fill(tester, {
+        'كلمة المرور الجديدة': 'new-password',
+        'تأكيد كلمة المرور': 'other',
+      });
+      await submitForm(tester);
+      expect(find.text('كلمتا المرور غير متطابقتين'), findsOneWidget);
+      await fill(tester, {'تأكيد كلمة المرور': 'new-password'});
+      await submitForm(tester);
+      expect(find.byType(Dialog), findsOneWidget);
     });
 
     testWidgets('$name: the logged-in screen fits', (tester) async {

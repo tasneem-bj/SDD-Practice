@@ -11,6 +11,8 @@ class VerificationCode extends Model
 {
     public const VERIFY_EMAIL = 'verify_email';
 
+    public const RESET_PASSWORD = 'reset_password';
+
     /**
      * @var list<string>
      */

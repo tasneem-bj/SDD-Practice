@@ -16,6 +16,7 @@ abstract final class AppColors {
   static const boyTint = Color(0xFFEAF5FC);
   static const accent = Color(0xFFF5F593);
   static const outline = Color(0xFFDDE3E9);
+  static const outlineStrong = Color(0xFFC1C7CD);
 
   /// A field with an error.
   static const error = Color(0xFFE8837A);
@@ -34,6 +35,10 @@ abstract final class AppColors {
 
   static const cardShadow = Color(0x0F2F3A56);
   static const buttonShadow = Color(0x1A2F3A56);
+  static const dialogShadow = Color(0x382F3A56);
+
+  /// Over the screen behind a dialog.
+  static const dialogBarrier = Color(0x662F3A56);
 }
 
 abstract final class AppSpacing {
@@ -51,6 +56,7 @@ abstract final class AppRadius {
   static const double box = 12;
   static const double field = 16;
   static const double card = 20;
+  static const double dialog = 24;
 }
 
 abstract final class AppTheme {

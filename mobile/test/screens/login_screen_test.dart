@@ -30,7 +30,7 @@ void main() {
 
     await tester.pumpAndSettle();
     expect(find.byType(LoginScreen), findsOneWidget);
-    expect(find.text('نسيت كلمة المرور؟'), findsNothing);
+    expect(find.text('نسيت كلمة المرور؟'), findsOneWidget);
     expect(find.text('name@example.com'), findsOneWidget);
   });
 
