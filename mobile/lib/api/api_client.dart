@@ -35,8 +35,9 @@ class ApiClient {
   /// take several seconds.
   static final Duration timeout = timeoutFor(debug: kDebugMode);
 
-  /// Debug builds wait longer: the emulator and Docker share the developer's
-  /// processor, which makes the local backend slow. Parents never get these.
+  /// Debug builds wait longer: on Windows, the local backend is slow because
+  /// Docker reads Laravel's files from the Windows drive. Parents never get
+  /// these builds.
   @visibleForTesting
   static Duration timeoutFor({required bool debug}) {
     return Duration(seconds: debug ? 30 : 15);
