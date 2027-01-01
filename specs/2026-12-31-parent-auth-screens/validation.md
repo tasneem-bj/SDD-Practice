@@ -14,7 +14,7 @@ Run from `mobile/`, after `fvm flutter pub get`.
 
 ## Setup for the manual checks
 
-Start the backend with `docker compose up backend`, then run `fvm flutter run` from `mobile/`. The database is shared, so use a made-up address that has no account yet, such as `montaha-test-12@example.com`, and a test password that you use nowhere else.
+Start the backend with `docker compose up backend`, then run `fvm flutter run` from `mobile/`. The database is shared, so use a made-up address that has no account yet, such as `montaha-test-12@example.com`, and a test password that you use nowhere else. Open http://localhost:8000/api/v1/health just before testing, because the first request after a pause is slow (Decision 15).
 
 ## Sign-up
 
@@ -37,7 +37,7 @@ Start the backend with `docker compose up backend`, then run `fvm flutter run` f
 
 ## Without a server
 
-- [ ] With the backend stopped (`docker compose stop backend`), log-in shows "تعذّر الاتصال بالخادم. يرجى التحقق من الإنترنت والمحاولة مرة أخرى." within about 15 seconds, and the button works again.
+- [ ] With the backend stopped (`docker compose stop backend`), log-in shows "تعذّر الاتصال بالخادم. يرجى التحقق من الإنترنت والمحاولة مرة أخرى." within about 30 seconds (`fvm flutter run` is a debug build), and the button works again.
 - [ ] **(both)** While logged in, with the backend stopped, "تسجيل الخروج" returns to log-in at once. With the backend started again, logging in works.
 
 ## Look

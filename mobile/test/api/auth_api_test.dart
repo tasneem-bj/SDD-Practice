@@ -114,11 +114,17 @@ void main() {
     expect(refused, isEmpty);
   });
 
-  test('the real client asks for JSON and times out after 15 seconds', () {
+  test('waits 15 seconds in release builds, and 30 in debug builds', () {
+    expect(ApiClient.timeoutFor(debug: false), const Duration(seconds: 15));
+    expect(ApiClient.timeoutFor(debug: true), const Duration(seconds: 30));
+  });
+
+  // Tests run in debug mode.
+  test('the real client asks for JSON and uses the timeout', () {
     final options = ApiClient.create(baseUrl: 'http://api.test').dio.options;
     expect(options.baseUrl, 'http://api.test');
     expect(options.headers['Accept'], 'application/json');
-    expect(options.connectTimeout, const Duration(seconds: 15));
-    expect(options.receiveTimeout, const Duration(seconds: 15));
+    expect(options.connectTimeout, const Duration(seconds: 30));
+    expect(options.receiveTimeout, const Duration(seconds: 30));
   });
 }

@@ -44,7 +44,7 @@ Branch: `feature/1.2-parent-auth-screens`
   | `422` | The API's message under each field |
   | `401` `invalid_credentials`, and `429` `too_many_attempts` | The API's message in the red box at the top of the form |
   | Another error with a `code` and a `message` | The API's message in the same box, so the refusals added in 1.3 and 1.8 already show |
-  | No connection, or no answer within 15 seconds | "تعذّر الاتصال بالخادم. يرجى التحقق من الإنترنت والمحاولة مرة أخرى." in the same box |
+  | No connection, or no answer within 15 seconds (30 in debug builds, Decision 15) | "تعذّر الاتصال بالخادم. يرجى التحقق من الإنترنت والمحاولة مرة أخرى." in the same box |
   | Anything else, such as `500` | "حدث خطأ. يرجى المحاولة مرة أخرى." in the same box |
 
 - The app's theme (colors, Tajawal font, spacing, corner radius) from the Stitch designs.
@@ -122,3 +122,4 @@ Two related screens are not built here: `تسجيل الدخول (حالة ال�
     | API message for too many attempts (`429`), from phase 1.1 | "محاولات كثيرة. حاول مرة أخرى بعد 60 ثانية." (masculine) | "محاولات كثيرة. يمكن المحاولة مرة أخرى بعد 60 ثانية." |
 
     The other texts in the four designs are already neutral and stay as designed. The API message is changed in Laravel, because the app shows the API's messages as they are. Its `code` and status stay the same, and this wording replaces the one in the 1.1 spec.
+15. **How long the app waits for an answer:** on the Windows development computer, the emulator and Docker share the processor, so the local backend answers slowly. Measured on 2026-12-31: a log-in took 7–10 seconds with `curl`, but 21–23 seconds from the app on the emulator. With a 15-second limit, the app said that there was no connection although the log-in worked. Decision: **debug builds (`kDebugMode`) wait 30 seconds, and release builds keep 15.** Parents only get release builds, so they never wait longer for the error message. The first request after a pause can take even longer than 30 seconds, so open the health check just before testing.

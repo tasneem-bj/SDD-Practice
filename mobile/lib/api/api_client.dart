@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 import '../config/api_config.dart';
 
@@ -30,8 +31,16 @@ class ApiClient {
     );
   }
 
-  /// Opening the connection to Supabase alone can take several seconds.
-  static const Duration timeout = Duration(seconds: 15);
+  /// How long to wait for the API. Opening the connection to Supabase alone can
+  /// take several seconds.
+  static final Duration timeout = timeoutFor(debug: kDebugMode);
+
+  /// Debug builds wait longer: the emulator and Docker share the developer's
+  /// processor, which makes the local backend slow. Parents never get these.
+  @visibleForTesting
+  static Duration timeoutFor({required bool debug}) {
+    return Duration(seconds: debug ? 30 : 15);
+  }
 
   final Dio dio;
 
