@@ -43,12 +43,12 @@ Owner: Montaha
 
 Owner: Montaha
 
-3.1 [ ] Add `lib/auth/session_controller.dart`, a Riverpod notifier with three states: loading, logged out and logged in (with the parent). It has:
+3.1 [x] Add `lib/auth/session_controller.dart`, a Riverpod notifier with three states: loading, logged out and logged in (with the parent). It has:
   - `logIn`: calls the API, saves the session, then changes the state
   - `signUp`: registers, then calls `logIn`. It tells the screen when only the second step failed (Decision 2)
   - `logOut`: clears the phone and changes the state first, then calls the API with the old token and ignores a failure (Decision 5)
   - the reaction to a refused token, only if it is still the current one (Decision 7)
-3.2 [ ] Add tests in `test/auth/session_controller_test.dart` for each of these, including log-out with no connection and a late `401` for an older token.
+3.2 [x] Add tests in `test/auth/session_controller_test.dart` for each of these, including log-out with no connection and a late `401` for an older token.
 
 ## 4. Screens
 
