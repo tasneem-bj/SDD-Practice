@@ -38,10 +38,10 @@ class LoggedIn extends SessionState {
   final Parent parent;
 }
 
-/// Sign-up created the account, but the log-in after it failed. The parent has
-/// to log in: sending the sign-up form again would say the email is taken.
-class LogInAfterSignUpFailed implements Exception {
-  const LogInAfterSignUpFailed();
+/// The code was right, but the log-in after it failed. The parent has to log
+/// in: the code can't be used twice.
+class LogInAfterVerificationFailed implements Exception {
+  const LogInAfterVerificationFailed();
 }
 
 class SessionController extends Notifier<SessionState> {
@@ -81,19 +81,34 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
-  /// Creates the account and logs in. Throws an [ApiError] when there is no
-  /// new account, and [LogInAfterSignUpFailed] when only the log-in failed.
+  /// Creates the account. It can log in once [verifyEmail] has its code.
+  /// Throws an [ApiError] when it fails.
   Future<void> signUp({
     required String name,
     required String email,
     required String password,
+  }) {
+    return _api.register(name: name, email: email, password: password);
+  }
+
+  /// Verifies the account and logs in. Throws an [ApiError] when the code isn't
+  /// accepted, and [LogInAfterVerificationFailed] when only the log-in failed.
+  Future<void> verifyEmail({
+    required String email,
+    required String password,
+    required String code,
   }) async {
-    await _api.register(name: name, email: email, password: password);
+    await _api.verifyEmail(email: email, code: code);
     try {
       await logIn(email: email, password: password);
     } on ApiError {
-      throw const LogInAfterSignUpFailed();
+      throw const LogInAfterVerificationFailed();
     }
+  }
+
+  /// Throws an [ApiError] when it fails.
+  Future<void> resendCode({required String email}) {
+    return _api.resendCode(email: email);
   }
 
   /// Logs out of the phone at once, then tells the server. Without a

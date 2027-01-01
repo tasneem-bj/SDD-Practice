@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/screens/sign_up_screen.dart';
+import 'package:mobile/screens/verify_email_screen.dart';
 import 'package:mobile/widgets/message_box.dart';
 
 import '../support/fake_api.dart';
@@ -62,6 +63,28 @@ void main() {
         'البريد الإلكتروني': 'test@example.com',
         'كلمة المرور': 'test-password',
       });
+      await submitForm(tester);
+      expect(find.byType(ErrorBox).hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('$name: the code screen fits, also with errors', (
+      tester,
+    ) async {
+      setScreen(tester);
+      final api = FakeApi()
+        ..login = apiError(403, 'email_unverified', 'm')
+        ..verify = noConnection;
+      await pumpApp(tester, api);
+      await fill(tester, {
+        'البريد الإلكتروني': 'a-long-address-for-a-parent@mail.example.com',
+        'كلمة المرور': 'test-password',
+      });
+      await submitForm(tester);
+      expect(find.byType(VerifyEmailScreen), findsOneWidget);
+
+      await submitForm(tester);
+      expect(find.text('الرمز مكون من 6 أرقام.'), findsOneWidget);
+      await enterCode(tester, '123456');
       await submitForm(tester);
       expect(find.byType(ErrorBox).hitTestable(), findsOneWidget);
     });

@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile/screens/logged_in_screen.dart';
 import 'package:mobile/screens/login_screen.dart';
 import 'package:mobile/screens/sign_up_screen.dart';
+import 'package:mobile/screens/verify_email_screen.dart';
 import 'package:mobile/widgets/message_box.dart';
 
 import '../support/fake_adapter.dart';
@@ -45,12 +44,12 @@ void main() {
     expect(find.byType(SignUpScreen), findsNothing);
   });
 
-  testWidgets('signs up and logs in by itself', (tester) async {
+  testWidgets('signs up, then opens the code screen', (tester) async {
     await openWith(tester, filled);
     await submitForm(tester);
 
-    expect(api.calls, ['register', 'login']);
-    expect(find.byType(LoggedInScreen), findsOneWidget);
+    expect(api.calls, ['register']);
+    expect(find.byType(VerifyEmailScreen), findsOneWidget);
     expect(find.byType(SignUpScreen), findsNothing);
     expect(find.text('test@example.com'), findsOneWidget);
   });
@@ -113,7 +112,7 @@ void main() {
       await submitForm(tester);
 
       expect((api.requests.first.data as Map)['password'], password);
-      expect(find.byType(LoggedInScreen), findsOneWidget);
+      expect(find.byType(VerifyEmailScreen), findsOneWidget);
     });
   }
 
@@ -135,25 +134,5 @@ void main() {
 
     expect(find.byType(ErrorBox), findsOneWidget);
     expect(find.byType(SignUpScreen), findsOneWidget);
-  });
-
-  testWidgets('opens log-in with the email when only the log-in failed', (
-    tester,
-  ) async {
-    await openWith(tester, filled);
-    api.login = noConnection;
-    await submitForm(tester);
-
-    expect(find.byType(SignUpScreen), findsNothing);
-    expect(
-      find.widgetWithText(
-        SuccessBox,
-        'تم إنشاء حسابك. يمكنك الآن تسجيل الدخول.',
-      ),
-      findsOneWidget,
-    );
-    expect(find.text('test@example.com'), findsOneWidget);
-    final password = tester.widget<TextField>(fieldNamed('كلمة المرور'));
-    expect(password.controller!.text, isEmpty);
   });
 }

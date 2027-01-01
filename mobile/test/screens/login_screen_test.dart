@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/screens/logged_in_screen.dart';
 import 'package:mobile/screens/login_screen.dart';
 import 'package:mobile/screens/splash_screen.dart';
+import 'package:mobile/screens/verify_email_screen.dart';
 import 'package:mobile/widgets/message_box.dart';
 
 import '../support/fake_adapter.dart';
@@ -101,6 +102,11 @@ void main() {
       'محاولات كثيرة.',
     ),
     (
+      'another 403',
+      apiError(403, 'account_disabled', 'الحساب موقوف.'),
+      'الحساب موقوف.',
+    ),
+    (
       'no connection',
       noConnection,
       'تعذّر الاتصال بالخادم. يرجى التحقق من الإنترنت والمحاولة مرة أخرى.',
@@ -133,6 +139,20 @@ void main() {
       expect(api.calls, ['login', 'login']);
     });
   }
+
+  testWidgets(
+    'an unverified account opens the code screen, without a message',
+    (tester) async {
+      final api = FakeApi()..login = apiError(403, 'email_unverified', 'رسالة');
+      await pumpApp(tester, api);
+      await fill(tester, filled);
+      await submitForm(tester);
+
+      expect(find.byType(VerifyEmailScreen), findsOneWidget);
+      expect(find.text('test@example.com'), findsOneWidget);
+      expect(find.byType(ErrorBox), findsNothing);
+    },
+  );
 
   testWidgets('422 shows under the field', (tester) async {
     final api = FakeApi()

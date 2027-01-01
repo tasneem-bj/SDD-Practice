@@ -50,6 +50,23 @@ void main() {
     expect(sentToken(), isNull);
   });
 
+  test('verifyEmail and resendCode send the email, without a token', () async {
+    status = 204;
+    await api.verifyEmail(email: 'test@example.com', code: '012345');
+    await api.resendCode(email: 'test@example.com');
+
+    final [verify, resend] = adapter.requests;
+    expect(verify.method, 'POST');
+    expect(verify.uri.path, '/api/v1/email/verify');
+    expect(verify.data, {'email': 'test@example.com', 'code': '012345'});
+    expect(resend.method, 'POST');
+    expect(resend.uri.path, '/api/v1/email/resend');
+    expect(resend.data, {'email': 'test@example.com'});
+    for (final request in adapter.requests) {
+      expect(request.headers['authorization'], isNull);
+    }
+  });
+
   test('login sends the device_id and returns the session', () async {
     body = loginAnswer;
     final session = await api.login(

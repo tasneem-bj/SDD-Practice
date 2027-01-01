@@ -12,11 +12,13 @@ import '../widgets/password_field.dart';
 import '../widgets/primary_button.dart';
 import 'form_submission.dart';
 
-/// Opens on top of the log-in screen. After a sign-up, the app logs in by
-/// itself. When that log-in fails, this screen closes and returns the new
-/// account's email.
+/// Opens on top of the log-in screen.
 class SignUpScreen extends ConsumerStatefulWidget {
-  const SignUpScreen({super.key});
+  const SignUpScreen({super.key, required this.onSignedUp});
+
+  /// The account exists and its code is on the way. The log-in screen then
+  /// opens the code screen in place of this one.
+  final void Function(String email, String password) onSignedUp;
 
   @override
   ConsumerState<SignUpScreen> createState() => _SignUpScreenState();
@@ -27,6 +29,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen>
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
+
+  /// The account was created, so the form's autofill is over.
+  bool _signedUp = false;
 
   @override
   void dispose() {
@@ -49,13 +54,17 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen>
         'password': CredentialChecks.newPassword(texts, password),
       },
       send: () async {
-        try {
-          await ref
-              .read(sessionProvider.notifier)
-              .signUp(name: name, email: email, password: password);
-        } on LogInAfterSignUpFailed {
-          if (mounted) Navigator.of(context).pop(email);
-        }
+        await ref
+            .read(sessionProvider.notifier)
+            .signUp(name: name, email: email, password: password);
+        if (!mounted) return;
+
+        // Disposing the AutofillGroup lets the phone save the password, but on
+        // iOS it also closes the open keyboard. So it goes first, before the
+        // code screen opens its own.
+        setState(() => _signedUp = true);
+        await WidgetsBinding.instance.endOfFrame;
+        if (mounted) widget.onSignedUp(email, password);
       },
     );
   }
@@ -64,61 +73,61 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen>
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
 
+    final form = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.md,
+      children: [
+        if (boxError case final error?) ErrorBox(error, key: boxKey),
+        AppTextField(
+          controller: _name,
+          label: texts.nameLabel,
+          icon: Icons.person_outline,
+          hint: texts.nameHint,
+          errorText: fieldError('name'),
+          keyboardType: TextInputType.name,
+          textInputAction: TextInputAction.next,
+          autofillHints: const [AutofillHints.name],
+          onChanged: (_) => clearFieldError('name'),
+        ),
+        AppTextField(
+          controller: _email,
+          label: texts.emailLabel,
+          icon: Icons.mail_outline,
+          hint: 'name@example.com',
+          errorText: fieldError('email'),
+          leftToRight: true,
+          keyboardType: TextInputType.emailAddress,
+          textInputAction: TextInputAction.next,
+          autofillHints: const [AutofillHints.email],
+          onChanged: (_) => clearFieldError('email'),
+        ),
+        PasswordField(
+          controller: _password,
+          label: texts.passwordLabel,
+          helpText: texts.passwordMinimum,
+          errorText: fieldError('password'),
+          textInputAction: TextInputAction.done,
+          autofillHints: const [AutofillHints.newPassword],
+          onChanged: (_) => clearFieldError('password'),
+          onSubmitted: (_) => _signUp(),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.xs),
+          child: PrimaryButton(
+            label: texts.signUpButton,
+            loading: sending,
+            onPressed: _signUp,
+          ),
+        ),
+      ],
+    );
+
     return AuthLayout(
       title: texts.signUpTitle,
       linkQuestion: texts.signUpHaveAccount,
       linkLabel: texts.loginTitle,
       onLink: () => Navigator.of(context).pop(),
-      card: AutofillGroup(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.md,
-          children: [
-            if (boxError case final error?) ErrorBox(error, key: boxKey),
-            AppTextField(
-              controller: _name,
-              label: texts.nameLabel,
-              icon: Icons.person_outline,
-              hint: texts.nameHint,
-              errorText: fieldError('name'),
-              keyboardType: TextInputType.name,
-              textInputAction: TextInputAction.next,
-              autofillHints: const [AutofillHints.name],
-              onChanged: (_) => clearFieldError('name'),
-            ),
-            AppTextField(
-              controller: _email,
-              label: texts.emailLabel,
-              icon: Icons.mail_outline,
-              hint: 'name@example.com',
-              errorText: fieldError('email'),
-              leftToRight: true,
-              keyboardType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.next,
-              autofillHints: const [AutofillHints.email],
-              onChanged: (_) => clearFieldError('email'),
-            ),
-            PasswordField(
-              controller: _password,
-              label: texts.passwordLabel,
-              helpText: texts.passwordMinimum,
-              errorText: fieldError('password'),
-              textInputAction: TextInputAction.done,
-              autofillHints: const [AutofillHints.newPassword],
-              onChanged: (_) => clearFieldError('password'),
-              onSubmitted: (_) => _signUp(),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.xs),
-              child: PrimaryButton(
-                label: texts.signUpButton,
-                loading: sending,
-                onPressed: _signUp,
-              ),
-            ),
-          ],
-        ),
-      ),
+      card: _signedUp ? form : AutofillGroup(child: form),
     );
   }
 }

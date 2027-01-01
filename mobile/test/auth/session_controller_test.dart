@@ -86,22 +86,49 @@ void main() {
       password: 'test-password',
     );
 
-    test('registers, then logs in with the same password', () async {
+    test('only registers', () async {
       final controller = await start();
       await signUp(controller);
 
-      expect(api.calls, ['register', 'login']);
-      expect((api.requests.last.data as Map)['password'], 'test-password');
-      expect(state(), isA<LoggedIn>());
+      expect(api.calls, ['register']);
+      expect(state(), isA<LoggedOut>());
     });
 
-    test('a refused sign-up does not try to log in', () async {
+    test('a refusal reaches the screen', () async {
       final controller = await start();
       api.register = (_) async =>
           jsonBody('{"message":"m","errors":{"email":["taken"]}}', 422);
 
       await expectLater(signUp(controller), throwsA(isA<FieldErrors>()));
-      expect(api.calls, ['register']);
+    });
+  });
+
+  group('email verification', () {
+    Future<void> verify(SessionController controller) => controller.verifyEmail(
+      email: 'test@example.com',
+      password: 'test-password',
+      code: '123456',
+    );
+
+    test('checks the code, then logs in with the password', () async {
+      final controller = await start();
+      await verify(controller);
+
+      expect(api.calls, ['verify', 'login']);
+      expect((api.requests.last.data as Map)['password'], 'test-password');
+      expect(state(), isA<LoggedIn>());
+      final saved = api.storage.values.values.join();
+      expect(saved, isNot(contains('test-password')));
+      expect(saved, isNot(contains('123456')));
+    });
+
+    test('a wrong code does not try to log in', () async {
+      final controller = await start();
+      api.verify = apiError(400, 'invalid_code', 'm');
+
+      await expectLater(verify(controller), throwsA(isA<ApiMessage>()));
+      expect(api.calls, ['verify']);
+      expect(state(), isA<LoggedOut>());
     });
 
     test('tells when only the log-in failed', () async {
@@ -109,8 +136,8 @@ void main() {
       api.login = noConnection;
 
       await expectLater(
-        signUp(controller),
-        throwsA(isA<LogInAfterSignUpFailed>()),
+        verify(controller),
+        throwsA(isA<LogInAfterVerificationFailed>()),
       );
       expect(state(), isA<LoggedOut>());
     });

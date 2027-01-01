@@ -23,7 +23,15 @@
   "signUpTitle": "إنشاء حساب",
   "signUpButton": "إنشاء",
   "signUpHaveAccount": "لديك حساب؟",
-  "accountCreated": "تم إنشاء حسابك. يمكنك الآن تسجيل الدخول.",
+  "verifyTitle": "تأكيد الحساب",
+  "verifyCodeSent": "أرسلنا رمزاً إلى بريدك",
+  "verifyButton": "تأكيد",
+  "codeLabel": "رمز التحقق المكون من 6 أرقام",
+  "codeIncomplete": "الرمز مكون من 6 أرقام.",
+  "resendCode": "لم يصلك الرمز؟ إعادة الإرسال",
+  "codeResent": "أرسلنا رمزًا جديدًا إلى بريدك.",
+  "backToLogin": "العودة إلى تسجيل الدخول",
+  "accountVerified": "تم تأكيد حسابك. يمكنك الآن تسجيل الدخول.",
   "greeting": "أهلاً، {name}",
   "@greeting": {
     "placeholders": {

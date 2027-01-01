@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../api/api_error.dart';
 import '../auth/credential_checks.dart';
 import '../auth/session_controller.dart';
 import '../l10n/app_localizations.dart';
@@ -12,6 +13,7 @@ import '../widgets/password_field.dart';
 import '../widgets/primary_button.dart';
 import 'form_submission.dart';
 import 'sign_up_screen.dart';
+import 'verify_email_screen.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -25,8 +27,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
   final _email = TextEditingController();
   final _password = TextEditingController();
 
-  /// Sign-up worked, but the log-in after it didn't.
-  bool _accountCreated = false;
+  /// The code was right, but the log-in after it failed.
+  bool _accountVerified = false;
 
   @override
   void dispose() {
@@ -39,29 +41,58 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     final texts = AppLocalizations.of(context);
     final email = _email.text.trim();
     final password = _password.text;
-    _accountCreated = false;
+    _accountVerified = false;
 
     return submit(
       checks: {
         'email': CredentialChecks.email(texts, email),
         'password': CredentialChecks.existingPassword(texts, password),
       },
-      send: () => ref
-          .read(sessionProvider.notifier)
-          .logIn(email: email, password: password),
+      send: () async {
+        try {
+          await ref
+              .read(sessionProvider.notifier)
+              .logIn(email: email, password: password);
+        } on ApiMessage catch (error) {
+          if (error.code != 'email_unverified') rethrow;
+          if (mounted) _openCodeScreen(email, password);
+        }
+      },
     );
   }
 
-  Future<void> _openSignUp() async {
-    final createdEmail = await Navigator.of(context)
-        .push<String>(MaterialPageRoute(builder: (_) => const SignUpScreen()));
-    if (createdEmail == null || !mounted) return;
+  void _openSignUp() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => SignUpScreen(
+          onSignedUp: (email, password) =>
+              _openCodeScreen(email, password, replaceSignUp: true),
+        ),
+      ),
+    );
+  }
+
+  /// Back from the code screen always leads here: the account exists, so
+  /// sending the sign-up form again would say that the email is taken.
+  Future<void> _openCodeScreen(
+    String email,
+    String password, {
+    bool replaceSignUp = false,
+  }) async {
+    final navigator = Navigator.of(context);
+    final route = MaterialPageRoute<bool>(
+      builder: (_) => VerifyEmailScreen(email: email, password: password),
+    );
+    final verified = await (replaceSignUp
+        ? navigator.pushReplacement(route)
+        : navigator.push(route));
+    if (!mounted) return;
 
     setState(() {
       clearErrors();
-      _email.text = createdEmail;
+      _email.text = email;
       _password.clear();
-      _accountCreated = true;
+      _accountVerified = verified ?? false;
     });
     showBox();
   }
@@ -71,8 +102,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     final texts = AppLocalizations.of(context);
     final box = switch (boxError) {
       final error? => ErrorBox(error, key: boxKey),
-      null when _accountCreated => SuccessBox(
-        texts.accountCreated,
+      null when _accountVerified => SuccessBox(
+        texts.accountVerified,
         key: boxKey,
       ),
       null => null,

@@ -42,8 +42,11 @@ paths:
       operationId: register
       summary: Create a parent's account
       description: >
-        Returns the account without a token: log in separately. The email is
-        saved in lowercase. Limited to 10 requests per minute for each IP address.
+        Returns the account without a token, and emails a 6-digit code for
+        /email/verify. The account can't log in before that. The answer is the
+        same when the email could not be sent: ask for a new code with
+        /email/resend. The email is saved in lowercase. Limited to 10 requests
+        per minute for each IP address.
       tags: [auth]
       security: []
       requestBody:
@@ -145,10 +148,115 @@ paths:
               example:
                 code: invalid_credentials
                 message: البريد أو كلمة المرور غير صحيحة
+        "403":
+          description: >
+            The password is right, but the email isn't verified. A new code is
+            emailed, unless the limits of /email/resend refuse it.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: email_unverified
+                message: يرجى تأكيد البريد الإلكتروني قبل تسجيل الدخول.
         "422":
           $ref: "#/components/responses/ValidationError"
         "429":
           $ref: "#/components/responses/TooManyAttempts"
+  /email/verify:
+    post:
+      operationId: verifyEmail
+      summary: Verify an account with the code from the email
+      description: >
+        Returns no token: log in separately. A code lasts 10 minutes and ends at
+        the 5th wrong attempt. Limited to 10 requests per minute for each IP
+        address.
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+                code:
+                  type: string
+                  pattern: "^[0-9]{6}$"
+            example:
+              email: mona@example.com
+              code: "123456"
+      responses:
+        "204":
+          description: The account is verified. No body.
+        "400":
+          description: >
+            `invalid_code`: the code is wrong, or this email has nothing to
+            verify. `expired_code`: the code is too old, or had 5 wrong attempts.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                invalid_code:
+                  value:
+                    code: invalid_code
+                    message: الرمز غير صحيح.
+                expired_code:
+                  value:
+                    code: expired_code
+                    message: انتهت صلاحية الرمز. يمكن طلب رمز جديد.
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyAttempts"
+  /email/resend:
+    post:
+      operationId: resendCode
+      summary: Email a new code, which replaces the older one
+      description: >
+        One code per minute and 5 per hour for each email address, counting those
+        sent by /register and /login. Limited to 10 requests per minute for each
+        IP address.
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+            example:
+              email: mona@example.com
+      responses:
+        "204":
+          description: >
+            The code was sent. No body. The answer is the same for an email that
+            has no account or is already verified.
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyAttempts"
+        "503":
+          description: The email service failed. This try doesn't count.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: email_not_sent
+                message: تعذّر إرسال الرمز. يرجى المحاولة مرة أخرى.
   /logout:
     post:
       operationId: logout
