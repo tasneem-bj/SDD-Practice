@@ -91,4 +91,4 @@ Owner: Montaha (6.1–6.3), Tasneem (6.4)
 6.1 [x] Update the root `README.md`: the three endpoints in *API log-in*, with where to find the code and that a reset ends all tokens; the new shared parts in *App screens*.
 6.2 [x] Check that no `.env` file, token, code, password or real email address is tracked by git.
 6.3 [x] Go through [validation.md](validation.md) on Windows with the Android emulator and tick its items.
-6.4 [ ] On macOS with the iOS simulator, check the **(both)** items.
+6.4 [x] On macOS with the iOS simulator, check the **(both)** items.
