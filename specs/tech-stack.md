@@ -87,6 +87,7 @@
 - **Admin dashboard:** the Stitch HTML + Tailwind is converted into Blade templates.
 - **Flutter:** the screens are rebuilt in Flutter to match the designs; the HTML is a reference only.
 - Texts and behavior follow the specs. If a design differs from them, the specs win.
+- **Neutral wording:** the app serves mothers and fathers, so its texts never use a feminine or masculine command, even where a Stitch design does. Use a noun ("تسجيل الدخول") or "يرجى" with a noun ("يرجى المحاولة مرة أخرى"). This includes the API messages that the app shows. Each spec lists the design texts it changes.
 
 ## Cross-cutting Standards
 

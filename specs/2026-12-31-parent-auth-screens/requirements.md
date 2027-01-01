@@ -112,7 +112,7 @@ Two related screens are not built here: `تسجيل الدخول (حالة ال�
     | "البريد الإلكتروني غير صحيح" for any email problem | The same text for a bad address, and "البريد الإلكتروني مطلوب" when empty | An empty field isn't a wrong address |
 
 13. **App name:** the splash design calls the app "نُمو". Decision: **the splash shows this name as designed. The app's title and its name on the phone don't change in this phase.**
-14. **Neutral wording:** the app serves mothers and fathers, but the designs speak to a woman in one place and to a man in another. Decision: **no text in this phase uses a command or an ending that is only feminine or only masculine.** Use a noun ("تسجيل الدخول") or "يرجى" with a noun ("يرجى المحاولة"). The texts that change:
+14. **Neutral wording:** the app serves mothers and fathers, but the designs speak to a woman in one place and to a man in another. The rule for the whole app is in [tech-stack.md](../tech-stack.md#ui-designs), under *UI designs*. Decision: **no text in this phase uses a command or an ending that is only feminine or only masculine.** Use a noun ("تسجيل الدخول") or "يرجى" with a noun ("يرجى المحاولة"). The texts that change:
 
     | Where | Before | Now |
     |---|---|---|
