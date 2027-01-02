@@ -1,0 +1,69 @@
+# Validation: Phase 1.5 Account deletion
+
+The phase can be merged when every item below is true on a fresh clone of the `feature/1.5-account-deletion` branch. Items marked **(both)** are checked on the iOS simulator (macOS) and the Android emulator (Windows). The others are checked once.
+
+## Tests and lint
+
+Run the backend commands from the repo root, and the `fvm` commands from `mobile/`.
+
+- [ ] **(both)** `docker compose run --rm backend php artisan test` passes, including the tests listed in plan.md, 1.3.
+- [ ] **(both)** `fvm flutter test` passes, including the tests listed in plan.md, 2.1, 2.2, 3.3 and 3.4.
+- [ ] `docker compose run --rm backend ./vendor/bin/pint --test` passes.
+- [ ] `fvm flutter analyze` reports no issues, and `fvm dart format --output=none --set-exit-if-changed lib test` exits without changes.
+- [ ] The pull request's three checks, `backend`, `mobile` and `recommender`, pass.
+- [ ] The phase adds no migration: `git diff --stat main...HEAD -- backend/database/migrations` prints nothing.
+
+## Setup for the manual checks
+
+Start the backend with `docker compose up backend`, open Mailpit at http://localhost:8025, then run `fvm flutter run` from `mobile/`. **The database is shared and a deletion can't be undone**, so delete only accounts that you created for this check, with your own made-up address, such as `tasneem-test-15@example.com`. Sign up, verify the account and log in first.
+
+## Main flows
+
+- [ ] **(both)** "حذف الحساب" is under "تسجيل الخروج" on the logged-in screen. It opens the dialog "حذف الحساب نهائياً", which says that the account and the children's files can't be restored.
+- [ ] **(both)** "إلغاء" closes the dialog, and so does the phone's back gesture. A tap outside doesn't. The parent is still logged in.
+- [ ] **(both)** "حذف نهائياً" with an empty field shows "كلمة المرور مطلوبة" under it.
+- [ ] **(both)** A wrong password shows "كلمة المرور غير صحيحة." under the field. The dialog stays open.
+- [ ] **(both)** The right password opens log-in directly. Its fields are empty, and a snackbar at the bottom says "تم حذف الحساب نهائياً", then closes by itself.
+- [ ] **(both)** Logging in with the deleted account shows "البريد أو كلمة المرور غير صحيحة".
+- [ ] **(both)** After closing and reopening the app, log-in shows, without the snackbar.
+- [ ] **(both)** Signing up again with the same email works. The new account gets a code and can log in.
+- [ ] With the backend stopped, "حذف نهائياً" shows the no-connection message in the red box. The dialog stays open, and the parent is still logged in after restarting the app. With the backend started again, the deletion works.
+- [ ] After 5 wrong passwords, the next try shows the message with the seconds to wait in the red box, even with the right password. After the wait, the right password works.
+- [ ] "تسجيل الخروج" still works and shows no snackbar.
+
+## API details
+
+Checked with `curl`.
+
+- [ ] Get two tokens with two different `device_id` values. `POST /account/delete` with the first one and the right password returns `204` with no body. `POST /logout` then returns `401` with `unauthenticated` for both tokens.
+- [ ] `/account/delete` with a wrong password returns `422`, with the Arabic message in `errors.password`.
+- [ ] `/account/delete` without a token returns `401` with `unauthenticated`.
+- [ ] `/password/forgot` for the deleted email returns `404` with `account_not_found`, and no email arrives.
+
+## Data is really gone
+
+- [ ] Before deleting, note the account's ID from the log-in answer, and ask for a password reset code so that the account has a row in `verification_codes`. After deleting, this command, with that ID in place of `ID`, prints `0 0 0`:
+
+  ```sh
+  docker compose run --rm backend php artisan tinker --execute='echo DB::table("users")->where("id", ID)->count(), " ", DB::table("personal_access_tokens")->where("tokenable_id", ID)->count(), " ", DB::table("verification_codes")->where("user_id", ID)->count();'
+  ```
+
+- [ ] The other developer's test account still logs in.
+
+## Look
+
+- [ ] **(both)** The dialog matches the Stitch screen "حذف الحساب نهائياً — Delete Account" in colors, font, spacing and layout, except for the differences in Decision 12.
+- [ ] **(both)** With the keyboard open, the field and both buttons of the dialog can be reached by scrolling.
+- [ ] The success dialog of the password reset looks the same as before.
+- [ ] Every new text in `mobile/lib/l10n/app_ar.arb` is neutral, with no command or ending that is only feminine or only masculine.
+
+## Secrets and privacy
+
+- [ ] No password and no token appears in `backend/storage/logs/laravel.log`, in the backend's terminal or in the `fvm flutter run` output.
+- [ ] No `.env` file is tracked: `git ls-files | grep -E '(^|/)\.env$'` returns nothing.
+- [ ] No token, code, password or real email address appears in the changes: read `git diff main...HEAD`.
+
+## Docs
+
+- [ ] `backend/openapi.yaml` describes the endpoint and every error in requirements.md.
+- [ ] The README has the changes in plan.md, 4.1, including the rule for later tables.
