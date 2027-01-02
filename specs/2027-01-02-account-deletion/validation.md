@@ -6,12 +6,12 @@ The phase can be merged when every item below is true on a fresh clone of the `f
 
 Run the backend commands from the repo root, and the `fvm` commands from `mobile/`.
 
-- [ ] **(both)** `docker compose run --rm backend php artisan test` passes, including the tests listed in plan.md, 1.3.
-- [ ] **(both)** `fvm flutter test` passes, including the tests listed in plan.md, 2.1, 2.2, 3.3 and 3.4.
-- [ ] `docker compose run --rm backend ./vendor/bin/pint --test` passes.
-- [ ] `fvm flutter analyze` reports no issues, and `fvm dart format --output=none --set-exit-if-changed lib test` exits without changes.
+- [ ] **(both)** `docker compose run --rm backend php artisan test` passes, including the tests listed in plan.md, 1.3. *macOS: passed 2027-01-02.*
+- [ ] **(both)** `fvm flutter test` passes, including the tests listed in plan.md, 2.1, 2.2, 3.3 and 3.4. *macOS: passed 2027-01-02.*
+- [x] `docker compose run --rm backend ./vendor/bin/pint --test` passes. *Passed 2027-01-02.*
+- [x] `fvm flutter analyze` reports no issues, and `fvm dart format --output=none --set-exit-if-changed lib test` exits without changes. *Passed 2027-01-02.*
 - [ ] The pull request's three checks, `backend`, `mobile` and `recommender`, pass.
-- [ ] The phase adds no migration: `git diff --stat main...HEAD -- backend/database/migrations` prints nothing.
+- [x] The phase adds no migration: `git diff --stat main...HEAD -- backend/database/migrations` prints nothing. *Passed 2027-01-02.*
 
 ## Setup for the manual checks
 
@@ -35,14 +35,14 @@ Start the backend with `docker compose up backend`, open Mailpit at http://local
 
 Checked with `curl`.
 
-- [ ] Get two tokens with two different `device_id` values. `POST /account/delete` with the first one and the right password returns `204` with no body. `POST /logout` then returns `401` with `unauthenticated` for both tokens.
-- [ ] `/account/delete` with a wrong password returns `422`, with the Arabic message in `errors.password`.
-- [ ] `/account/delete` without a token returns `401` with `unauthenticated`.
-- [ ] `/password/forgot` for the deleted email returns `404` with `account_not_found`, and no email arrives.
+- [x] Get two tokens with two different `device_id` values. `POST /account/delete` with the first one and the right password returns `204` with no body. `POST /logout` then returns `401` with `unauthenticated` for both tokens. *Passed 2027-01-02.*
+- [x] `/account/delete` with a wrong password returns `422`, with the Arabic message in `errors.password`. *Passed 2027-01-02.*
+- [x] `/account/delete` without a token returns `401` with `unauthenticated`. *Passed 2027-01-02.*
+- [x] `/password/forgot` for the deleted email returns `404` with `account_not_found`, and no email arrives. *Passed 2027-01-02.*
 
 ## Data is really gone
 
-- [ ] Before deleting, note the account's ID from the log-in answer, and ask for a password reset code so that the account has a row in `verification_codes`. After deleting, this command, with that ID in place of `ID`, prints `0 0 0`:
+- [x] Before deleting, note the account's ID from the log-in answer, and ask for a password reset code so that the account has a row in `verification_codes`. After deleting, this command, with that ID in place of `ID`, prints `0 0 0` (*passed 2027-01-02*):
 
   ```sh
   docker compose run --rm backend php artisan tinker --execute='echo DB::table("users")->where("id", ID)->count(), " ", DB::table("personal_access_tokens")->where("tokenable_id", ID)->count(), " ", DB::table("verification_codes")->where("user_id", ID)->count();'
@@ -54,16 +54,16 @@ Checked with `curl`.
 
 - [ ] **(both)** The dialog matches the Stitch screen "حذف الحساب نهائياً — Delete Account" in colors, font, spacing and layout, except for the differences in Decision 12.
 - [ ] **(both)** With the keyboard open, the field and both buttons of the dialog can be reached by scrolling.
-- [ ] The success dialog of the password reset looks the same as before.
-- [ ] Every new text in `mobile/lib/l10n/app_ar.arb` is neutral, with no command or ending that is only feminine or only masculine.
+- [x] The success dialog of the password reset looks the same as before. *Passed 2027-01-02: its rendered image is identical to the one on `main`.*
+- [x] Every new text in `mobile/lib/l10n/app_ar.arb` is neutral, with no command or ending that is only feminine or only masculine. *Passed 2027-01-02.*
 
 ## Secrets and privacy
 
 - [ ] No password and no token appears in `backend/storage/logs/laravel.log`, in the backend's terminal or in the `fvm flutter run` output.
-- [ ] No `.env` file is tracked: `git ls-files | grep -E '(^|/)\.env$'` returns nothing.
-- [ ] No token, code, password or real email address appears in the changes: read `git diff main...HEAD`.
+- [x] No `.env` file is tracked: `git ls-files | grep -E '(^|/)\.env$'` returns nothing. *Passed 2027-01-02.*
+- [x] No token, code, password or real email address appears in the changes: read `git diff main...HEAD`. *Passed 2027-01-02.*
 
 ## Docs
 
-- [ ] `backend/openapi.yaml` describes the endpoint and every error in requirements.md.
-- [ ] The README has the changes in plan.md, 4.1, including the rule for later tables.
+- [x] `backend/openapi.yaml` describes the endpoint and every error in requirements.md. *Passed 2027-01-02.*
+- [x] The README has the changes in plan.md, 4.1, including the rule for later tables. *Passed 2027-01-02.*
