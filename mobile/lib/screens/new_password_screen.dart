@@ -7,6 +7,7 @@ import '../auth/credential_checks.dart';
 import '../auth/session_controller.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_dialog.dart';
 import '../widgets/message_box.dart';
 import '../widgets/password_field.dart';
 import '../widgets/primary_button.dart';
@@ -79,12 +80,7 @@ class _NewPasswordScreenState extends ConsumerState<NewPasswordScreen>
   /// However the dialog closes, log-in comes next: the code is used up.
   Future<void> _showSuccess() async {
     final navigator = Navigator.of(context);
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      barrierColor: AppColors.dialogBarrier,
-      builder: (_) => const _PasswordChangedDialog(),
-    );
+    await showAppDialog(context, (_) => const _PasswordChangedDialog());
     navigator.popUntil((route) => route.isFirst);
   }
 
@@ -200,71 +196,20 @@ class _PasswordChangedDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
 
-    return Dialog(
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      insetPadding: const EdgeInsets.all(AppSpacing.page),
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 342),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceCard,
-          borderRadius: BorderRadius.circular(AppRadius.dialog),
-          boxShadow: const [
-            BoxShadow(
-              color: AppColors.dialogShadow,
-              offset: Offset(0, 16),
-              blurRadius: 40,
-              spreadRadius: -8,
-            ),
-          ],
+    return AppDialog(
+      icon: Icons.check,
+      iconColor: AppColors.successIcon,
+      iconBackground: AppColors.successTint,
+      title: texts.passwordChanged,
+      text: texts.passwordChangedNext,
+      children: [
+        const SizedBox(height: AppSpacing.lg),
+        PrimaryButton(
+          label: texts.loginTitle,
+          onPressed: () => Navigator.of(context).pop(),
         ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  color: AppColors.successTint,
-                  shape: BoxShape.circle,
-                ),
-                child: SizedBox.square(
-                  dimension: 56,
-                  child: Icon(
-                    Icons.check,
-                    size: 28,
-                    color: AppColors.successIcon,
-                  ),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Semantics(
-                header: true,
-                child: Text(
-                  texts.passwordChanged,
-                  style: textTheme.headlineMedium,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                texts.passwordChangedNext,
-                style: textTheme.bodyMedium?.copyWith(
-                  color: AppColors.onSurfaceSubtle,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              PrimaryButton(
-                label: texts.loginTitle,
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ],
-          ),
-        ),
-      ),
+      ],
     );
   }
 }

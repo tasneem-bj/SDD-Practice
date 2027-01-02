@@ -126,6 +126,14 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
+  /// Deletes the account permanently. Unlike [logOut], the parent stays logged
+  /// in until the server confirms, so that the app never suggests that the data
+  /// is gone when it isn't. Throws an [ApiError] when it fails.
+  Future<void> deleteAccount({required String password}) async {
+    await _api.deleteAccount(password: password);
+    await _endSession();
+  }
+
   /// The server ended this phone's token, for example because the account was
   /// deactivated. A late answer to an older token changes nothing.
   void _tokenRefused(String token) {

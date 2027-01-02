@@ -53,6 +53,13 @@
     }
   },
   "logOut": "تسجيل الخروج",
+  "deleteAccount": "حذف الحساب",
+  "deleteAccountTitle": "حذف الحساب نهائياً",
+  "deleteAccountWarning": "سيُحذف حسابك وكل ملفات أطفالك، ولا يمكن استرجاعها",
+  "deleteAccountPassword": "كلمة المرور للتأكيد",
+  "deleteAccountButton": "حذف نهائياً",
+  "cancel": "إلغاء",
+  "accountDeleted": "تم حذف الحساب نهائياً",
   "errorNoConnection": "تعذّر الاتصال بالخادم. يرجى التحقق من الإنترنت والمحاولة مرة أخرى.",
   "errorUnknown": "حدث خطأ. يرجى المحاولة مرة أخرى."
 }

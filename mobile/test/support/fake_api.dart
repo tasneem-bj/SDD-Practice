@@ -32,6 +32,7 @@ class FakeApi {
         'reset' => reset(options),
         'login' => login(options),
         'logout' => logout(options),
+        'delete' => deleteAccount(options),
         _ => throw StateError('Unexpected request: ${options.path}'),
       };
     });
@@ -58,6 +59,7 @@ class FakeApi {
     );
   };
   Answer logout = (_) async => jsonBody('', 204);
+  Answer deleteAccount = (_) async => jsonBody('', 204);
 
   List<RequestOptions> get requests =>
       (_dio.httpClientAdapter as FakeAdapter).requests;

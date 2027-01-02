@@ -130,6 +130,18 @@ void main() {
     expect(sentToken(), 'Bearer 1|old');
   });
 
+  test('deleteAccount sends the password with the current token', () async {
+    status = 204;
+    client.token = '1|current';
+    await api.deleteAccount(password: ' test password ');
+
+    final request = adapter.requests.single;
+    expect(request.method, 'POST');
+    expect(request.uri.path, '/api/v1/account/delete');
+    expect(request.data, {'password': ' test password '});
+    expect(sentToken(), 'Bearer 1|current');
+  });
+
   test('every request carries the current token while logged in', () async {
     body = '{}';
     client.token = '1|current';

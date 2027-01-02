@@ -29,14 +29,14 @@ Owner: Tasneem
 
 Owner: Tasneem
 
-2.1 [ ] Add `deleteAccount` to `lib/api/auth_api.dart`, with a test of its path, body and token in `test/api/auth_api_test.dart`. Update `test/support/fake_api.dart`.
-2.2 [ ] Add `deleteAccount` to `lib/auth/session_controller.dart`. It ends the session on the phone only after the API confirms. Its tests in `test/auth/session_controller_test.dart` check that:
+2.1 [x] Add `deleteAccount` to `lib/api/auth_api.dart`, with a test of its path, body and token in `test/api/auth_api_test.dart`. Update `test/support/fake_api.dart`.
+2.2 [x] Add `deleteAccount` to `lib/auth/session_controller.dart`. It ends the session on the phone only after the API confirms. Its tests in `test/auth/session_controller_test.dart` check that:
   - success deletes the saved log-in, keeps the `device_id` and logs out
   - a wrong password, a `429` or a missing connection keeps the parent logged in
   - `unauthenticated` logs out
-2.3 [ ] Move the white card, the round icon, the title and the text of the success dialog in `lib/screens/new_password_screen.dart` into `lib/widgets/app_dialog.dart`. The dialog looks and behaves as before, and its tests pass without changes.
-2.4 [ ] Let `PrimaryButton` be coral for a permanent deletion. Add the missing design colors to `lib/theme/app_theme.dart` (`on-error` is `#2C3651`), and the snackbar's look to the theme.
-2.5 [ ] Add the texts to `lib/l10n/app_ar.arb`, and run `fvm flutter pub get`.
+2.3 [x] Move the white card, the round icon, the title and the text of the success dialog in `lib/screens/new_password_screen.dart` into `lib/widgets/app_dialog.dart`. The dialog looks and behaves as before, and its tests pass without changes.
+2.4 [x] Let `PrimaryButton` be coral for a permanent deletion. Add the missing design colors to `lib/theme/app_theme.dart` (`on-error` is `#2C3651`), and the snackbar's look to the theme.
+2.5 [x] Add the texts to `lib/l10n/app_ar.arb`, and run `fvm flutter pub get`.
 
 ## 3. App: button, dialog and message
 

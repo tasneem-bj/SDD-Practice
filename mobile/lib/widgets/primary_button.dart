@@ -3,28 +3,39 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
 /// The main button of a screen. While [loading], it shows progress and
-/// ignores taps. Without [onPressed], it is pale.
+/// ignores taps. Without [onPressed], it is pale. When [destructive], it is
+/// coral, for what can't be undone.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.loading = false,
+    this.destructive = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final bool loading;
+  final bool destructive;
 
   @override
   Widget build(BuildContext context) {
+    final (background, foreground, shadow) = destructive
+        ? (AppColors.error, AppColors.onError, AppColors.destructiveShadow)
+        : (
+            AppColors.primaryAction,
+            AppColors.onPrimaryAction,
+            AppColors.buttonShadow,
+          );
+
     return DecoratedBox(
-      decoration: const ShapeDecoration(
-        shape: StadiumBorder(),
+      decoration: ShapeDecoration(
+        shape: const StadiumBorder(),
         shadows: [
           BoxShadow(
-            color: AppColors.buttonShadow,
-            offset: Offset(0, 6),
+            color: shadow,
+            offset: const Offset(0, 6),
             blurRadius: 18,
             spreadRadius: -4,
           ),
@@ -38,13 +49,13 @@ class PrimaryButton extends StatelessWidget {
             horizontal: AppSpacing.lg,
             vertical: AppSpacing.sm,
           ),
-          backgroundColor: AppColors.primaryAction,
-          foregroundColor: AppColors.onPrimaryAction,
+          backgroundColor: background,
+          foregroundColor: foreground,
           disabledBackgroundColor: loading
-              ? AppColors.primaryAction
+              ? background
               : AppColors.primaryContainer,
           disabledForegroundColor: loading
-              ? AppColors.onPrimaryAction
+              ? foreground
               : AppColors.onPrimaryContainer,
           shape: const StadiumBorder(),
           textStyle: Theme.of(context).textTheme.labelLarge,
@@ -54,7 +65,7 @@ class PrimaryButton extends StatelessWidget {
                 dimension: 22,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
-                  color: AppColors.onPrimaryAction,
+                  color: foreground,
                   semanticsLabel: label,
                 ),
               )

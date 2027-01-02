@@ -4,8 +4,8 @@ import '../auth/session.dart';
 import 'api_client.dart';
 import 'api_error.dart';
 
-/// Sign-up, email verification, password reset, log-in and log-out. Every
-/// method throws an [ApiError] on failure.
+/// Sign-up, email verification, password reset, log-in, log-out and account
+/// deletion. Every method throws an [ApiError] on failure.
 class AuthApi {
   AuthApi(this._client);
 
@@ -98,6 +98,16 @@ class AuthApi {
       await _dio.post<Object?>(
         '/api/v1/logout',
         options: ApiClient.withToken(token),
+      );
+    });
+  }
+
+  /// Deletes the account of the current token permanently.
+  Future<void> deleteAccount({required String password}) {
+    return _send(() async {
+      await _dio.post<Object?>(
+        '/api/v1/account/delete',
+        data: {'password': password},
       );
     });
   }
