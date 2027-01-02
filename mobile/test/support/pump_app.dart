@@ -42,6 +42,22 @@ Future<void> openPasswordReset(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// From the logged-in screen.
+Future<void> openDeleteAccount(WidgetTester tester) async {
+  await tester.ensureVisible(find.text('حذف الحساب'));
+  await tester.tap(find.text('حذف الحساب'));
+  await tester.pumpAndSettle();
+}
+
+/// Taps the delete button of the open dialog, without waiting for the answer.
+Future<void> tapDelete(WidgetTester tester) async {
+  final button = find.widgetWithText(PrimaryButton, 'حذف نهائياً');
+  await tester.ensureVisible(button);
+  await tester.pumpAndSettle();
+  await tester.tap(button);
+  await tester.pump();
+}
+
 Finder fieldNamed(String label) => find.descendant(
   of: find.widgetWithText(AppTextField, label),
   matching: find.byType(TextField),

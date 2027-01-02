@@ -7,9 +7,10 @@ import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/primary_button.dart';
+import 'delete_account_dialog.dart';
 
-/// Temporary: shows who is logged in, and logs out. Phase 2.5 replaces it with
-/// the home screen.
+/// Temporary: shows who is logged in, logs out and deletes the account. Phase
+/// 1.9 replaces it with the "حسابي" screen.
 class LoggedInScreen extends ConsumerWidget {
   const LoggedInScreen({super.key, required this.parent});
 
@@ -52,6 +53,17 @@ class LoggedInScreen extends ConsumerWidget {
                   PrimaryButton(
                     label: texts.logOut,
                     onPressed: ref.read(sessionProvider.notifier).logOut,
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  TextButton(
+                    onPressed: () => showDeleteAccountDialog(context),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.errorText,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                      ),
+                    ),
+                    child: Text(texts.deleteAccount),
                   ),
                 ],
               ),

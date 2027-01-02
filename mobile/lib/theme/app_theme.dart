@@ -18,8 +18,9 @@ abstract final class AppColors {
   static const outline = Color(0xFFDDE3E9);
   static const outlineStrong = Color(0xFFC1C7CD);
 
-  /// A field with an error.
+  /// A field with an error, and the button of a permanent deletion.
   static const error = Color(0xFFE8837A);
+  static const onError = Color(0xFF2C3651);
   static const errorContainer = Color(0xFFFFEDEA);
   static const errorText = Color(0xFFB35A53);
 
@@ -35,6 +36,7 @@ abstract final class AppColors {
 
   static const cardShadow = Color(0x0F2F3A56);
   static const buttonShadow = Color(0x1A2F3A56);
+  static const destructiveShadow = Color(0x47E8837A);
   static const dialogShadow = Color(0x382F3A56);
 
   /// Over the screen behind a dialog.
@@ -74,6 +76,7 @@ abstract final class AppTheme {
       onSurfaceVariant: AppColors.onSurfaceSubtle,
       outline: AppColors.outline,
       error: AppColors.error,
+      onError: AppColors.onError,
       errorContainer: AppColors.errorContainer,
     );
 
@@ -82,6 +85,12 @@ abstract final class AppTheme {
       fontFamily: fontFamily,
       scaffoldBackgroundColor: AppColors.surface,
       textTheme: _textTheme,
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: AppColors.onSurface,
+        contentTextStyle: _textTheme.bodyMedium?.copyWith(
+          color: AppColors.surfaceCard,
+        ),
+      ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.onPrimaryContainer,

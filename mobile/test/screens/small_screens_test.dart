@@ -140,5 +140,26 @@ void main() {
       await pumpApp(tester, FakeApi(loggedIn: true));
       expect(find.text('تسجيل الخروج'), findsOneWidget);
     });
+
+    testWidgets('$name: the delete dialog fits, also with errors', (
+      tester,
+    ) async {
+      setScreen(tester);
+      final api = FakeApi(loggedIn: true)..deleteAccount = noConnection;
+      await pumpApp(tester, api);
+      await openDeleteAccount(tester);
+      await tapDelete(tester);
+      await tester.pumpAndSettle();
+      expect(find.text('كلمة المرور مطلوبة'), findsOneWidget);
+
+      await fill(tester, {'كلمة المرور للتأكيد': 'test-password'});
+      await tapDelete(tester);
+      await tester.pumpAndSettle();
+      expect(find.byType(ErrorBox).hitTestable(), findsOneWidget);
+
+      await tester.ensureVisible(find.text('إلغاء'));
+      await tester.pumpAndSettle();
+      expect(find.text('إلغاء').hitTestable(), findsOneWidget);
+    });
   }
 }

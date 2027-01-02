@@ -186,6 +186,67 @@ void main() {
     });
   });
 
+  group('account deletion', () {
+    test(
+      'logs out once the server confirms, and keeps the device_id',
+      () async {
+        final controller = await start(loggedIn: true);
+        api.storage.values[SessionStore.deviceIdKey] = 'device';
+        final answer = Completer<ResponseBody>();
+        api.deleteAccount = (_) => answer.future;
+
+        final done = controller.deleteAccount(password: 'test-password');
+        await pumpEventQueue();
+        expect(state(), isA<LoggedIn>());
+        expect(sessionSaved(), isTrue);
+
+        answer.complete(jsonBody('', 204));
+        await done;
+        expect(state(), isA<LoggedOut>());
+        expect(api.client.token, isNull);
+        expect(api.storage.values, {SessionStore.deviceIdKey: 'device'});
+        expect(api.calls, ['delete']);
+      },
+    );
+
+    for (final (name, answer) in <(String, Answer)>[
+      (
+        'a wrong password',
+        (_) async =>
+            jsonBody('{"message":"m","errors":{"password":["wrong"]}}', 422),
+      ),
+      ('too many attempts', apiError(429, 'too_many_attempts', 'm')),
+      ('no connection', noConnection),
+    ]) {
+      test('$name keeps the parent logged in', () async {
+        final controller = await start(loggedIn: true);
+        api.deleteAccount = answer;
+
+        await expectLater(
+          controller.deleteAccount(password: 'x'),
+          throwsA(isA<ApiError>()),
+        );
+        await pumpEventQueue();
+        expect(state(), isA<LoggedIn>());
+        expect(sessionSaved(), isTrue);
+        expect(api.client.token, '1|saved');
+      });
+    }
+
+    test('a token that has ended logs out', () async {
+      final controller = await start(loggedIn: true);
+      api.deleteAccount = apiError(401, 'unauthenticated', 'm');
+
+      await expectLater(
+        controller.deleteAccount(password: 'x'),
+        throwsA(isA<ApiMessage>()),
+      );
+      await pumpEventQueue();
+      expect(state(), isA<LoggedOut>());
+      expect(sessionSaved(), isFalse);
+    });
+  });
+
   group('a token that the server refuses', () {
     Future<void> request({Options? options}) async {
       await expectLater(
