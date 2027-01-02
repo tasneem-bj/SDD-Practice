@@ -88,7 +88,6 @@ The snackbar has no design in Stitch (Decision 7).
     | Design | This phase | Why |
     |---|---|---|
     | "أدخلي كلمة المرور للتأكيد" inside the field | "كلمة المرور للتأكيد" as a label above it | Neutral wording, and the label stays visible while typing, as in our other fields |
-    | A lock icon in the field | No icon | The same password field as on the other screens |
     | No errors | The field's error under it, other errors in the red box above it | As on the other forms |
     | "حذف الحساب" is a row with icons | A text button in the same color | The screen is temporary (Decision 2) |
     | Opens sign-up | Opens log-in with a snackbar | Decision 7 |

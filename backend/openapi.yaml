@@ -429,6 +429,49 @@ paths:
           description: Logged out. No body.
         "401":
           $ref: "#/components/responses/Unauthenticated"
+  /account/delete:
+    post:
+      operationId: deleteAccount
+      summary: Delete the parent's account permanently
+      description: >
+        Deletes the account and everything that belongs to it, and ends all its
+        tokens. It can't be undone. The same email can sign up again. 5 wrong
+        passwords within a minute block the account's requests until the minute
+        is over, even with the right password.
+      tags: [auth]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password:
+                  type: string
+                  format: password
+                  description: The account's current password.
+            example:
+              password: test-password
+      responses:
+        "204":
+          description: The account is deleted. No body.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "422":
+          description: The password is missing or wrong.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+              example:
+                message: كلمة المرور غير صحيحة.
+                errors:
+                  password: [كلمة المرور غير صحيحة.]
+        "429":
+          $ref: "#/components/responses/TooManyAttempts"
 components:
   securitySchemes:
     bearerAuth:

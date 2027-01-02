@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\CheckResetCodeController;
+use App\Http\Controllers\Auth\DeleteAccountController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
@@ -46,4 +47,7 @@ Route::post('/password/reset', ResetPasswordController::class)
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', LogoutController::class)->name('api.logout');
+
+    // DeleteAccountController limits the wrong passwords itself.
+    Route::post('/account/delete', DeleteAccountController::class)->name('api.account.delete');
 });

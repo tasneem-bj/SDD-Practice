@@ -8,9 +8,9 @@ Group 1 (backend) and groups 2 and 3 (app) touch different files. Group 2 needs 
 
 Owner: Tasneem
 
-1.1 [ ] Add `backend/app/Services/AccountDeletion.php`: in one transaction, delete the account's tokens, then the account. Its comment states the rule for later tables (Decision 4) and that 1.8 uses this service.
-1.2 [ ] Add `POST /account/delete` inside the `auth:sanctum` group, with its form request (`password` required, a string) and `backend/app/Http/Controllers/Auth/DeleteAccountController.php`. The controller counts wrong passwords for each account (5 per minute) and answers a wrong one with a validation error on `password`, using the existing text `auth.password`.
-1.3 [ ] Add `backend/tests/Feature/Auth/DeleteAccountTest.php`. It checks that:
+1.1 [x] Add `backend/app/Services/AccountDeletion.php`: in one transaction, delete the account's tokens, then the account. Its comment states the rule for later tables (Decision 4) and that 1.8 uses this service.
+1.2 [x] Add `POST /account/delete` inside the `auth:sanctum` group, with its form request (`password` required, a string) and `backend/app/Http/Controllers/Auth/DeleteAccountController.php`. The controller counts wrong passwords for each account (5 per minute) and answers a wrong one with a validation error on `password`, using the existing text `auth.password`.
+1.3 [x] Add `backend/tests/Feature/Auth/DeleteAccountTest.php`. It checks that:
   - the right password returns `204`, and the account, all its tokens and its codes are gone
   - another account, with its tokens and codes, isn't touched
   - a token of the deleted account returns `401` `unauthenticated`, from this phone and from another one
@@ -22,8 +22,8 @@ Owner: Tasneem
   - wrong passwords of one account don't block another account
   - no token, or a wrong one, returns `401`
   - when deleting the account fails, its tokens are still there
-1.4 [ ] Add the endpoint to `backend/openapi.yaml`, with every error in requirements.md.
-1.5 [ ] Run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`. Both must pass.
+1.4 [x] Add the endpoint to `backend/openapi.yaml`, with every error in requirements.md.
+1.5 [x] Run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`. Both must pass.
 
 ## 2. App: API, session and shared parts
 
