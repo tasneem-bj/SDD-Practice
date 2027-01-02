@@ -73,7 +73,7 @@ Stitch project: Remix of Arabic Baby Care Onboarding App Edited (`14292862199377
 
 ## Decisions
 
-1. **Owner:** the roadmap says TBD, and Tasneem did 1.3. Decision: **Montaha implements the API and the app, and checks them on Windows with the Android emulator. Tasneem checks the main flows on macOS with the iOS simulator.**
+1. **Owner:** the phase needs the API first, then the app, and Tasneem did 1.3. Decision: **Montaha implements the API and the app, and checks them on Windows with the Android emulator. Tasneem checks the main flows on macOS with the iOS simulator.**
 2. **When the code is checked:** the design asks for the code and the new password on two screens. Checking only on save would let a parent type a new password before learning that the code is wrong. Decision: **the code is checked on its own screen, and again on save.** The check doesn't use up the code. The app keeps the code in memory and sends it with the new password, so the server needs no second secret such as a reset token.
    - Wrong attempts on both endpoints count together, up to 5. A right code isn't an attempt, and checking it doesn't extend its 10 minutes.
    - If save answers `invalid_code` or `expired_code`, the app goes back to the code screen and shows the message there. The new password then has to be typed again.
