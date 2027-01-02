@@ -19,17 +19,17 @@ Start the backend with `docker compose up backend`, open Mailpit at http://local
 
 ## Main flows
 
-- [ ] **(both)** "حذف الحساب" is under "تسجيل الخروج" on the logged-in screen. It opens the dialog "حذف الحساب نهائياً", which says that the account and the children's files can't be restored.
-- [ ] **(both)** "إلغاء" closes the dialog, and so does the phone's back gesture. A tap outside doesn't. The parent is still logged in.
-- [ ] **(both)** "حذف نهائياً" with an empty field shows "كلمة المرور مطلوبة" under it.
-- [ ] **(both)** A wrong password shows "كلمة المرور غير صحيحة." under the field. The dialog stays open.
-- [ ] **(both)** The right password opens log-in directly. Its fields are empty, and a snackbar at the bottom says "تم حذف الحساب نهائياً", then closes by itself.
-- [ ] **(both)** Logging in with the deleted account shows "البريد أو كلمة المرور غير صحيحة".
-- [ ] **(both)** After closing and reopening the app, log-in shows, without the snackbar.
-- [ ] **(both)** Signing up again with the same email works. The new account gets a code and can log in.
-- [ ] With the backend stopped, "حذف نهائياً" shows the no-connection message in the red box. The dialog stays open, and the parent is still logged in after restarting the app. With the backend started again, the deletion works.
-- [ ] After 5 wrong passwords, the next try shows the message with the seconds to wait in the red box, even with the right password. After the wait, the right password works.
-- [ ] "تسجيل الخروج" still works and shows no snackbar.
+- [ ] **(both)** "حذف الحساب" is under "تسجيل الخروج" on the logged-in screen. It opens the dialog "حذف الحساب نهائياً", which says that the account and the children's files can't be restored. *macOS: passed 2027-01-02.*
+- [ ] **(both)** "إلغاء" closes the dialog, and so does the phone's back gesture. A tap outside doesn't. The parent is still logged in. *macOS: passed 2027-01-02, except the back gesture: iOS has none that closes a dialog, so it is checked on Android only.*
+- [ ] **(both)** "حذف نهائياً" with an empty field shows "كلمة المرور مطلوبة" under it. *macOS: passed 2027-01-02.*
+- [ ] **(both)** A wrong password shows "كلمة المرور غير صحيحة." under the field. The dialog stays open. *macOS: passed 2027-01-02.*
+- [ ] **(both)** The right password opens log-in directly. Its fields are empty, and a snackbar at the bottom says "تم حذف الحساب نهائياً", then closes by itself. *macOS: passed 2027-01-02.*
+- [ ] **(both)** Logging in with the deleted account shows "البريد أو كلمة المرور غير صحيحة". *macOS: passed 2027-01-02.*
+- [ ] **(both)** After closing and reopening the app, log-in shows, without the snackbar. *macOS: passed 2027-01-02.*
+- [ ] **(both)** Signing up again with the same email works. The new account gets a code and can log in. *macOS: passed 2027-01-02.*
+- [x] With the backend stopped, "حذف نهائياً" shows the no-connection message in the red box. The dialog stays open, and the parent is still logged in after restarting the app. With the backend started again, the deletion works. *Passed 2027-01-02.*
+- [x] After 5 wrong passwords, the next try shows the message with the seconds to wait in the red box, even with the right password. After the wait, the right password works. *Passed 2027-01-02.*
+- [x] "تسجيل الخروج" still works and shows no snackbar. *Passed 2027-01-02.*
 
 ## API details
 
@@ -52,14 +52,14 @@ Checked with `curl`.
 
 ## Look
 
-- [ ] **(both)** The dialog matches the Stitch screen "حذف الحساب نهائياً — Delete Account" in colors, font, spacing and layout, except for the differences in Decision 12.
-- [ ] **(both)** With the keyboard open, the field and both buttons of the dialog can be reached by scrolling.
+- [ ] **(both)** The dialog matches the Stitch screen "حذف الحساب نهائياً — Delete Account" in colors, font, spacing and layout, except for the differences in Decision 12. *macOS: passed 2027-01-02.*
+- [ ] **(both)** With the keyboard open, the field and both buttons of the dialog can be reached by scrolling. *macOS: passed 2027-01-02.*
 - [x] The success dialog of the password reset looks the same as before. *Passed 2027-01-02: its rendered image is identical to the one on `main`.*
 - [x] Every new text in `mobile/lib/l10n/app_ar.arb` is neutral, with no command or ending that is only feminine or only masculine. *Passed 2027-01-02.*
 
 ## Secrets and privacy
 
-- [ ] No password and no token appears in `backend/storage/logs/laravel.log`, in the backend's terminal or in the `fvm flutter run` output.
+- [x] No password and no token appears in `backend/storage/logs/laravel.log`, in the backend's terminal or in the `fvm flutter run` output. *Passed 2027-01-02.*
 - [x] No `.env` file is tracked: `git ls-files | grep -E '(^|/)\.env$'` returns nothing. *Passed 2027-01-02.*
 - [x] No token, code, password or real email address appears in the changes: read `git diff main...HEAD`. *Passed 2027-01-02.*
 
