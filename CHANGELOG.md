@@ -4,14 +4,14 @@ All notable changes to this project, newest first.
 
 ## 2027-01-02
 
-- Parents can delete their account permanently. "حذف الحساب" under log-out opens a dialog that asks for the password. After the deletion, log-in opens with the message "تم حذف الحساب نهائياً" (phase 1.5)
-- A deletion removes the account, its codes and its log-ins on every phone at once, and can't be undone. The same email can sign up again right away, as a new, empty account (phase 1.5)
-- The API has a new endpoint, `POST /api/v1/account/delete`. After 5 wrong passwords within a minute, it blocks that account's deletion until the minute is over (phase 1.5)
-- Rule for later phases: every new table with a parent's or a child's data needs a foreign key with `cascadeOnDelete` that leads back to `users`, and a test that deleting the account empties it (phase 1.5)
-- New dialogs in the app can reuse `AppDialog`, and `PrimaryButton` has a coral version for permanent deletions (phase 1.5)
-- After pulling, run `fvm flutter pub get` in `mobile/` to generate the new Arabic texts; without it the app doesn't compile (phase 1.5)
-- Phase 1.5 passed validation on macOS (iOS simulator) and Windows (Android emulator) (phase 1.5)
-- The roadmap says that Tasneem owns phase 1.5, and that 1.9 builds the "حسابي" screen, which replaces the temporary logged-in screen (replan)
+- Parents can delete their account permanently. "حذف الحساب" under log-out opens a dialog that asks for the password. After the deletion, log-in opens with the message "تم حذف الحساب نهائياً" (phase 1.5, #24)
+- A deletion removes the account, its codes and its log-ins on every phone at once, and can't be undone. The same email can sign up again right away, as a new, empty account (phase 1.5, #24)
+- The API has a new endpoint, `POST /api/v1/account/delete`. After 5 wrong passwords within a minute, it blocks that account's deletion until the minute is over (phase 1.5, #24)
+- Rule for later phases: every new table with a parent's or a child's data needs a foreign key with `cascadeOnDelete` that leads back to `users`, and a test that deleting the account empties it (phase 1.5, #24)
+- New dialogs in the app can reuse `AppDialog`, and `PrimaryButton` has a coral version for permanent deletions (phase 1.5, #24)
+- After pulling, run `fvm flutter pub get` in `mobile/` to generate the new Arabic texts; without it the app doesn't compile (phase 1.5, #24)
+- Phase 1.5 passed validation on macOS (iOS simulator) and Windows (Android emulator) (phase 1.5, #24)
+- The roadmap says that Tasneem owns phase 1.5, and that 1.9 builds the "حسابي" screen, which replaces the temporary logged-in screen (replan, #24)
 - Parents can reset a forgotten password. "نسيت كلمة المرور؟" on the log-in screen leads to three short steps: the email, the 6-digit code that Laravel sends, and the new password. The last screen always shows the 8-character minimum (phase 1.4, #23)
 - A reset logs out every phone of the account, so someone who knew the old password loses access. It also confirms the email of an account that wasn't verified yet (phase 1.4, #23)
 - An email with no account gets a clear message on the first step, and no code is sent. Phase 1.8 will refuse deactivated accounts in the same place (phase 1.4, #23)

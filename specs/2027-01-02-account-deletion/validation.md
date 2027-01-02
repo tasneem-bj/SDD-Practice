@@ -10,7 +10,7 @@ Run the backend commands from the repo root, and the `fvm` commands from `mobile
 - [x] **(both)** `fvm flutter test` passes, including the tests listed in plan.md, 2.1, 2.2, 3.3 and 3.4. *macOS: passed 2027-01-02. Windows: passed 2027-01-02.*
 - [x] `docker compose run --rm backend ./vendor/bin/pint --test` passes. *Passed 2027-01-02.*
 - [x] `fvm flutter analyze` reports no issues, and `fvm dart format --output=none --set-exit-if-changed lib test` exits without changes. *Passed 2027-01-02.*
-- [ ] The pull request's three checks, `backend`, `mobile` and `recommender`, pass.
+- [x] The pull request's three checks, `backend`, `mobile` and `recommender`, pass. *Passed 2027-01-02 (#24).*
 - [x] The phase adds no migration: `git diff --stat main...HEAD -- backend/database/migrations` prints nothing. *Passed 2027-01-02.*
 
 ## Setup for the manual checks
