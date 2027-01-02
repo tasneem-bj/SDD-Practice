@@ -131,9 +131,11 @@ Parents log in with a Sanctum token, one per device:
 | `POST /api/v1/password/reset` | `email`, `code`, `password` | `204`: the password is changed and the code is used up |
 | `POST /api/v1/login` | `email`, `password`, `device_id` | `200` with a `token` and the account |
 | `POST /api/v1/logout` | The token | `204` |
+| `POST /api/v1/account/delete` | The token, `password` | `204`: the account and its data are deleted permanently |
 
 - **An account must be verified before it can log in.** In development, find its code in Mailpit, at http://localhost:8025. Mailpit shows only the emails sent by your own backend. Logging in to an unverified account answers `403` and emails a new code.
 - **Resetting a password ends all the account's tokens**, so every phone has to log in again. It also verifies the account. Its code arrives in Mailpit too. The rules of both kinds of code are in `backend/app/Services/VerificationCodes.php`.
+- **Deleting an account deletes everything that belongs to it**, in `backend/app/Services/AccountDeletion.php`. Every new table with a parent's or a child's data needs a foreign key with `cascadeOnDelete` that leads back to `users`, and a test that deleting the account empties it. The dev database is shared and a deletion can't be undone, so delete only test accounts that you created.
 - Endpoints that need a log-in expect the token in the header `Authorization: Bearer <token>`.
 - `device_id` is a random UUID that the app creates once and keeps. Logging in again with the same one ends that device's older token.
 - The app keeps the token, the parent's name and email, and the `device_id` in the phone's secure storage (`mobile/lib/auth/session_store.dart`), never in ordinary settings. A fresh install starts logged out.
@@ -168,6 +170,7 @@ New screens in `mobile/` reuse what the log-in and sign-up screens use:
 
 - **Colors, text styles, spacing and corner radius:** `lib/theme/app_theme.dart`. Never write a color as a hex value in a screen.
 - **Fields, buttons, message boxes, the 6-digit code field and the logo:** `lib/widgets/`.
+- **Dialogs:** `showAppDialog` and `AppDialog` in `lib/widgets/app_dialog.dart`. The button for something that can't be undone is `PrimaryButton` with `destructive: true`.
 - **A page with one short task,** such as entering a code: `StepLayout` in `lib/widgets/step_layout.dart`, with its resend button and its link back to log-in. `lib/screens/resend_countdown.dart` counts down to the next code.
 - **Sending a form:** `lib/screens/form_submission.dart` checks the fields, ignores a second tap and shows the API's errors.
 - **Who is logged in:** `sessionProvider` in `lib/auth/session_controller.dart`.

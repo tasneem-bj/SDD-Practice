@@ -61,7 +61,7 @@ Owner: Tasneem
 
 Owner: Tasneem (4.1–4.3), Montaha (4.4)
 
-4.1 [ ] Update the root `README.md`: the endpoint and the rule for later tables (Decision 4) in *API log-in*; `app_dialog.dart` and the coral button in *App screens*.
-4.2 [ ] Check that no `.env` file, token, code, password or real email address is tracked by git.
+4.1 [x] Update the root `README.md`: the endpoint and the rule for later tables (Decision 4) in *API log-in*; `app_dialog.dart` and the coral button in *App screens*.
+4.2 [x] Check that no `.env` file, token, code, password or real email address is tracked by git.
 4.3 [ ] Go through [validation.md](validation.md) on macOS with the iOS simulator and tick its items.
 4.4 [ ] On Windows with the Android emulator, check the **(both)** items.
