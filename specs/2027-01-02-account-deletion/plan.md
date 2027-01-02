@@ -42,9 +42,9 @@ Owner: Tasneem
 
 Owner: Tasneem
 
-3.1 [ ] Add `lib/screens/delete_account_dialog.dart`, using `FormSubmission` and `PasswordField`. After the deletion, `AuthGate` closes the dialog and shows log-in, so the dialog doesn't close itself. It gets the `ScaffoldMessenger` before the request, because it is gone by the time the snackbar shows.
-3.2 [ ] Add the "حذف الحساب" text button under log-out in `lib/screens/logged_in_screen.dart`. It opens the dialog. Correct the comment at the top of that file: 1.9 replaces the screen, not 2.5.
-3.3 [ ] Add `test/screens/delete_account_test.dart`. It checks that:
+3.1 [x] Add `lib/screens/delete_account_dialog.dart`, using `FormSubmission` and `PasswordField`. After the deletion, `AuthGate` closes the dialog and shows log-in, so the dialog doesn't close itself. It gets the `ScaffoldMessenger` before the request, because it is gone by the time the snackbar shows.
+3.2 [x] Add the "حذف الحساب" text button under log-out in `lib/screens/logged_in_screen.dart`. It opens the dialog. Correct the comment at the top of that file: 1.9 replaces the screen, not 2.5.
+3.3 [x] Add `test/screens/delete_account_test.dart`. It checks that:
   - the button opens the dialog with the title, the text, the field and the two buttons
   - "إلغاء" and the back gesture close it and send nothing; a tap outside does nothing
   - an empty password shows "كلمة المرور مطلوبة" under the field and sends nothing
@@ -54,8 +54,8 @@ Owner: Tasneem
   - success opens log-in with empty fields and the snackbar "تم حذف الحساب نهائياً"
   - `unauthenticated` opens log-in without the snackbar
   - a normal log-out shows no snackbar
-3.4 [ ] Add the logged-in screen and the dialog, also with errors, to `test/screens/small_screens_test.dart`: no overflow at 320×568, or at 390×844 with text at 200%.
-3.5 [ ] Run `fvm dart format lib test`, `fvm flutter analyze` and `fvm flutter test`. All must pass.
+3.4 [x] Add the logged-in screen and the dialog, also with errors, to `test/screens/small_screens_test.dart`: no overflow at 320×568, or at 390×844 with text at 200%.
+3.5 [x] Run `fvm dart format lib test`, `fvm flutter analyze` and `fvm flutter test`. All must pass.
 
 ## 4. Docs and wrap-up
 
