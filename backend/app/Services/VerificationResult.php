@@ -4,7 +4,7 @@ namespace App\Services;
 
 enum VerificationResult
 {
-    case Verified;
+    case RightCode;
     case InvalidCode;
     case ExpiredCode;
 }

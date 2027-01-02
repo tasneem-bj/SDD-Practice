@@ -8,10 +8,10 @@ Groups 1 and 2 (backend) are done in order. Group 3 needs only the endpoints as 
 
 Owner: Montaha
 
-1.1 [ ] Add `RESET_PASSWORD = 'reset_password'` to the model `VerificationCode`.
-1.2 [ ] Move the code rules out of `backend/app/Services/EmailVerification.php` into a new `backend/app/Services/VerificationCodes.php`, where each method takes the purpose: the limits (counted per purpose), sending and saving a code, and checking one with its row locked. Checking a right code doesn't delete it: the caller decides. `EmailVerification` keeps its public methods and uses the new service.
-1.3 [ ] Run `docker compose run --rm backend php artisan test`. `EmailVerificationTest`, `LoginTest` and `RegisterTest` must pass without changes.
-1.4 [ ] Add the email `ResetPasswordCode`, with the same look as `VerifyEmailCode`: both use one pair of views, which takes its texts from the email. Add its texts to `backend/lang/ar/emails.php`:
+1.1 [x] Add `RESET_PASSWORD = 'reset_password'` to the model `VerificationCode`.
+1.2 [x] Move the code rules out of `backend/app/Services/EmailVerification.php` into a new `backend/app/Services/VerificationCodes.php`, where each method takes the purpose: the limits (counted per purpose), sending and saving a code, and checking one with its row locked. Checking a right code doesn't delete it: the caller decides. `EmailVerification` keeps its public methods and uses the new service.
+1.3 [x] Run `docker compose run --rm backend php artisan test`. `EmailVerificationTest`, `LoginTest` and `RegisterTest` must pass without changes.
+1.4 [x] Add the email `ResetPasswordCode`, with the same look as `VerifyEmailCode`: both use one pair of views, which takes its texts from the email. Add its texts to `backend/lang/ar/emails.php`:
   - subject: "رمز استعادة كلمة المرور في نُمو", with no code in it
   - intro: "رمز استعادة كلمة المرور:"
   - ignore: "يمكن تجاهل هذه الرسالة إن لم تُطلب استعادة كلمة المرور. كلمة المرور الحالية لن تتغير."
