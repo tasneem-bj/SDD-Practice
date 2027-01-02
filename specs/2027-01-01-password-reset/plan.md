@@ -56,14 +56,14 @@ Owner: Montaha
 
 Owner: Montaha
 
-4.1 [ ] Add `lib/screens/reset_email_screen.dart`, using `FormSubmission`: it checks the email as log-in does and calls `/password/forgot`. It opens the code screen only on success. Any refusal shows the API's message in the red box.
-4.2 [ ] Add `lib/screens/reset_code_screen.dart`, with the shared `CodeField`:
+4.1 [x] Add `lib/screens/reset_email_screen.dart`, using `FormSubmission`: it checks the email as log-in does and calls `/password/forgot`. It opens the code screen only on success. Any refusal shows the API's message in the red box.
+4.2 [x] Add `lib/screens/reset_code_screen.dart`, with the shared `CodeField`:
   - fewer than 6 digits shows a message and sends nothing
   - a refused code shows the red box and empties the field
   - after `expired_code`, the main button is "إعادة الإرسال" (Decision 13)
   - the countdown starts at 01:00 when the screen opens and after each new code, but not after a failed one
-4.3 [ ] `lib/screens/login_screen.dart`: add the "نسيت كلمة المرور؟" link, which passes on the typed email. On return, log-in has the email filled in, an empty password and no old message.
-4.4 [ ] Add tests for both screens, and update the log-in tests. They check the points above, and that:
+4.3 [x] `lib/screens/login_screen.dart`: add the "نسيت كلمة المرور؟" link, which passes on the typed email. On return, log-in has the email filled in, an empty password and no old message.
+4.4 [x] Add tests for both screens, and update the log-in tests. They check the points above, and that:
   - `account_not_found`, another refusal with its own `code` and message (as 1.8 will add), a `429`, `503` or missing connection shows in the red box, and the email screen stays open
   - going back from the code screen opens the email screen with the email still there
   - "العودة إلى تسجيل الدخول" leads to log-in from each screen
@@ -72,17 +72,17 @@ Owner: Montaha
 
 Owner: Montaha
 
-5.1 [ ] Add `lib/screens/new_password_screen.dart`: the two password fields (`AutofillHints.newPassword`), the one-line checklist, and "حفظ". The email and the code are passed in memory only.
-5.2 [ ] Add the success dialog (Decision 11).
-5.3 [ ] Add its tests. They check that:
+5.1 [x] Add `lib/screens/new_password_screen.dart`: the two password fields (`AutofillHints.newPassword`), the one-line checklist, and "حفظ". The email and the code are passed in memory only.
+5.2 [x] Add the success dialog (Decision 11).
+5.3 [x] Add its tests. They check that:
   - the minimum is visible before typing, and its mark changes at the 8th character
   - a short, too long or unequal password shows its message under the field and sends nothing
   - save sends the email, the code and the password, then shows the dialog
   - the dialog's button and the back gesture lead to log-in with the email filled in; a tap outside does nothing
   - `invalid_code` and `expired_code` return to the code screen, with the message shown there
   - other errors stay in the red box, and the typed passwords stay
-5.4 [ ] Add the three screens and the dialog to `test/screens/small_screens_test.dart`, also with errors: no overflow at 320×568, or at 390×844 with text at 200%.
-5.5 [ ] Run `fvm dart format lib test`, `fvm flutter analyze` and `fvm flutter test`. All must pass.
+5.4 [x] Add the three screens and the dialog to `test/screens/small_screens_test.dart`, also with errors: no overflow at 320×568, or at 390×844 with text at 200%.
+5.5 [x] Run `fvm dart format lib test`, `fvm flutter analyze` and `fvm flutter test`. All must pass.
 
 ## 6. Docs and wrap-up
 

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
 /// The main button of a screen. While [loading], it shows progress and
-/// ignores taps.
+/// ignores taps. Without [onPressed], it is pale.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
@@ -13,7 +13,7 @@ class PrimaryButton extends StatelessWidget {
   });
 
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final bool loading;
 
   @override
@@ -40,8 +40,12 @@ class PrimaryButton extends StatelessWidget {
           ),
           backgroundColor: AppColors.primaryAction,
           foregroundColor: AppColors.onPrimaryAction,
-          disabledBackgroundColor: AppColors.primaryAction,
-          disabledForegroundColor: AppColors.onPrimaryAction,
+          disabledBackgroundColor: loading
+              ? AppColors.primaryAction
+              : AppColors.primaryContainer,
+          disabledForegroundColor: loading
+              ? AppColors.onPrimaryAction
+              : AppColors.onPrimaryContainer,
           shape: const StadiumBorder(),
           textStyle: Theme.of(context).textTheme.labelLarge,
         ),

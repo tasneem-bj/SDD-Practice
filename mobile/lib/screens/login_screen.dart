@@ -12,6 +12,7 @@ import '../widgets/message_box.dart';
 import '../widgets/password_field.dart';
 import '../widgets/primary_button.dart';
 import 'form_submission.dart';
+import 'reset_email_screen.dart';
 import 'sign_up_screen.dart';
 import 'verify_email_screen.dart';
 
@@ -69,6 +70,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
               _openCodeScreen(email, password, replaceSignUp: true),
         ),
       ),
+    );
+  }
+
+  /// The reset screens return here with the email still filled in.
+  void _openPasswordReset() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      clearErrors();
+      _password.clear();
+      _accountVerified = false;
+    });
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => ResetEmailScreen(email: _email)),
     );
   }
 
@@ -135,14 +149,27 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
               ],
               onChanged: (_) => clearFieldError('email'),
             ),
-            PasswordField(
-              controller: _password,
-              label: texts.passwordLabel,
-              errorText: fieldError('password'),
-              textInputAction: TextInputAction.done,
-              autofillHints: const [AutofillHints.password],
-              onChanged: (_) => clearFieldError('password'),
-              onSubmitted: (_) => _logIn(),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.xs,
+              children: [
+                PasswordField(
+                  controller: _password,
+                  label: texts.passwordLabel,
+                  errorText: fieldError('password'),
+                  textInputAction: TextInputAction.done,
+                  autofillHints: const [AutofillHints.password],
+                  onChanged: (_) => clearFieldError('password'),
+                  onSubmitted: (_) => _logIn(),
+                ),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    onPressed: _openPasswordReset,
+                    child: Text(texts.forgotPassword),
+                  ),
+                ),
+              ],
             ),
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.xs),

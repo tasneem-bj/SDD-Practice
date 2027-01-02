@@ -35,6 +35,13 @@ Future<void> openSignUp(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// From log-in, with the email that is typed there.
+Future<void> openPasswordReset(WidgetTester tester) async {
+  await tester.ensureVisible(find.text('نسيت كلمة المرور؟'));
+  await tester.tap(find.text('نسيت كلمة المرور؟'));
+  await tester.pumpAndSettle();
+}
+
 Finder fieldNamed(String label) => find.descendant(
   of: find.widgetWithText(AppTextField, label),
   matching: find.byType(TextField),

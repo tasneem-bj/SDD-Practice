@@ -59,6 +59,15 @@ mixin FormSubmission<T extends StatefulWidget> on State<T> {
     }
   }
 
+  /// For an error that another screen passed on.
+  void showError(ApiError error) {
+    setState(() {
+      clearErrors();
+      _show(error, const {});
+    });
+    showBox();
+  }
+
   void _show(ApiError error, Set<String> fields) {
     final texts = AppLocalizations.of(context);
     switch (error) {
