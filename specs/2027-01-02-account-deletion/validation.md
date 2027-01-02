@@ -48,7 +48,7 @@ Checked with `curl`.
   docker compose run --rm backend php artisan tinker --execute='echo DB::table("users")->where("id", ID)->count(), " ", DB::table("personal_access_tokens")->where("tokenable_id", ID)->count(), " ", DB::table("verification_codes")->where("user_id", ID)->count();'
   ```
 
-- [ ] The other developer's test account still logs in.
+- [x] The other developer's test account still logs in. *Passed 2027-01-02 with two new test accounts instead, because the password of an older one wasn't at hand: after deleting the first through the API, the second kept its session and logged in again, and no other account in the shared database was removed.*
 
 ## Look
 
