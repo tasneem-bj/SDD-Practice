@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/main.dart';
-import 'package:mobile/screens/verify_email_screen.dart';
+import 'package:mobile/screens/resend_countdown.dart';
 import 'package:mobile/widgets/code_field.dart';
 import 'package:mobile/widgets/app_text_field.dart';
 import 'package:mobile/widgets/primary_button.dart';

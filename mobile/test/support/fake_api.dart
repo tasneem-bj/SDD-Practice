@@ -27,6 +27,9 @@ class FakeApi {
         'register' => register(options),
         'verify' => verify(options),
         'resend' => resend(options),
+        'forgot' => forgot(options),
+        'check-code' => checkCode(options),
+        'reset' => reset(options),
         'login' => login(options),
         'logout' => logout(options),
         _ => throw StateError('Unexpected request: ${options.path}'),
@@ -41,6 +44,9 @@ class FakeApi {
   Answer register = (_) async => jsonBody('{"user":{"id":2}}', 201);
   Answer verify = (_) async => jsonBody('', 204);
   Answer resend = (_) async => jsonBody('', 204);
+  Answer forgot = (_) async => jsonBody('', 204);
+  Answer checkCode = (_) async => jsonBody('', 204);
+  Answer reset = (_) async => jsonBody('', 204);
   Answer login = (options) async {
     final email = (options.data as Map)['email'];
     return jsonBody(

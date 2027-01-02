@@ -67,6 +67,33 @@ void main() {
     }
   });
 
+  test('the three steps of a password reset, without a token', () async {
+    status = 204;
+    await api.forgotPassword(email: 'test@example.com');
+    await api.checkResetCode(email: 'test@example.com', code: '012345');
+    await api.resetPassword(
+      email: 'test@example.com',
+      code: '012345',
+      password: ' new password ',
+    );
+
+    final [forgot, check, reset] = adapter.requests;
+    expect(forgot.uri.path, '/api/v1/password/forgot');
+    expect(forgot.data, {'email': 'test@example.com'});
+    expect(check.uri.path, '/api/v1/password/check-code');
+    expect(check.data, {'email': 'test@example.com', 'code': '012345'});
+    expect(reset.uri.path, '/api/v1/password/reset');
+    expect(reset.data, {
+      'email': 'test@example.com',
+      'code': '012345',
+      'password': ' new password ',
+    });
+    for (final request in adapter.requests) {
+      expect(request.method, 'POST');
+      expect(request.headers['authorization'], isNull);
+    }
+  });
+
   test('login sends the device_id and returns the session', () async {
     body = loginAnswer;
     final session = await api.login(

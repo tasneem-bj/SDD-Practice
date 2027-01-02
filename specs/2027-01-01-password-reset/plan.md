@@ -48,9 +48,9 @@ Owner: Montaha
 
 Owner: Montaha
 
-3.1 [ ] Add `forgotPassword`, `checkResetCode` and `resetPassword` to `lib/api/auth_api.dart`, with tests of each path and body in `test/api/auth_api_test.dart`. Update `test/support/fake_api.dart`.
-3.2 [ ] Move what the new screens share with `lib/screens/verify_email_screen.dart` into their own files: the round icon with title and text, the card, and the resend countdown. The verification screen looks and behaves as before, and its tests pass without changes.
-3.3 [ ] Add the texts to `lib/l10n/app_ar.arb`, in neutral wording, and run `fvm flutter pub get`. Add any missing design color to `lib/theme/app_theme.dart`.
+3.1 [x] Add `forgotPassword`, `checkResetCode` and `resetPassword` to `lib/api/auth_api.dart`, with tests of each path and body in `test/api/auth_api_test.dart`. Update `test/support/fake_api.dart`.
+3.2 [x] Move what the new screens share with `lib/screens/verify_email_screen.dart` into their own files: the round icon with title and text, the card, and the resend countdown. The verification screen looks and behaves as before, and its tests pass without changes.
+3.3 [x] Add the texts to `lib/l10n/app_ar.arb`, in neutral wording, and run `fvm flutter pub get`. Add any missing design color to `lib/theme/app_theme.dart`.
 
 ## 4. App: email and code screens
 
