@@ -257,6 +257,165 @@ paths:
               example:
                 code: email_not_sent
                 message: تعذّر إرسال الرمز. يرجى المحاولة مرة أخرى.
+  /password/forgot:
+    post:
+      operationId: forgotPassword
+      summary: Email a code for a new password
+      description: >
+        Also used to resend: a new code replaces the older one. One code per
+        minute and 5 per hour for each email address, not counting those that
+        verify an email. Limited to 10 requests per minute for each IP address.
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+            example:
+              email: mona@example.com
+      responses:
+        "204":
+          description: The code was sent. No body.
+        "404":
+          description: No account has this email. No code is sent, and this try doesn't count towards the limits per address.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: account_not_found
+                message: لا يوجد حساب بهذا البريد الإلكتروني.
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyAttempts"
+        "503":
+          description: The email service failed. This try doesn't count.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: email_not_sent
+                message: تعذّر إرسال الرمز. يرجى المحاولة مرة أخرى.
+  /password/check-code:
+    post:
+      operationId: checkResetCode
+      summary: Check a code before choosing the new password
+      description: >
+        The code still works afterwards. It lasts 10 minutes from when it was
+        sent, and ends at the 5th wrong attempt, counted together with
+        /password/reset. Limited to 10 requests per minute for each IP address.
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+                code:
+                  type: string
+                  pattern: "^[0-9]{6}$"
+            example:
+              email: mona@example.com
+              code: "123456"
+      responses:
+        "204":
+          description: The code is right. No body.
+        "400":
+          description: >
+            `invalid_code`: the code is wrong, or no code was sent to this
+            email. `expired_code`: the code is too old, or had 5 wrong attempts.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                invalid_code:
+                  value:
+                    code: invalid_code
+                    message: الرمز غير صحيح.
+                expired_code:
+                  value:
+                    code: expired_code
+                    message: انتهت صلاحية الرمز. يمكن طلب رمز جديد.
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyAttempts"
+  /password/reset:
+    post:
+      operationId: resetPassword
+      summary: Change the password with the code from the email
+      description: >
+        Uses up the code, ends all the account's tokens and verifies the
+        account. Returns no token: log in separately. Limited to 10 requests per
+        minute for each IP address.
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+                code:
+                  type: string
+                  pattern: "^[0-9]{6}$"
+                password:
+                  type: string
+                  format: password
+                  minLength: 8
+                  description: At most 72 bytes in UTF-8, as in /register.
+            example:
+              email: mona@example.com
+              code: "123456"
+              password: new-password
+      responses:
+        "204":
+          description: The password is changed. No body.
+        "400":
+          description: >
+            `invalid_code`: the code is wrong, or no code was sent to this
+            email. `expired_code`: the code is too old, or had 5 wrong attempts.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                invalid_code:
+                  value:
+                    code: invalid_code
+                    message: الرمز غير صحيح.
+                expired_code:
+                  value:
+                    code: expired_code
+                    message: انتهت صلاحية الرمز. يمكن طلب رمز جديد.
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyAttempts"
   /logout:
     post:
       operationId: logout

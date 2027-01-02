@@ -20,10 +20,10 @@ Owner: Montaha
 
 Owner: Montaha
 
-2.1 [ ] Add `backend/app/Services/PasswordReset.php`: send a code, check a code, and reset. Before sending, one method refuses an email with no account, before the limits count (Decision 4). Its comment says that 1.8 adds deactivated accounts there. Reset does everything in Decision 8 in one transaction.
-2.2 [ ] Move the password rule of `RegisterRequest` (8 characters, 72 bytes) to one place that the reset request also uses.
-2.3 [ ] Add `POST /password/forgot`, `/password/check-code` and `/password/reset`, with their form requests (email in lowercase, `code` exactly 6 digits), controllers and routes. Add the message of `account_not_found` to `backend/lang/ar/auth.php`. Give each endpoint its own limit of 10 requests per minute for each IP address.
-2.4 [ ] Add `backend/tests/Feature/Auth/PasswordResetTest.php`, with `Mail::fake()`. It checks that:
+2.1 [x] Add `backend/app/Services/PasswordReset.php`: send a code, check a code, and reset. Before sending, one method refuses an email with no account, before the limits count (Decision 4). Its comment says that 1.8 adds deactivated accounts there. Reset does everything in Decision 8 in one transaction.
+2.2 [x] Move the password rule of `RegisterRequest` (8 characters, 72 bytes) to one place that the reset request also uses.
+2.3 [x] Add `POST /password/forgot`, `/password/check-code` and `/password/reset`, with their form requests (email in lowercase, `code` exactly 6 digits), controllers and routes. Add the message of `account_not_found` to `backend/lang/ar/auth.php`. Give each endpoint its own limit of 10 requests per minute for each IP address.
+2.4 [x] Add `backend/tests/Feature/Auth/PasswordResetTest.php`, with `Mail::fake()`. It checks that:
   - forgot sends one email with a 6-digit code, and the table holds only its hash
   - forgot returns `404` `account_not_found` for an unknown email, sends nothing, and answers the same on a second try within the minute
   - check-code returns `204` for the right code, which still works for reset afterwards
@@ -41,8 +41,8 @@ Owner: Montaha
   - when sending fails, forgot returns `503`, the next try isn't limited, and the code isn't in the log
   - a password of 7 characters or over 72 bytes returns `422` in Arabic, and the code still works afterwards
   - the email's capitals don't matter, and other missing or malformed fields return `422`
-2.5 [ ] Add the three endpoints to `backend/openapi.yaml`.
-2.6 [ ] Run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`. Both must pass.
+2.5 [x] Add the three endpoints to `backend/openapi.yaml`.
+2.6 [x] Run `docker compose run --rm backend php artisan test` and `docker compose run --rm backend ./vendor/bin/pint --test`. Both must pass.
 
 ## 3. App: API and shared parts
 

@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\Auth\CheckResetCodeController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResendCodeController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Http\Controllers\HealthController;
 use Illuminate\Support\Facades\Route;
@@ -22,7 +25,7 @@ Route::post('/register', RegisterController::class)
 // because Laravel sends the dashboard's guests to the route named "login" (1.6).
 Route::post('/login', LoginController::class)->name('api.login');
 
-// EmailVerification also limits the codes sent to one address and the wrong
+// VerificationCodes also limits the codes sent to one address and the wrong
 // attempts for one code.
 Route::post('/email/verify', VerifyEmailController::class)
     ->middleware('throttle:10,1,verify-email')
@@ -30,6 +33,16 @@ Route::post('/email/verify', VerifyEmailController::class)
 Route::post('/email/resend', ResendCodeController::class)
     ->middleware('throttle:10,1,resend-code')
     ->name('api.email.resend');
+
+Route::post('/password/forgot', ForgotPasswordController::class)
+    ->middleware('throttle:10,1,forgot-password')
+    ->name('api.password.forgot');
+Route::post('/password/check-code', CheckResetCodeController::class)
+    ->middleware('throttle:10,1,check-reset-code')
+    ->name('api.password.check-code');
+Route::post('/password/reset', ResetPasswordController::class)
+    ->middleware('throttle:10,1,reset-password')
+    ->name('api.password.reset');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', LogoutController::class)->name('api.logout');
