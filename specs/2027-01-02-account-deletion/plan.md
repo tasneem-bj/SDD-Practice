@@ -43,7 +43,7 @@ Owner: Tasneem
 Owner: Tasneem
 
 3.1 [ ] Add `lib/screens/delete_account_dialog.dart`, using `FormSubmission` and `PasswordField`. After the deletion, `AuthGate` closes the dialog and shows log-in, so the dialog doesn't close itself. It gets the `ScaffoldMessenger` before the request, because it is gone by the time the snackbar shows.
-3.2 [ ] Add the "حذف الحساب" text button under log-out in `lib/screens/logged_in_screen.dart`. It opens the dialog.
+3.2 [ ] Add the "حذف الحساب" text button under log-out in `lib/screens/logged_in_screen.dart`. It opens the dialog. Correct the comment at the top of that file: 1.9 replaces the screen, not 2.5.
 3.3 [ ] Add `test/screens/delete_account_test.dart`. It checks that:
   - the button opens the dialog with the title, the text, the field and the two buttons
   - "إلغاء" and the back gesture close it and send nothing; a tap outside does nothing

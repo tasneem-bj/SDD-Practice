@@ -49,7 +49,7 @@ Branch: `feature/1.5-account-deletion`
 | Deleting one child, with 30 days to restore | 2.1, 2.8 |
 | Deleting the children and their data with the account. Those tables don't exist yet; the phases that add them follow Decision 4 | 2.1 and later |
 | Deleting the phone's FCM token with the account | 3.7 |
-| The "حسابي" screen, where the design puts the button | Not in the roadmap yet (Decision 2) |
+| The "حسابي" screen, where the design puts the button (Decision 2) | 1.9 |
 | Restoring a deleted account, or an email that confirms the deletion | – |
 
 ## UI designs
@@ -66,7 +66,7 @@ The snackbar has no design in Stitch (Decision 7).
 ## Decisions
 
 1. **Owner:** the phase is small, and the two developers have been taking turns. Decision: **Tasneem implements the API and the app, and checks everything on macOS with the iOS simulator. Montaha checks the main flows on Windows with the Android emulator.**
-2. **Where the button is:** the design puts it on the "حسابي" screen, which doesn't exist and which no roadmap phase builds. Decision: **a text button under log-out on the temporary logged-in screen.** The dialog is its own file, so that it can move to "حسابي" unchanged. Phase 2.5 replaces the temporary screen, so "حسابي" needs a place in the roadmap before then. Otherwise parents lose the button.
+2. **Where the button is:** the design puts it on the "حسابي" screen, which comes in 1.9. Decision: **a text button under log-out on the temporary logged-in screen.** The dialog is its own file, so that 1.9 can open it from "حسابي" unchanged when that screen replaces the temporary one.
 3. **Confirming:** the deletion is permanent, and anyone holding the unlocked phone could tap a button. Decision: **one dialog that asks for the password, as designed, and the API checks it.** There is no second question after it.
    - A wrong password is an error of the `password` field (`422`), so it shows under the field. It isn't a `401`, which means that the log-in has ended.
    - 5 wrong passwords within a minute block the endpoint for that account until the minute is over, even for the right password. Otherwise someone with the phone could keep guessing. The count is per account, separate from log-in.

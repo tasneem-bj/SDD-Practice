@@ -26,11 +26,11 @@ Order: **Foundation → Accounts & admin → Child profile → Vaccines → Nutr
 | 1.2 | Parent auth screens (mobile) ✅ | Sign up, log in, log out in Flutter through the Laravel API; API calls carry the Sanctum token. The sign-up screen shows the 8-character password minimum before the parent submits the form | Montaha |
 | 1.3 | Email verification ✅ | Laravel sends a 6-digit code to the parent's email (SMTP); the account is verified when the code is entered. Log-in is refused for an unverified account, with a clear message | Tasneem |
 | 1.4 | Password reset ✅ | Parent resets a forgotten password with a 6-digit code that Laravel sends by email. The new password follows the sign-up rule (at least 8 characters, at most 72 bytes), and the screen shows the minimum | Montaha |
-| 1.5 | Account deletion | Parent deletes their account: Laravel removes their data and revokes all their Sanctum tokens | TBD |
+| 1.5 | Account deletion | Parent deletes their account: Laravel removes their data and revokes all their Sanctum tokens | Tasneem |
 | 1.6 | Admin login & dashboard shell | Admin logs in with Laravel session auth; admin-only web dashboard with an empty home page | TBD |
 | 1.7 | Roles | Parent vs admin roles, stored in Laravel, enforced on API and dashboard | TBD |
 | 1.8 | User management (admin) | Admin lists users with search and a status filter, and views, deactivates, reactivates and deletes them (deleting asks for confirmation first); deactivating or deleting revokes all the user's Sanctum tokens. Log-in is refused for a deactivated account, with a clear message. Password reset is refused too: no code is sent, and a new password is not saved if the account was deactivated after the code was sent. Viewing a user does not show the children's health data | TBD |
-| 1.9 | Edit own profile | Parent edits their own data: the name can be edited, the email is read-only | TBD |
+| 1.9 | Account screen & edit own profile | The "حسابي" screen replaces the temporary logged-in screen, with log-out and account deletion (1.5). From it, the parent edits their own data: the name can be edited, the email is read-only. Later phases add their own rows to it, such as the children and the reminder settings | TBD |
 
 ## Stage 2: Child Profile
 
@@ -40,7 +40,7 @@ Order: **Foundation → Accounts & admin → Child profile → Vaccines → Nutr
 | 2.2 | National vaccination schedule seed | A Laravel seeder loads the national vaccination schedule (visits and their vaccines), so recording past visits can use it. Admin screens for managing vaccination rules stay in 3.1 | TBD |
 | 2.3 | Add child screen | Parent adds a child in the app and can record past vaccination visits | TBD |
 | 2.4 | Multiple children | Parent switches between children | TBD |
-| 2.5 | Home screen | Simple home screen: an empty state with an "add child" button when the parent has no children, and the children row once children exist. Phase 7.1 completes it with the cards | TBD |
+| 2.5 | Home screen | Simple home screen: an empty state with an "add child" button when the parent has no children, and the children row once children exist. The bottom navigation leads to it and to "حسابي" (1.9). Phase 7.1 completes it with the cards | TBD |
 | 2.6 | My children list | "My children" screen listing the parent's children, with the active child marked | TBD |
 | 2.7 | Child profile | Unified child profile screen | TBD |
 | 2.8 | Edit & delete child | Parent edits a child's data and deletes the child from the edit screen | TBD |
